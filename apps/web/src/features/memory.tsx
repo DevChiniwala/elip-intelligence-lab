@@ -376,9 +376,11 @@ export function Memory({
 export function PreferenceEditor({
   preference,
   onSave,
+  allowHard = true,
 }: {
   preference?: Preference | Change;
   onSave: (c: Change) => void;
+  allowHard?: boolean;
 }) {
   const [category, setCategory] = useState(
       preference?.category ?? "work_location",
@@ -397,7 +399,7 @@ export function PreferenceEditor({
             .split(",")
             .map((v) => v.trim())
             .filter(Boolean),
-          constraint_type: hard ? "hard" : "soft",
+          constraint_type: hard && allowHard ? "hard" : "soft",
           source_type: "user_confirmed",
           source_text: `User correction: ${label(category)} = ${value}`,
           valid_to: until ? `${until}T23:59:59` : null,
@@ -428,14 +430,18 @@ export function PreferenceEditor({
           maxLength={1500}
         />
       </label>
-      <label className="check-label">
-        <input
-          type="checkbox"
-          checked={hard}
-          onChange={(e) => setHard(e.target.checked)}
-        />
-        Required — exclude opportunities that cannot verify this constraint
-      </label>
+      {allowHard ? (
+        <label className="check-label">
+          <input
+            type="checkbox"
+            checked={hard}
+            onChange={(e) => setHard(e.target.checked)}
+          />
+          Required — exclude opportunities that cannot verify this constraint
+        </label>
+      ) : (
+        <Tag>Soft preference</Tag>
+      )}
       <label>
         Temporary until (optional)
         <input

@@ -114,6 +114,7 @@ export function Suggestions({
       >
         {editing && (
           <PreferenceEditor
+            allowHard={false}
             preference={editing.proposal}
             onSave={(change) => {
               onPreview([{ ...change, constraint_type: "soft" }], editing.id);
