@@ -1,0 +1,119 @@
+{
+  "verified_at": "2026-11-28T20:54:54.920928+00:00",
+  "repository": "DevChiniwala/elip-intelligence-lab",
+  "tested_and_deployed_source_commit": "07aafd2520df79b4bf0e89b263b171a9ae1f8c8d",
+  "application_runtime_changed": false,
+  "quality": {
+    "conclusion": "success",
+    "headSha": "07aafd2520df79b4bf0e89b263b171a9ae1f8c8d",
+    "jobs": [
+      {
+        "name": "compose",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472117/job/141113615655"
+      },
+      {
+        "name": "api (postgres)",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472117/job/141113615846"
+      },
+      {
+        "name": "web",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472117/job/141113615876"
+      },
+      {
+        "name": "api (sqlite)",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472117/job/141113615904"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472117",
+    "log_summaries": [
+      {
+        "job": "compose",
+        "lines": []
+      },
+      {
+        "job": "api (postgres)",
+        "lines": [
+          "Verified 2 recorded cohorts and 8 cropped evidence hashes; no live requests.",
+          "Ran 6 tests in 0.001s",
+          "Required test coverage of 80% reached. Total coverage: 94.37%",
+          "======================== 85 passed, 1 warning in 8.85s ========================="
+        ]
+      },
+      {
+        "job": "web",
+        "lines": [
+          "^[[2m      Tests ^[[22m ^[[1m^[[32m2 passed^[[39m^[[22m^[[90m (2)^[[39m",
+          "6 passed (26.0s)"
+        ]
+      },
+      {
+        "job": "api (sqlite)",
+        "lines": [
+          "Verified 2 recorded cohorts and 8 cropped evidence hashes; no live requests.",
+          "Ran 6 tests in 0.002s",
+          "Required test coverage of 80% reached. Total coverage: 94.61%",
+          "======================== 85 passed, 1 warning in 13.29s ========================"
+        ]
+      }
+    ]
+  },
+  "pages": {
+    "conclusion": "success",
+    "headSha": "07aafd2520df79b4bf0e89b263b171a9ae1f8c8d",
+    "jobs": [
+      {
+        "name": "build",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472110/job/141113616027"
+      },
+      {
+        "name": "deploy",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472110/job/141114043557"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472110",
+    "log_summaries": [
+      {
+        "job": "build",
+        "lines": [
+          "^[[2m      Tests ^[[22m ^[[1m^[[32m2 passed^[[39m^[[22m^[[90m (2)^[[39m",
+          "1 passed (22.4s)"
+        ]
+      },
+      {
+        "job": "deploy",
+        "lines": []
+      }
+    ]
+  },
+  "public_http_check": {
+    "url": "https://devchiniwala.github.io/elip-intelligence-lab/",
+    "status": 200,
+    "expected_app_document": true,
+    "scope": "HTTP document check after successful Pages browser-tested build/deploy; not another live full workflow."
+  },
+  "local_checks": {
+    "targeted_backend_tests_passed": 15,
+    "offline_audit_tests_passed": 6,
+    "exact_git_archive_audit": "passed",
+    "published_crops_visually_reviewed": 8,
+    "credential_and_link_checks": "passed"
+  },
+  "research_limits": [
+    "Two different prompts in one existing account conversation, not a prevalence estimate",
+    "No independent relevance labels",
+    "Cross-login/device retention and controlled resume factuality untested",
+    "Raw account evidence stays outside Git"
+  ],
+  "initial_failure": {
+    "run_url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188202934",
+    "reason": "Cross-platform text line endings changed the original fixture digest; fixed with LF-normalized digest and regression test."
+  }
+}

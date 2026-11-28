@@ -64,3 +64,8 @@ The separate [lab benchmark](EVALUATION.md) compares lexical, hybrid+constraints
 ## Rules for subsequent live measurements
 
 Define relevance before examining rank changes; use independent judgments and fixed source snapshots where possible. P@K requires K labelled results. Report missing evidence separately from known violations. Compare canonical requisitions/apply URLs, not titles alone. Adjudicate factual explanation claims individually against the source profile and posting. Old does not mean expired; an estimated live badge does not prove availability. Repeat the observed card-count case before estimating prevalence or claiming reproducibility across accounts.
+
+
+## Final research-release CI receipt
+
+The research scripts and fixtures were then verified on `07aafd2520df79b4bf0e89b263b171a9ae1f8c8d`. [Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472117) passed both 85-test database suites (94.61% SQLite / 94.37% PostgreSQL), all six audit tests in each matrix job, two frontend unit tests, six browser tests and Compose smoke. [Pages build/deploy](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472110) passed; public HTTP 200 was checked afterward. The earlier CRLF/LF digest failure and its regression fix remain recorded, rather than hidden. [Execution receipt](docs/account-research-verification.json). These are prototype/fixture checks, not additional vendor experiments.

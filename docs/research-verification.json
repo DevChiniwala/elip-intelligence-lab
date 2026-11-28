@@ -95,6 +95,11 @@
     "initial_ci_failure": {
       "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188202934",
       "reason": "Windows CRLF / Git LF text-digest mismatch; fixed by explicit LF normalization and regression test."
-    }
+    },
+    "release_receipt": "docs/account-research-verification.json",
+    "quality_run": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472117",
+    "quality_conclusion": "success",
+    "pages_run": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472110",
+    "pages_conclusion": "success"
   }
 }
