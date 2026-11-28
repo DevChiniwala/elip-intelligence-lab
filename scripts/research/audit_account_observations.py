@@ -10,6 +10,11 @@ DATASET = ROOT / "datasets/research/account_observations.json"
 OUTPUT = ROOT / "evals/account-observations.json"
 
 
+def observation_digest(raw: bytes) -> str:
+    """Hash repository text with LF endings, independent of Windows checkout conversion."""
+    return hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+
+
 def audit(dataset: dict) -> dict:
     if dataset.get("subject") != "elip_authenticated_product":
         raise ValueError("Expected explicitly identified product observations.")
@@ -64,7 +69,8 @@ def audit(dataset: dict) -> dict:
 
 def report() -> dict:
     result = audit(json.loads(DATASET.read_text(encoding="utf-8")))
-    result["dataset_sha256"] = hashlib.sha256(DATASET.read_bytes()).hexdigest()
+    result["dataset_sha256"] = observation_digest(DATASET.read_bytes())
+    result["dataset_digest_format"] = "SHA-256 of UTF-8 dataset with LF line endings"
     return result
 
 
@@ -85,7 +91,7 @@ def main() -> None:
             digest = hashlib.sha256((folder / filename).read_bytes()).hexdigest()
             if digest != entry["published_sha256"]:
                 raise SystemExit(f"Cropped evidence hash mismatch: {filename}")
-        print(f"Verified {len(result['cohorts'])} recorded cohort and {len(manifest)} cropped evidence hashes; no live requests.")
+        print(f"Verified {len(result['cohorts'])} recorded cohorts and {len(manifest)} cropped evidence hashes; no live requests.")
     else:
         OUTPUT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(result, indent=2))

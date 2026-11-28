@@ -87,9 +87,14 @@
   "public_research": "REA 6.10.1 stdio MCP + Chrome DevTools Protocol; exact-origin public pages only.",
   "account_research_supplement": {
     "evidence": "docs/evidence/elip-2026-11-29/README.md",
-    "offline_audit_tests_passed": 5,
+    "offline_audit_tests_passed": 6,
     "cropped_screenshot_hashes_verified": 8,
     "runtime_changed": false,
-    "historical_implementation_verification_timestamp_preserved": true
+    "historical_implementation_verification_timestamp_preserved": true,
+    "targeted_backend_tests_passed": 15,
+    "initial_ci_failure": {
+      "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188202934",
+      "reason": "Windows CRLF / Git LF text-digest mismatch; fixed by explicit LF normalization and regression test."
+    }
   }
 }

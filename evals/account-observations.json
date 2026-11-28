@@ -65,5 +65,6 @@
     "No independent human relevance labels"
   ],
   "interpretation": "Descriptive replay of recorded observations; not a live vendor regression run, independent adjudication or population benchmark.",
-  "dataset_sha256": "7730fdfa64317a319d27b6605aa48aeb66bc99c0e94b61d813acc3a3ea3e9d55"
+  "dataset_sha256": "b8b10f9021e704d1e3652cf1e4605f9f37ceb6baad251af23318c6c3fd883ca4",
+  "dataset_digest_format": "SHA-256 of UTF-8 dataset with LF line endings"
 }

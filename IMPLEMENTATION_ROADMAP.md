@@ -15,7 +15,7 @@ Updated **2026-11-29**. This extends a working original prototype. Proposed prio
 | Tracker | Read-only observation | Board/List and six stages visible; transition and outcome-learning experiments not performed on real records. |
 | Temporal memory / previews / tracker feedback | Implemented independently | Persisted history, CAS, fair preview snapshots, application events, consent-backed feedback and synthetic end-to-end checks. |
 | Search context / hard-soft negatives | Implemented independently | Request-scoped UI/API context, bounded reversible penalties, hard intersection and audit snapshots. |
-| Recorded-observation replay | Executed | Anonymous fixture, count audit, null unknown metrics, eight image hashes and five audit tests. |
+| Recorded-observation replay | Executed | Anonymous fixture, count audit, null unknown metrics, eight image hashes and six audit tests. |
 | CI / public app | Published | Both database suites, browser checks, Compose and Pages passed for the unchanged deployed implementation. [Receipt](docs/research-verification.json). |
 
 ## 1. Reproduce the highest-evidence issue

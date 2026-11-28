@@ -43,7 +43,7 @@ The earlier isolated-browser 403/native-tool rejection is a historical access li
 .venv\Scripts\python.exe scripts/research/evaluate.py
 ```
 
-The account audit recomputes counts, preserves unmeasured metrics as null and verifies eight cropped-image hashes. Five executed audit tests cover the observed mismatch, narrow-scope claims, unknown/conflicting metadata and inconsistent capture/limit rejection and retention of both the failing incident and passing follow-up. CI runs the replay check and these tests. This is reproducible analysis of retained observations, not an unattended vendor testing tool or proof an Elip issue was fixed.
+The account audit recomputes counts, preserves unmeasured metrics as null and verifies eight cropped-image hashes. Six executed audit tests cover the observed mismatch, narrow-scope claims, unknown/conflicting metadata and inconsistent capture/limit rejection and retention of both the failing incident and passing follow-up. CI runs the replay check and these tests. This is reproducible analysis of retained observations, not an unattended vendor testing tool or proof an Elip issue was fixed.
 
 ## Independent prototype checks and deployment
 

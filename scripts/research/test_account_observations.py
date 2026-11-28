@@ -4,7 +4,7 @@ import copy
 import json
 import unittest
 
-from audit_account_observations import DATASET, audit
+from audit_account_observations import DATASET, audit, observation_digest
 
 
 class ObservationAuditTests(unittest.TestCase):
@@ -52,6 +52,12 @@ class ObservationAuditTests(unittest.TestCase):
             changed["search_cohorts"][0]["requested_max"] = maximum
             with self.assertRaisesRegex(ValueError, "positive integer"):
                 audit(changed)
+
+    def test_checkout_line_endings_do_not_invalidate_evidence_digest(self):
+        lf = DATASET.read_bytes().replace(b"\r\n", b"\n")
+        crlf = lf.replace(b"\n", b"\r\n")
+        self.assertEqual(observation_digest(lf), observation_digest(crlf))
+        self.assertNotEqual(observation_digest(lf), observation_digest(lf + b" "))
 
 
 if __name__ == "__main__":
