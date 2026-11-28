@@ -1,0 +1,209 @@
+[
+  {
+    "evidence_id": "E-UI-01",
+    "file": "nine-card-count.png",
+    "source_sha256": "68a480fdde8b7730aba2a3cc74309672482cf823b738e86426b7f47eacfe61ae",
+    "published_sha256": "1b69e990357415ce1ec4744e1ff27df4f75b67e13973d5b9f95a213c543c1499",
+    "source_dimensions": [
+      954,
+      757
+    ],
+    "crop_box_xyxy": [
+      232,
+      176,
+      668,
+      207
+    ],
+    "redactions_relative_to_crop_xyxy": [],
+    "description": "New picks batch explicitly reports nine jobs.",
+    "source_kind": "native_computer_use_screenshot",
+    "local_observation_date": "2026-11-29",
+    "transform": "Exact pixel crop; only explicitly listed opaque redactions; no generative editing or recomposition.",
+    "raw_source": "Retained privately outside Git; browser chrome, identity, resume and unrelated tabs excluded."
+  },
+  {
+    "evidence_id": "E-UI-02",
+    "file": "requested-limit.png",
+    "source_sha256": "c072d1334bf893d1397e1329479de99280419a0ff93047dcab1d10621faa9ffe",
+    "published_sha256": "cd899b00df5ec005c65d63727bc2edbdb2273348e6a0e3fb862902bfbdb5bd68",
+    "source_dimensions": [
+      954,
+      757
+    ],
+    "crop_box_xyxy": [
+      373,
+      251,
+      851,
+      353
+    ],
+    "redactions_relative_to_crop_xyxy": [],
+    "description": "Agent-authored request: at most five; do not change saved settings.",
+    "source_kind": "native_computer_use_screenshot",
+    "local_observation_date": "2026-11-29",
+    "transform": "Exact pixel crop; only explicitly listed opaque redactions; no generative editing or recomposition.",
+    "raw_source": "Retained privately outside Git; browser chrome, identity, resume and unrelated tabs excluded."
+  },
+  {
+    "evidence_id": "E-UI-03",
+    "file": "shortlist-correction.png",
+    "source_sha256": "c072d1334bf893d1397e1329479de99280419a0ff93047dcab1d10621faa9ffe",
+    "published_sha256": "95e6196f43bfa44788414b23fa0e9451d4f0df86ba6d589f8ad6213c1e3d171e",
+    "source_dimensions": [
+      954,
+      757
+    ],
+    "crop_box_xyxy": [
+      308,
+      597,
+      855,
+      648
+    ],
+    "redactions_relative_to_crop_xyxy": [],
+    "description": "Assistant acknowledges too many cards and introduces four shortlisted internships.",
+    "source_kind": "native_computer_use_screenshot",
+    "local_observation_date": "2026-11-29",
+    "transform": "Exact pixel crop; only explicitly listed opaque redactions; no generative editing or recomposition.",
+    "raw_source": "Retained privately outside Git; browser chrome, identity, resume and unrelated tabs excluded."
+  },
+  {
+    "evidence_id": "E-UI-04",
+    "file": "temporary-context-modes.png",
+    "source_sha256": "6dc75ac84b6f19e7008b8ade0f20e2fd095f325761aa4750f82f5e19e94cfe52",
+    "published_sha256": "b6f4c9b780fad4d54f9fe18c797322bacbf8b63a2b6df5b2bdfd938204cc16f7",
+    "source_dimensions": [
+      954,
+      757
+    ],
+    "crop_box_xyxy": [
+      250,
+      548,
+      682,
+      625
+    ],
+    "redactions_relative_to_crop_xyxy": [],
+    "description": "All three visible saved work modes still selected after the temporary remote filter.",
+    "source_kind": "native_computer_use_screenshot",
+    "local_observation_date": "2026-11-29",
+    "transform": "Exact pixel crop; only explicitly listed opaque redactions; no generative editing or recomposition.",
+    "raw_source": "Retained privately outside Git; browser chrome, identity, resume and unrelated tabs excluded."
+  },
+  {
+    "evidence_id": "E-UI-05",
+    "file": "durable-remote-mode.png",
+    "source_sha256": "12a4904a9c1cba1e3a6c285268f03054d5d266f86696fe05b58b7abeba268447",
+    "published_sha256": "eee8655bbc7131dd706be71856f13ecddcafa01fea5ae52b11a4bb10057261f8",
+    "source_dimensions": [
+      954,
+      757
+    ],
+    "crop_box_xyxy": [
+      250,
+      548,
+      682,
+      625
+    ],
+    "redactions_relative_to_crop_xyxy": [],
+    "description": "Remote-only selection persists after Save and a page reload.",
+    "source_kind": "native_computer_use_screenshot",
+    "local_observation_date": "2026-11-29",
+    "transform": "Exact pixel crop; only explicitly listed opaque redactions; no generative editing or recomposition.",
+    "raw_source": "Retained privately outside Git; browser chrome, identity, resume and unrelated tabs excluded."
+  },
+  {
+    "evidence_id": "E-UI-06",
+    "file": "salary-work-type.png",
+    "source_sha256": "cb42526de4a77572f47b08cee63dc737a208e44d2e4f62be6142a4f252347066",
+    "published_sha256": "b7cc4e9f0e18d1d0d88e7d02b8aaaa1e967a5a3fd3e383d7d3f6d74fd531259f",
+    "source_dimensions": [
+      954,
+      757
+    ],
+    "crop_box_xyxy": [
+      252,
+      388,
+      911,
+      446
+    ],
+    "redactions_relative_to_crop_xyxy": [],
+    "description": "Job detail states the monthly salary range, remote mode and internship type; unrelated profile evidence excluded.",
+    "source_kind": "native_computer_use_screenshot",
+    "local_observation_date": "2026-11-29",
+    "transform": "Exact pixel crop; only explicitly listed opaque redactions; no generative editing or recomposition.",
+    "raw_source": "Retained privately outside Git; browser chrome, identity, resume and unrelated tabs excluded."
+  },
+  {
+    "evidence_id": "E-UI-07",
+    "file": "tracker-stages.png",
+    "source_sha256": "172f85948fabaa1633a1cc233259aaaf298b9dd34a10952b45aa9a6f0a60c139",
+    "published_sha256": "bd0bc4041ac855a8e3c31942f3d659a1998eb9e4af27efcb4ea0f093f5ac8848",
+    "source_dimensions": [
+      954,
+      757
+    ],
+    "crop_box_xyxy": [
+      245,
+      242,
+      874,
+      285
+    ],
+    "redactions_relative_to_crop_xyxy": [
+      [
+        48,
+        5,
+        82,
+        35
+      ],
+      [
+        195,
+        5,
+        228,
+        35
+      ],
+      [
+        324,
+        5,
+        357,
+        35
+      ],
+      [
+        451,
+        5,
+        485,
+        35
+      ],
+      [
+        560,
+        5,
+        607,
+        35
+      ]
+    ],
+    "description": "Read-only tracker headers. Record counts redacted; application cards and account identity excluded.",
+    "source_kind": "native_computer_use_screenshot",
+    "local_observation_date": "2026-11-29",
+    "transform": "Exact pixel crop; only explicitly listed opaque redactions; no generative editing or recomposition.",
+    "raw_source": "Retained privately outside Git; browser chrome, identity, resume and unrelated tabs excluded."
+  },
+  {
+    "evidence_id": "E-UI-08",
+    "file": "followup-card-count.png",
+    "source_sha256": "d9a43c2db7530866186f8f705f904fd7ba70a6643e04db09a82403f53afd99d0",
+    "published_sha256": "2ebadbc966862d80dc92a2215707539cd583be1dabbbe05b017a0c33a0881951",
+    "source_dimensions": [
+      954,
+      757
+    ],
+    "crop_box_xyxy": [
+      232,
+      176,
+      665,
+      205
+    ],
+    "redactions_relative_to_crop_xyxy": [],
+    "description": "Modified-prompt follow-up displays one new job; original nine-job batch is a separate historical group.",
+    "source_kind": "native_computer_use_screenshot",
+    "local_observation_date": "2026-11-29",
+    "transform": "Exact pixel crop; no generative editing or recomposition.",
+    "raw_source": "Retained privately outside Git; account identity, private records and browser chrome excluded."
+  }
+]

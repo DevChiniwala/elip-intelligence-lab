@@ -1,6 +1,6 @@
 # Proposed architecture: independent implementation
 
-This is the original `elip-intelligence-lab` design, **not a description of Elip's internals**. The public sources support the relevance of preference continuity and explained fit; authenticated defects remain unverified. [DESIGN.md](DESIGN.md) covers the original rationale.
+This is the original `elip-intelligence-lab` design, **not a description of Elip's internals**. The public sources support preference continuity and explained fit. Authorized UI observations now motivate a consistent candidate-card/verified-shortlist contract; they do not reveal private ranking internals. [DESIGN.md](DESIGN.md) covers the original rationale.
 
 ```mermaid
 flowchart LR
@@ -22,6 +22,12 @@ flowchart LR
   Suggest --> Preview
   API --> Eval[Executed regression fixtures / honest metrics]
 ```
+
+## Endorsed recommendations versus retrieved candidates
+
+The observed UI-COUNT-01 case returned nine visible cards for a five-result request before introducing a four-job shortlist. A later more explicit request returned one card and one final named role, respecting the cap. A possible early-rendering pipeline is only a hypothesis. Independently, define a shared response with `eligible`, `needs_verification`, `excluded`, `requested_limit`, evidence references and a run ID. Apply the limit to the endorsed `eligible` collection after validation; generate cards and summary from the same IDs. Exploratory candidates, if displayed before verification, need a distinct label and final reconciliation.
+
+The lab already separates unknown evidence from eligible matches and applies structured constraints. This is an integration contract proposal, not a claimed Elip fix. An offline nine-card observation fixture detects the historical mismatch without contacting Elip. A host integration should test ID equality, limit adherence and delayed-verification behavior in its own UI/API path. Additional validation may increase time to first endorsed result; measure both consistency and latency.
 
 ## State and authority
 

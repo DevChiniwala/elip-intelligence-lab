@@ -1,37 +1,43 @@
 # Implementation and investigation roadmap
 
-This roadmap extends an existing original implementation. Priorities are proposed and depend on evidence; they are not claims about Elip's internal roadmap.
+Updated **2026-11-29**. This extends a working original prototype. Proposed priorities are not claims about Elip's internal roadmap.
 
-| Workstream | Status | Acceptance evidence |
+| Workstream | Status | Evidence / remaining limit |
 |---|---|---|
-| Permitted scope / REA readiness | Completed | Written scope; pinned REA 6.10.1 and supported Node; actual scoped local MCP calls; no global MCP registration changed. |
-| Public architecture / competitive sources | Completed within public scope | Timestamped public browser metadata and linked official product docs. Server architecture explicitly unknown. |
-| Authenticated baseline | Blocked | User reports login, but browser tool rejects permission; isolated browser returns 403. Need one approved normal UI session, not cookie transfer or a bypass. |
-| Nine one-variable recommendation trials | Prepared, not executed | Machine-readable experiments with relevance/constraint/uncertainty labels and restoration rules. |
-| Persistence, old preference, freshness, duplicates and tailoring trials | Prepared, not executed | Repeated session/claim observations; no applications sent. |
-| Temporal memory / preview / outcome feedback | Existing original implementation | Persistent versions, CAS transactions, snapshot isolation, event history and confirmed feedback tests. |
-| Temporary search / explicit negative intent | Implemented independently | Request-scoped UI/API context, hard-constraint intersection, bounded soft penalties, audit snapshots, regression checks. |
-| Metric and resume-fact fixtures | Executed locally | Actual generated JSON; unknown measurements remain null and deliberately faulty synthetic examples are detected. |
-| Browser, CI and public publication | Completed for the independent prototype | Both database suites, six browser tests, Docker smoke, Pages build/deploy and public-URL workflow passed; see [receipt](docs/research-verification.json). |
+| Scope / REA readiness | Completed | Written boundary; REA 6.10.1 actual scoped MCP calls; no global registration, native debugger or account-token transfer. |
+| Public research | Completed within scope | Official sources, public CDP metadata and first-party capability distinctions; private server technology unknown. |
+| Authorized app baseline | Executed | Native Chrome account UI observed; original visible state restored and reloaded. Earlier access restriction retained historically. |
+| Work mode / temporary scope / explicit negative strength | Executed with limited scope | Nine-card incident plus one-card passing follow-up, fixed-three remote filter, fixed-nine soft/hard comparison; not general ranking quality. |
+| Compensation uncertainty | Partially executed | Strict threshold response and one corroborated survivor; excluded sources not fully adjudicated. |
+| Role / skills / stage / seniority / aspiration ranking | Unexecuted | Preserve trial ledger; need isolated contexts and meaningful source labels. |
+| Persistence / historical memory | Partial | Same-session reload observed; fresh login/device and historical reconstruction untested. |
+| Duplicates / freshness / resume facts | Partial surface review only | Canonical cohort audit, availability verification and controlled original/draft comparison still unexecuted. |
+| Tracker | Read-only observation | Board/List and six stages visible; transition and outcome-learning experiments not performed on real records. |
+| Temporal memory / previews / tracker feedback | Implemented independently | Persisted history, CAS, fair preview snapshots, application events, consent-backed feedback and synthetic end-to-end checks. |
+| Search context / hard-soft negatives | Implemented independently | Request-scoped UI/API context, bounded reversible penalties, hard intersection and audit snapshots. |
+| Recorded-observation replay | Executed | Anonymous fixture, count audit, null unknown metrics, eight image hashes and five audit tests. |
+| CI / public app | Published | Both database suites, browser checks, Compose and Pages passed for the unchanged deployed implementation. [Receipt](docs/research-verification.json). |
 
-## 1. Unblock useful account observations
+## 1. Reproduce the highest-evidence issue
 
-Use a normal approved browser connection in the authorized account. Record only a sanitized current-preference baseline and visible functional surfaces. Confirm that the selected profile is safe for reversible preference tests. Do not invent a new candidate resume in a public employer-visible account. Read settings before changing them, preserve the baseline privately and restore through normal controls.
+The more explicit follow-up respected the cap; retain that counterevidence. Repeat UI-COUNT-01 with the original cap wording and work mode in a clean permitted conversation, then a second supported intent. Capture requested count, candidate cards, verification completion and final endorsed IDs separately. Do not submit applications. Establish frequency before estimating impact. The original incident is sufficient to propose a contract improvement, not to diagnose a private tool pipeline.
 
-Start with remote-only versus remote-or-Bengaluru, then one negative preference. Repeat only if an apparent failure warrants confirmation. This provides more decision value than extracting additional static code. If the browser remains inaccessible, retain unexecuted trials and the explicit coverage limitation.
+Acceptance: explicit, independently reviewed observations establish whether counts/IDs disagree and whether exploratory candidates are labelled. A nine-candidate/four-eligible fixture should produce four endorsed cards under a five-result cap. Measure validated-result latency so correctness improvements do not conceal a responsiveness regression.
 
-## 2. Validate priority opportunities
+## 2. Finish source adjudication before ranking claims
 
-For OPP-CTX-02, test temporary-vs-lasting scope before expanding the memory inspector. For OPP-EXP-03, adjudicate missing salary/eligibility and explanation claims rather than relying on a compatibility number. For OPP-RES-05, independently compare numbers, dates, seniority, qualifiers and attribution in a reviewed draft. Do not send it. Promote an opportunity to an issue only after reproducing actual vs expected behavior with cited evidence.
+Prioritize the remaining salary/eligibility evidence and canonical requisition identities over additional unlabelled searches. Record source/checked-at values; preserve unknowns. Test the saved-city suspicion only with a verified saved baseline; the unsaved control already retained tags. Compare a controlled original/tailored resume pair privately, checking attribution, scope, dates, numbers and qualifiers without sending it.
 
-## 3. Integrate the smallest proven improvements
+Then execute the five remaining ranking-variable experiments with profile facts unchanged, independent relevance labels, one changed preference and restoration. If fresh-thread isolation is unavailable, state the limitation rather than treating conversation carryover as durable-memory failure. Test fresh-login/device retention only through normal authorized access.
 
-The lab's memory service can sit behind a host platform's own authentication and profile adapter. Pass temporary context separately from durable memory writes. Use the existing shared ranking/preview engine rather than separate comparison heuristics. Preserve original context on application records. Continue treating feedback as a consent workflow, not a trained reinforcement-learning system.
+## 3. Integrate original improvements through narrow contracts
 
-Add a provenance inspector or confirmation prompt only where research shows users need it. Keep positive/negative and hard/soft semantics explicit; adding a negative weight without defining missing-evidence and contradiction behavior is insufficient.
+The lab can provide memory/preview or application/feedback independently behind a host platform's own identity and corpus adapters. Use one shared ranking engine and one typed eligible/verification/excluded result contract; distinguish retrieval candidates from endorsed recommendations. Pass temporary context separately from durable writes. Preserve original recommendation context when saving applications.
 
-## 4. Measure before scaling
+History, provenance, corrections and outcome suggestions should be exposed progressively. Existing positive scope/strength behavior should be retained, not replaced merely because internal implementation is unknown. No mass applications, recruiter messaging or hidden fact rewriting belong in this integration.
 
-Expand beyond one synthetic profile and one engineer's labels before tuning weights. Use licensed corpus snapshots, multiple intents and independent judgments. Track correction rate, hard-constraint breaches, unknown-evidence coverage, explanation support, suggestion acceptance/dismissal and task completion. Downstream interview/offer conversion is observational and heavily confounded; do not claim causation from this prototype.
+## 4. Scale evidence before model complexity
 
-Defer semantic cross-encoders, queues and learned feedback weights until relevance and latency measurements justify them. Resume generation requires claim-level review beyond the structured fixture. Production identity, retention/deletion, hosting controls and audit access must be supplied by the integrating platform.
+Expand beyond one synthetic profile, one live account and engineer-authored labels. Use consented profiles, licensed corpus snapshots, independent judges and repeated time windows. Track constraint breaches, unknown coverage, card/text consistency, correction rate, explanation support and suggestion acceptance/dismissal. Interviews/offers are observational outcomes with strong selection bias; do not claim causation.
+
+Defer queues, cross-encoders and learned feedback weights until retrieval relevance and latency evidence justify them. Production identity, retention, deletion, hosting access control and audit permissions must be supplied and verified by the integrating platform. The live Pages edition remains a private-to-device synthetic demo, not a multi-user production backend.

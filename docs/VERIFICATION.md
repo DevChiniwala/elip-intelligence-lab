@@ -50,6 +50,13 @@ The test corpus and candidate data are fabricated. Evaluation relevance labels a
 - [Pages workflow](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46174994746) built, tested and deployed successfully. The updated public-URL workflow passed (1 passed, displayed 1.1m), including backend-acknowledged temporary exclusion and clearing.
 - Live temporary-search controls passed desktop and 390×844 checks, no document overflow, page errors or HTTP API calls. Actual [desktop](screenshots/search-context-live.png) and [mobile](screenshots/search-context-mobile-live.png) screenshots were reviewed.
 - Public research used actual REA 6.10.1 MCP discovery/inspection plus CDP on fresh exact-origin public pages. No authenticated captures or account information were published.
-- **Authenticated Elip trials remain unexecuted.** The research browser returned 403 and native browser access was rejected despite reported manual login. This is not evidence of personalization defects.
+- At this Nov 28 checkpoint, authenticated trials were unavailable. **Superseded for native access by the Nov 29 supplement below.** The isolated-browser 403 remains a historical access observation.
 
 Current receipts: [research-verification.json](research-verification.json), [ci-verification.json](ci-verification.json), [pages-deployment.json](pages-deployment.json). Earlier sections retain the original deployment checkpoint. This final documentation update changes no implementation.
+
+
+## Authorized account research supplement
+
+2026-11-29 local time. Native Chrome access worked after user approval. A nine-card incident, a one-card passing follow-up, fixed-cohort scope/pay/negative comparisons and a saved-mode reload were observed. Read-only tracker and resume surfaces were inspected. Original visible settings were restored and reloaded; no applications or resume approvals were submitted. [Sanitized observations and eight reviewed crops](evidence/elip-2026-11-29/README.md).
+
+The offline account-observation replay and image integrity check executed successfully, as did **five audit tests** and the separate synthetic metric fixture. Unknown aggregate quality metrics remain null. This update changes research artifacts and CI audit checks; it changes no deployed application runtime. The implementation tests and deployment receipts above remain tied to their actual source commit.

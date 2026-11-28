@@ -33,16 +33,13 @@ report = {
     ),
     "vendor_measurements": {
         "subject": "elip_authenticated_product",
-        "status": "not_executed_access_blocked",
-        "recommendation_cohorts": 0,
-        "precision_at_5": None,
-        "hard_constraint_violation_rate": None,
-        "response_latency_ms": None,
+        "status": "recorded_separately_not_part_of_synthetic_fixture",
+        "report": "evals/account-observations.json",
     },
     "limitations": [
         "Synthetic metric calculation is not Elip performance.",
         "Structured resume facts and labels were authored by the coding agent, without independent human adjudication; natural-language extraction is not evaluated.",
-        "No live recommendation cohort or authenticated baseline was available.",
+        "Authenticated UI observations are replayed separately; these synthetic scores must not be attributed to Elip.",
     ],
 }
 output = ROOT / "evals/research-metrics.json"

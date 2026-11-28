@@ -2,8 +2,8 @@
   "schema_version": 1,
   "subject": "elip_authenticated_product",
   "prepared_on": "2026-11-28",
-  "status": "not_executed_access_blocked",
-  "baseline": "Must be observed in approved account; no invented candidate profile.",
+  "status": "limited_authenticated_observations_executed_remaining_trials_unexecuted",
+  "baseline": "Observed privately in authorized account; public projection excludes identity and unrelated profile facts. Existing master chat, not an isolated conversation.",
   "k": 5,
   "max_recorded_jobs": 10,
   "restoration": "A -> B -> A via normal UI where supported; stop if state cannot be safely restored.",
@@ -24,7 +24,8 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "No controlled ranking-variable comparison executed; do not assign a quality score."
     },
     {
       "id": "EXP-02",
@@ -42,7 +43,8 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "No controlled ranking-variable comparison executed; do not assign a quality score."
     },
     {
       "id": "EXP-03",
@@ -60,17 +62,18 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "No controlled ranking-variable comparison executed; do not assign a quality score."
     },
     {
       "id": "EXP-04",
       "variable": "compensation",
       "name": "Compensation",
       "procedure": "Change only the minimum in a stated currency/period; label missing ranges unknown.",
-      "execution_status": "not_executed",
+      "execution_status": "partial_coverage_original_trial_incomplete",
       "before": null,
       "after": null,
-      "restored": null,
+      "restored": "Original visible baseline restored and reloaded; test messages remain in authorized chat.",
       "metrics": null,
       "confounders_to_record": [
         "corpus churn",
@@ -78,7 +81,9 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "Fixed-nine explicit minimum-pay response; one survivor source-corroborated; no complete exclusion audit.",
+      "observation_id": "OBS-PAY-01"
     },
     {
       "id": "EXP-05",
@@ -96,7 +101,8 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "No controlled ranking-variable comparison executed; do not assign a quality score."
     },
     {
       "id": "EXP-06",
@@ -114,17 +120,18 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "No controlled ranking-variable comparison executed; do not assign a quality score."
     },
     {
       "id": "EXP-07",
       "variable": "work_mode",
       "name": "Work mode",
       "procedure": "Compare remote vs hybrid using a supported scoped control; preserve location independently if possible.",
-      "execution_status": "not_executed",
+      "execution_status": "partial_coverage_original_trial_incomplete",
       "before": null,
       "after": null,
-      "restored": null,
+      "restored": "Original visible baseline restored and reloaded; test messages remain in authorized chat.",
       "metrics": null,
       "confounders_to_record": [
         "corpus churn",
@@ -132,17 +139,19 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "Fixed-three temporary remote filter plus saved remote-only reload and fresh nine-card batch; baseline restored.",
+      "observation_id": "OBS-SEARCH-01"
     },
     {
       "id": "EXP-08",
       "variable": "negative",
       "name": "Negative preference",
       "procedure": "Compare no exclusion with frontend-heavy dispreference; distinguish soft from hard.",
-      "execution_status": "not_executed",
+      "execution_status": "partial_coverage_original_trial_incomplete",
       "before": null,
       "after": null,
-      "restored": null,
+      "restored": "Original visible baseline restored and reloaded; test messages remain in authorized chat.",
       "metrics": null,
       "confounders_to_record": [
         "corpus churn",
@@ -150,7 +159,9 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "Company avoidance soft-to-hard strength pair; original frontend-scope weight experiment not executed.",
+      "observation_id": "OBS-NEG-01"
     },
     {
       "id": "EXP-09",
@@ -168,17 +179,18 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "No controlled ranking-variable comparison executed; do not assign a quality score."
     },
     {
       "id": "EXP-10",
       "variable": "temporary",
       "name": "Temporary context",
       "procedure": "One-search instruction then repeat baseline with no context; inspect memory revision/state.",
-      "execution_status": "not_executed",
+      "execution_status": "partial_coverage_original_trial_incomplete",
       "before": null,
       "after": null,
-      "restored": null,
+      "restored": "Original visible baseline restored and reloaded; test messages remain in authorized chat.",
       "metrics": null,
       "confounders_to_record": [
         "corpus churn",
@@ -186,17 +198,19 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "Temporary filter preserved visible saved work modes; hidden/fresh-thread memory not tested.",
+      "observation_id": "OBS-TEMP-01"
     },
     {
       "id": "EXP-11",
       "variable": "retention",
       "name": "Cross-session retention",
       "procedure": "New conversation and normal reload; only claim cross-device retention if independently tested.",
-      "execution_status": "not_executed",
+      "execution_status": "partial_coverage_original_trial_incomplete",
       "before": null,
       "after": null,
-      "restored": null,
+      "restored": "Original visible baseline restored and reloaded; test messages remain in authorized chat.",
       "metrics": null,
       "confounders_to_record": [
         "corpus churn",
@@ -204,17 +218,19 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "Saved-mode page reload only, same auth session; original cross-session trial incomplete.",
+      "observation_id": "OBS-SAVE-01"
     },
     {
       "id": "EXP-12",
       "variable": "outdated",
       "name": "Outdated preference",
       "procedure": "Clear A-to-B update then fresh query; check current vs superseded preference evidence.",
-      "execution_status": "not_executed",
+      "execution_status": "partial_coverage_original_trial_incomplete",
       "before": null,
       "after": null,
-      "restored": null,
+      "restored": "Original visible baseline restored and reloaded; test messages remain in authorized chat.",
       "metrics": null,
       "confounders_to_record": [
         "corpus churn",
@@ -222,17 +238,19 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "Pending role draft separation observed; historical outdated-memory trial incomplete.",
+      "observation_id": "OBS-DRAFT-01"
     },
     {
       "id": "EXP-13",
       "variable": "duplicates",
       "name": "Duplicate and freshness audit",
       "procedure": "Use visible canonical requisition identity, posted/checked/expiry evidence; a carousel is excluded.",
-      "execution_status": "not_executed",
+      "execution_status": "partial_coverage_original_trial_incomplete",
       "before": null,
       "after": null,
-      "restored": null,
+      "restored": "Original visible baseline restored and reloaded; test messages remain in authorized chat.",
       "metrics": null,
       "confounders_to_record": [
         "corpus churn",
@@ -240,17 +258,19 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "One canonical source inspected; cohort duplicate/freshness adjudication incomplete.",
+      "observation_id": "OBS-PAY-01"
     },
     {
       "id": "EXP-14",
       "variable": "resume",
       "name": "Resume faithfulness",
       "procedure": "Compare a reviewed draft against source claims including numbers, qualifiers and attribution; never send it.",
-      "execution_status": "not_executed",
+      "execution_status": "partial_coverage_original_trial_incomplete",
       "before": null,
       "after": null,
-      "restored": null,
+      "restored": "Original visible baseline restored and reloaded; test messages remain in authorized chat.",
       "metrics": null,
       "confounders_to_record": [
         "corpus churn",
@@ -258,7 +278,11 @@
         "model stochasticity",
         "missing fields",
         "account/profile state"
-      ]
+      ],
+      "coverage_note": "Version/preview surfaces reviewed; controlled fact-preservation audit not executed.",
+      "observation_id": "OBS-RES-01"
     }
-  ]
+  ],
+  "updated_on_local": "2026-11-29",
+  "observations": "datasets/research/account_observations.json"
 }

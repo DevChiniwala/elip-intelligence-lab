@@ -1,6 +1,6 @@
 # Sanitized investigation evidence
 
-Public-source research on 2026-11-28. **No authenticated Elip recommendation experiment has been executed.** The user reported login, but browser permissions remained unavailable. [Scope](../../INVESTIGATION_SCOPE.md) · [Teardown](../../../PRODUCT_TEARDOWN.md) · [Issue register](../../../ISSUE_REGISTER.md).
+Historical public-source checkpoint on 2026-11-28: authenticated experiments were unavailable at that checkpoint. **Superseding Nov 29 account observations are recorded separately in the [authorized supplement](../elip-2026-11-29/README.md).** The original access receipts remain unchanged. [Scope](../../INVESTIGATION_SCOPE.md) · [Teardown](../../../PRODUCT_TEARDOWN.md) · [Issue register](../../../ISSUE_REGISTER.md).
 
 | ID | Artifact | Classification |
 |---|---|---|
@@ -8,7 +8,7 @@ Public-source research on 2026-11-28. **No authenticated Elip recommendation exp
 | E-PUBLIC-01/02 | [Public browser observations](public-browser-observations.json) | Observed public metadata, with REA evidence identities |
 | E-ACCESS-01 | [Access observations](access-observations.json) | 403 / native-tool permission rejection, not product quality |
 | Sources | [Source index](sources.json) | Vendor documentation, not runtime verification |
-| Planned trials | [Experiments](../../../datasets/research/experiments.json) | Prepared/unexecuted; null before/after/metrics |
+| Trial ledger | [Experiments](../../../datasets/research/experiments.json) | Current ledger includes Nov 29 limited coverage; not an all-executed benchmark |
 | Synthetic metrics | [Executed artifact](../../../evals/research-metrics.json) | Original deliberately mixed-quality fixtures |
 
 Only heading crops are published: [Elip](e-public-01-heading.png), [Tsenta](e-public-02-heading.png), [access block](access-block-heading.png). The block crop excludes IP, Ray ID and browser chrome. No profiles, HARs, credentials, account pages, resumes, private messages, source maps or downloaded proprietary assets are included.

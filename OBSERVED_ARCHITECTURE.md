@@ -1,47 +1,51 @@
 # Observable architecture
 
-2026-11-28. This diagram describes user-facing contracts, not Elip's private implementation. Solid public-documentation edges do not establish the technology behind them.
+Evidence window: **2026-11-28–29**. This is a functional map of visible surfaces and documented boundaries. It is not recovered server architecture. [Public evidence](docs/evidence/elip-2026-11-28/README.md) · [Authorized UI evidence](docs/evidence/elip-2026-11-29/README.md).
 
 ```mermaid
 flowchart TB
-  Human[Candidate] --> Public[Public Elip marketing site: observed]
+  Human[Authorized candidate] --> Public[Public Elip site: observed]
   Public --> Entry[Documented dashboard entry]
-  Entry --> Gate[Observed redirect to app origin / Cloudflare 403 in research browser]
-  Human -. user reported signed-in session .-> App[Authenticated web app: UI unobserved by agent]
-  App -. documented behavior .-> Career[Conversation / resume / career preferences]
-  Career -. unknown implementation .-> State[(Server memory and identity: UNKNOWN)]
-  Career -. unknown implementation .-> Rank[Retrieval, filtering, ranking: UNKNOWN]
-  Jobs[Partner roles + public listings: documented] -. unknown ingestion .-> Rank
-  Rank -. documented output .-> Explain[Explained matches + open questions]
-  Career -. documented behavior .-> Tailor[Resume tailoring + candidate review]
-  Tailor -. approved partner flow .-> Intro[Introduction / resume sharing contract]
-  Agent[User-approved AI app] --> OAuth[Elip OAuth: documented]
-  OAuth --> MCP[Public MCP address / server card]
-  MCP -. documented capability .-> Career
-  MCP -. documented search .-> Rank
-  MCP -. documented edit/export .-> Tailor
-  MCP -. explicitly unavailable .-> NoSend[MCP cannot apply or contact companies]
+  Entry --> App[Signed-in Chrome app: observed Nov 29]
+  App --> Chat[Master chat / messages / result batches]
+  App --> Settings[Saved search / Save and Discard]
+  Chat --> Draft[Conversational role draft: observed, unconfirmed]
+  Settings --> Reload[Saved work mode survives same-session reload]
+  Chat --> Picks[Dated picks / fit labels / job details]
+  Picks --> Explain[Pay / work mode / skills / Elip take]
+  Picks --> External[Visible external Apply link: not followed to submit]
+  App --> Tracker[Board and List / six visible stages: read only]
+  App --> Resumes[Original versions / tailored preview: read only]
+  Chat -. unknown implementation .-> Server[Server identity / memory / orchestration: UNKNOWN]
+  Settings -. unknown implementation .-> Server
+  Server -. unknown retrieval and ranking .-> Picks
+  Sources[Partner and public jobs: documented] -. unknown ingestion .-> Server
+  Agent[User-approved AI app] --> OAuth[OAuth / public MCP: documented]
+  OAuth -. documented tools .-> Server
+  OAuth -. explicitly unavailable .-> Boundary[MCP cannot apply or contact companies]
 ```
 
-## Evidence-based technology identification
+## Observable boundaries
 
-| Component | Evidence | Classification / limit |
+| Boundary | Evidence | What it does not establish |
 |---|---|---|
-| Public Elip assets | A loaded script used `/_next/static/chunks/…`. | Observed path; Next.js-style build is an inference. This does not identify the authenticated app. |
-| Public Tsenta assets | Loaded chunk paths included `_next` and a `turbopack` filename. | Observed names; consistent with a Next.js build. No private API framework follows from it. |
-| App access boundary | Browser received a Cloudflare-branded HTTP 403 page. | Observed for this browser/session; not proof of an Elip application outage or a particular origin host. |
-| MCP transport/auth | Public server card declares Streamable HTTP, OAuth2, tools and resources. | Documented public interface, not a live protocol test. |
-| Browser instrumentation | Chrome 158, REA 6.10.1, exact-origin CDP target discovery/inspection. | Observed investigation toolchain; not a product dependency. |
-| React version, state/query library, database, queues, embeddings, LLM provider, orchestration | No sufficient first-party runtime evidence collected. | Unknown. Do not substitute technologies from this independent repository. |
+| Conversation vs saved settings | Existing role draft was not the saved role; tests explicitly left it unconfirmed. | Full extraction contract, memory versioning or all implicit writes. |
+| Temporary vs lasting intent | Remote-only filter of a fixed three-job cohort retained two; saved work modes stayed unchanged. A separate explicit Save persisted remote-only through reload. | Hidden memory isolation, retention across login/device or universal scope correctness. |
+| Candidate pool vs final shortlist | One request capped at five rendered nine cards; assistant introduced four and acknowledged the discrepancy. A more explicit follow-up returned one card and one named role. | Retrieval cutoff, tool schema, model prompt, backend race or any particular root cause. |
+| Job evidence | Detail page exposed pay/work/type, fit explanation, skill checklist and a public source link. One listing was publicly corroborated. | Ground truth for every qualification or all recommendations. |
+| Applications | Tracker exposes Board/List and six stages. Existing records not modified. | Transition validation, event sourcing, deduplication, feedback learning or automatic updates. |
+| Resume workflow | Original versions and a tailored preview are visible. | Whether every edit preserves numeric claims; no controlled paired audit. |
 
-See [public browser observations](docs/evidence/elip-2026-11-28/public-browser-observations.json) and [access record](docs/evidence/elip-2026-11-28/access-observations.json). No JavaScript bundle reconstruction, source-map recovery, private endpoint probing, cookie reads or authenticated network bodies were used.
+## Technology identification
 
-## Documented functional boundaries
+Public Elip assets used `/_next/static/chunks/` paths; public Tsenta assets included `_next` and a turbopack filename. These observations are consistent with Next.js-style builds, an **inference** about public assets only. They do not establish the authenticated application's framework/version, state library or API technology. The app's normal navigation visibly uses the chat and inbox surfaces plus query-selected panes. URL shape does not prove a particular router implementation.
 
-[Elip's agent page](https://tryelip.ai/agents) and [server card](https://tryelip.ai/.well-known/mcp/server-card.json), accessed 2026-11-28, establish a public MCP address and a resume prerequisite. The stated capabilities include finding/reading jobs, changing preferences and editing/exporting resumes. They explicitly exclude applying or contacting companies. This is not browser WebMCP: a page's experimental `navigator.modelContext` registrations would be a different interface. No such registration is claimed here.
+Chrome 158 and REA 6.10.1 describe the research toolchain, not Elip dependencies. Public server-card metadata declares Streamable HTTP, OAuth2 and job/preference/resume capabilities. This is a documented public interface, not an authenticated protocol test. [Agents](https://tryelip.ai/agents), [server card](https://tryelip.ai/.well-known/mcp/server-card.json), accessed 2026-11-28.
 
-[Candidate questions](https://tryelip.ai/questions), accessed 2026-11-28, distinguish public listings from Elip partner opportunities and describe candidate approval before sharing tailored material. That suggests a functional separation between recommendation, document review and introductions (**inference**). It does not prove separate services, durable workflows, a particular consent schema or a transaction implementation.
+React version, backend language/framework, database, vector store, embeddings, LLM provider, queues, ranking weights, training policy and deployment topology remain **unknown**. A successful remote filter could arise from several implementations. A persisted UI value does not distinguish structured memory from other persistence methods. No proprietary source maps, bundles, tokens, browser storage or authenticated network bodies were extracted.
 
-## Unknown server architecture
+## Access chronology and instrumentation
 
-Persistence across visits could use structured memory, conversation summarization, retrieval, or several methods. Observed personalization alone would not distinguish them. Similarly, constrained outputs do not prove pre-filtering: retrieval followed by filtering, reranking or manual curation could produce the same result. Backend components, training signals, corpus refresh guarantees and deletion semantics remain unknown until established through authorized evidence or public technical documentation.
+The Nov 28 isolated research browser received Cloudflare 403 and native tool permission was initially unavailable. The user then approved access and left Chrome idle. On Nov 29 local time, native Computer Use read and operated the authorized account successfully. The existing signed-in Chrome had no exposed CDP debugging port; it was neither restarted with one nor attached to REA. Public CDP/REA observations and authenticated native observations are different evidence channels. Historical access records remain intact and are superseded only as to current native availability.
+
+The public FAQ distinguishes partner introductions from public-listing applications and describes candidate review before sharing. This suggests separate recommendation, document-review and introduction responsibilities (**inference**), not separate microservices or known transaction boundaries. [Candidate questions](https://tryelip.ai/questions), accessed 2026-11-28.

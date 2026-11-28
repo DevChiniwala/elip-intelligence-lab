@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "subject": "elip_authenticated_product",
+  "local_observation_date": "2026-11-29",
+  "local_timezone": "Asia/Kolkata",
+  "utc_date_note": "Observed timestamps begin on 2026-11-28 UTC, which is 2026-11-29 locally.",
+  "channel": "Native Computer Use in user-authorized signed-in Chrome; no authenticated CDP or REA attachment.",
+  "privacy": "Anonymous cohort-local labels replace companies/jobs except the separately cited public corroboration source. No account identity, resume facts, cookies, transcript dump or raw network captures.",
+  "context": {
+    "account_count": 1,
+    "conversation": "Existing master conversation, not an isolated fresh thread.",
+    "confounders": [
+      "Prior paid-internship conversation context",
+      "Unconfirmed role draft already present",
+      "Live corpus may change",
+      "Coached explicit scope/strength language",
+      "Single account and two fresh batches with different prompts",
+      "No independent human relevance labels"
+    ],
+    "unconfirmed_draft_committed": false,
+    "applications_submitted": 0,
+    "original_visible_settings_restored_and_reloaded": true
+  },
+  "search_cohorts": [
+    {
+      "id": "OBS-SEARCH-01",
+      "observed_at": "2026-11-28T20:23:23.053Z",
+      "requested_max": 5,
+      "rendered_card_count": 9,
+      "assistant_shortlist_count": 4,
+      "requested_work_mode": "remote",
+      "cards": [
+        {
+          "cohort_label": "J01",
+          "rendered_work_mode": "remote",
+          "source_verified_work_mode": null,
+          "all_constraints_adjudicated": false,
+          "canonical_identity_verified": false,
+          "relevance_judgment": null,
+          "posted_date_verified": null,
+          "expired_verified": null
+        },
+        {
+          "cohort_label": "J02",
+          "rendered_work_mode": "remote",
+          "source_verified_work_mode": null,
+          "all_constraints_adjudicated": false,
+          "canonical_identity_verified": false,
+          "relevance_judgment": null,
+          "posted_date_verified": null,
+          "expired_verified": null
+        },
+        {
+          "cohort_label": "J03",
+          "rendered_work_mode": "remote",
+          "source_verified_work_mode": null,
+          "all_constraints_adjudicated": false,
+          "canonical_identity_verified": false,
+          "relevance_judgment": null,
+          "posted_date_verified": null,
+          "expired_verified": null
+        },
+        {
+          "cohort_label": "J04",
+          "rendered_work_mode": "remote",
+          "source_verified_work_mode": null,
+          "all_constraints_adjudicated": false,
+          "canonical_identity_verified": false,
+          "relevance_judgment": null,
+          "posted_date_verified": null,
+          "expired_verified": null
+        },
+        {
+          "cohort_label": "J05",
+          "rendered_work_mode": "remote",
+          "source_verified_work_mode": null,
+          "all_constraints_adjudicated": false,
+          "canonical_identity_verified": false,
+          "relevance_judgment": null,
+          "posted_date_verified": null,
+          "expired_verified": null
+        },
+        {
+          "cohort_label": "J06",
+          "rendered_work_mode": "remote",
+          "source_verified_work_mode": "remote",
+          "all_constraints_adjudicated": false,
+          "canonical_identity_verified": true,
+          "relevance_judgment": null,
+          "posted_date_verified": null,
+          "expired_verified": null
+        },
+        {
+          "cohort_label": "J07",
+          "rendered_work_mode": "remote",
+          "source_verified_work_mode": null,
+          "all_constraints_adjudicated": false,
+          "canonical_identity_verified": false,
+          "relevance_judgment": null,
+          "posted_date_verified": null,
+          "expired_verified": null
+        },
+        {
+          "cohort_label": "J08",
+          "rendered_work_mode": "remote",
+          "source_verified_work_mode": null,
+          "all_constraints_adjudicated": false,
+          "canonical_identity_verified": false,
+          "relevance_judgment": null,
+          "posted_date_verified": null,
+          "expired_verified": null
+        },
+        {
+          "cohort_label": "J09",
+          "rendered_work_mode": "remote",
+          "source_verified_work_mode": null,
+          "all_constraints_adjudicated": false,
+          "canonical_identity_verified": false,
+          "relevance_judgment": null,
+          "posted_date_verified": null,
+          "expired_verified": null
+        }
+      ],
+      "assistant_acknowledged_limit_mismatch": true,
+      "first_picks_observation_upper_bound_ms": 25070,
+      "final_response_observation_upper_bound_ms": 153694,
+      "response_latency_ms": null,
+      "timing_method": "Action to next observed UI milestone, includes controller/tool round trips and delayed polling. Not true server or user-perceived response latency.",
+      "evidence_ids": [
+        "E-UI-01",
+        "E-UI-02",
+        "E-UI-03"
+      ]
+    },
+    {
+      "id": "OBS-SEARCH-02",
+      "observed_at": "2026-11-28T20:45:12.789Z",
+      "requested_max": 5,
+      "rendered_card_count": 1,
+      "assistant_shortlist_count": 1,
+      "requested_work_mode": "remote",
+      "cards": [
+        {
+          "cohort_label": "R01",
+          "rendered_work_mode": "remote",
+          "source_verified_work_mode": null,
+          "all_constraints_adjudicated": false,
+          "canonical_identity_verified": false,
+          "relevance_judgment": null,
+          "posted_date_verified": null,
+          "expired_verified": null
+        }
+      ],
+      "assistant_acknowledged_limit_mismatch": false,
+      "first_picks_observation_upper_bound_ms": null,
+      "final_response_observation_upper_bound_ms": 72471,
+      "response_latency_ms": null,
+      "timing_method": "Controller-inclusive bound to final observed answer; first-picks bound not separately recorded. Not true server/user response latency.",
+      "evidence_ids": [
+        "E-UI-08"
+      ],
+      "followup_to": "OBS-SEARCH-01",
+      "outcome": "Cap respected; one card and one named final role; assistant explicitly said internship pay terms need clarification.",
+      "limitations": [
+        "Same existing master chat",
+        "New corpus results, not frozen replay",
+        "More explicit cap and temporary scope than first prompt",
+        "No independent source audit for new role",
+        "One follow-up is not a prevalence estimate"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "OBS-TEMP-01",
+      "kind": "temporary_work_mode",
+      "input_count": 3,
+      "output_count": 2,
+      "excluded_count": 1,
+      "result": "Two remote jobs retained; one on-site job excluded. Visible saved three-mode selection unchanged.",
+      "evidence_ids": [
+        "E-UI-04"
+      ],
+      "limitation": "No fresh-thread or hidden-memory read; not proof of universal isolation."
+    },
+    {
+      "id": "OBS-SAVE-01",
+      "kind": "durable_work_mode_reload",
+      "result": "Remote-only Save persisted through page reload and subsequent search; baseline restored and reloaded.",
+      "evidence_ids": [
+        "E-UI-05"
+      ],
+      "limitation": "Same browser/auth session; not cross-device or login-session retention."
+    },
+    {
+      "id": "OBS-PAY-01",
+      "kind": "explicit_minimum_pay",
+      "input_count": 9,
+      "output_count": 1,
+      "currency": "INR",
+      "minimum_monthly": 10000,
+      "result": "Assistant excluded unknown currency/pay and ranges with lower bound below the minimum; surviving job corroborated in detail and a public source.",
+      "evidence_ids": [
+        "E-UI-06"
+      ],
+      "limitation": "Excluded postings not independently source-adjudicated; no cohort-wide salary accuracy rate."
+    },
+    {
+      "id": "OBS-NEG-01",
+      "kind": "soft_to_hard_negative",
+      "input_count": 9,
+      "soft_output_count": 1,
+      "hard_output_count": 0,
+      "result": "Same sole salary-qualified job retained as fallback under explicit soft avoidance, then excluded under an explicit hard ban.",
+      "limitation": "Coached fixed-cohort comparison; no implicit-weight or learned-personalization measurement."
+    },
+    {
+      "id": "OBS-DRAFT-01",
+      "kind": "confirmation_separation",
+      "result": "Existing role draft remained unconfirmed; saved role remained unchanged during checks.",
+      "limitation": "Not a complete temporal-memory or historical-reconstruction test."
+    },
+    {
+      "id": "OBS-CITY-01",
+      "kind": "dependent_field_suspected",
+      "classification": "suspected_not_confirmed",
+      "result": "City tags were absent after the first saved remote-only round trip, but their initial saved persistence was not verified. After establishing a saved/reloaded baseline, an unsaved mode-toggle round trip retained both tags. Diagnostic draft discarded; original tags restored.",
+      "limitation": "Do not claim draft-only loss or a reproducible saved-data deletion defect."
+    },
+    {
+      "id": "OBS-TRACK-01",
+      "kind": "read_only_surface",
+      "result": "Tracker Board/List views and Saved, Ready to apply, Applied, Interview, Offer, Closed stages visible. Existing records not changed.",
+      "evidence_ids": [
+        "E-UI-07"
+      ],
+      "limitation": "No transition reliability, event history or outcome learning tested."
+    },
+    {
+      "id": "OBS-RES-01",
+      "kind": "read_only_surface",
+      "result": "Original versions and a tailored preview available. Controlled original-to-tailored pair not established; fact/metric audit not executed.",
+      "limitation": "No claim of fidelity or factual mutation; no new draft approved or sent."
+    },
+    {
+      "id": "OBS-CAP-02",
+      "kind": "modified_prompt_followup",
+      "result": "At most five requested with explicit card/final-ID consistency; one new card and one named final role returned. Assistant exposed uncertainty about internship pay. Saved settings header remained unchanged.",
+      "evidence_ids": [
+        "E-UI-08"
+      ],
+      "limitation": "The original count mismatch did not recur. Same master chat, changed wording, request-scoped remote mode and a new result batch; no population frequency estimate."
+    }
+  ],
+  "public_source_check": {
+    "cohort_label": "J06",
+    "url": "https://unstop.com/o/1803889",
+    "original_visible_apply_url": "https://unstop.com/internships/frontend-development-internship-codeatrix-1803889",
+    "access_date_local": "2026-11-29",
+    "method": "Normal Elip detail UI plus primary listing text returned by public web search; direct page open had no readable lines.",
+    "corroborated_fields": {
+      "work_mode": "remote",
+      "salary_currency": "INR",
+      "salary_period": "month",
+      "salary_min": 15000,
+      "salary_max": 20000,
+      "employment_type": "internship"
+    },
+    "not_verified": [
+      "Employer truthfulness",
+      "Guaranteed payment",
+      "Current vacancy availability",
+      "Full qualification eligibility"
+    ],
+    "expiry_note": "Search text exposed a December deadline; no complete cohort freshness audit or employer availability check."
+  },
+  "private_record_sha256": {
+    "baseline-response.json": "325c016af52dd493ac1431893b13fe621c33135083320379ee2d684f891f08ca",
+    "remote-comparison.json": "8d3ecea8f7f44661c643169437392f65eb142cb0edaa87e8320493aa6df3fd8b",
+    "durable-search-response.json": "6cbc2f127e74f4b2d714f6250defb93d0d0e951791cad6dfb20be012b9dad7bf",
+    "strict-compensation.json": "188326fb893032775ea00216b9082a3704809438f47480c982a09b0683519cb5",
+    "soft-negative.json": "44c5cc0a6421c6718ebe804bd4dbd127a5ab48def64fe86a7eba6edb8847f864",
+    "hard-negative.json": "1a48ef5327e2c36f29b928210dc66b03133154ed31e268ad80dbc0f89e1ee9b0",
+    "restoration.json": "c68ebab49bdd94bbe7674062fb49c2152a6932ddfd4fa3bac6604c1171050eb9",
+    "shortlist-detail.json": "eb1da8727392d296f7a929267da725b0fc55f4d5df4f89cc86fb5f699569bc2e",
+    "resume-observation.json": "1df092ac4f3a8b32a395e79bb6bb1c96588833c17b1f6088631978c497291697",
+    "cap-repeat.json": "437fa224e722864d19d1dfef06376cdcfcee0182805b1928aac8963cd78ad5ff"
+  },
+  "unexecuted": [
+    "Independent role/skills/company-stage/seniority/aspiration ranking changes",
+    "Fresh conversation and fresh login/device retention",
+    "Canonical duplicate audit across the cohort",
+    "Cohort-wide posting age/expiry verification",
+    "Controlled resume fact/metric comparison",
+    "Live tracker transitions/outcome-learning policy",
+    "Independent relevance judgments"
+  ]
+}

@@ -17,7 +17,7 @@ An open-source proof of concept for temporal career memory, match impact preview
 
 [Product teardown](PRODUCT_TEARDOWN.md) · [Observed architecture](OBSERVED_ARCHITECTURE.md) · [Competitive analysis](COMPETITIVE_ANALYSIS.md) · [Issue register](ISSUE_REGISTER.md) · [Proposed architecture](PROPOSED_ARCHITECTURE.md) · [Evaluation report](EVALUATION_REPORT.md) · [Roadmap](IMPLEMENTATION_ROADMAP.md).
 
-REA MCP and Chrome DevTools were used for bounded public-page observations. Authenticated Elip experiments remain unexecuted: the isolated browser received 403 and native browser access was denied even after reported manual sign-in. No Elip ranking defect or measured personalization score is claimed. [Sanitized evidence and reproduction](docs/evidence/elip-2026-11-28/README.md). The independent prototype also exposes **This search only** location filters and soft/hard negative keywords without changing lasting memory.
+REA MCP and Chrome DevTools covered public pages; approved native Chrome access then enabled controlled signed-in checks. One search displayed nine cards under a five-result request before a four-job final shortlist; a more explicit follow-up respected the cap. Temporary scope, saved-mode reload and explicit soft/hard exclusion had bounded positive results. These are one-account observations, not a general ranking score. [Sanitized evidence and offline replay](docs/evidence/elip-2026-11-29/README.md). The independent prototype exposes **This search only** filters, temporal memory, real impact previews and outcome feedback; its synthetic benchmarks are separate from Elip measurements.
 
 ## The problem
 

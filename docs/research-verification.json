@@ -72,9 +72,24 @@
     "newly_eligible": 31
   },
   "elip_account_experiments": {
-    "executed": 0,
-    "status": "not_executed_access_blocked",
-    "quality_metrics": null
+    "status": "limited_authenticated_observations_executed",
+    "local_observation_date": "2026-11-29",
+    "channel": "Native Computer Use; authenticated REA/CDP not used",
+    "fresh_search_cohorts": 2,
+    "recorded_observation_report": "evals/account-observations.json",
+    "original_visible_settings_restored_and_reloaded": true,
+    "applications_submitted": 0,
+    "precision_at_5": null,
+    "all_profile_hard_constraint_violation_rate": null,
+    "response_latency_ms": null,
+    "unexecuted_trials_preserved": true
   },
-  "public_research": "REA 6.10.1 stdio MCP + Chrome DevTools Protocol; exact-origin public pages only."
+  "public_research": "REA 6.10.1 stdio MCP + Chrome DevTools Protocol; exact-origin public pages only.",
+  "account_research_supplement": {
+    "evidence": "docs/evidence/elip-2026-11-29/README.md",
+    "offline_audit_tests_passed": 5,
+    "cropped_screenshot_hashes_verified": 8,
+    "runtime_changed": false,
+    "historical_implementation_verification_timestamp_preserved": true
+  }
 }

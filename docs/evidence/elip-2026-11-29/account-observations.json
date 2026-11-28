@@ -1,0 +1,9 @@
+{
+  "dataset": "../../../datasets/research/account_observations.json",
+  "observation_date_local": "2026-11-29",
+  "status": "limited_authenticated_observations_executed",
+  "historical_access_limit": "../elip-2026-11-28/access-observations.json",
+  "access_resolution": "User-approved native Chrome became readable; isolated research browser remained separate. No cookies transferred, debugging port exposed or controls bypassed.",
+  "restoration": "All original visible work modes and two city tags restored, saved and verified by reload; diagnostic draft discarded; pending role change never confirmed.",
+  "interpretation": "One observed card-count/shortlist mismatch; positive bounded checks for temporary scope, remote metadata and explicit negative strength. No population quality or private architecture claim. A more explicit follow-up returned one card and one named role under the five-result cap; the mismatch did not recur."
+}

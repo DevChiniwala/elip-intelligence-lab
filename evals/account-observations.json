@@ -1,0 +1,69 @@
+{
+  "subject": "elip_authenticated_product",
+  "local_observation_date": "2026-11-29",
+  "fresh_search_cohorts": 2,
+  "cohorts": [
+    {
+      "id": "OBS-SEARCH-01",
+      "requested_max": 5,
+      "rendered_card_count": 9,
+      "assistant_shortlist_count": 4,
+      "card_limit_excess": 4,
+      "card_limit_mismatch_observed": true,
+      "named_constraint": "work_mode=remote",
+      "rendered_work_mode_assessable": 9,
+      "rendered_work_mode_violations": 0,
+      "rendered_work_mode_violation_rate": 0.0,
+      "rendered_work_mode_unknown": 0,
+      "source_work_mode_assessable": 1,
+      "source_work_mode_violations": 0,
+      "precision_at_5": null,
+      "all_profile_hard_constraint_violation_rate": null,
+      "duplicate_recommendation_rate": null,
+      "explanation_faithfulness_rate": null,
+      "job_freshness_rate": null,
+      "response_latency_ms": null,
+      "observation_bounds_ms": {
+        "first_picks": 25070,
+        "completed_response": 153694
+      },
+      "timing_method": "Action to next observed UI milestone, includes controller/tool round trips and delayed polling. Not true server or user-perceived response latency."
+    },
+    {
+      "id": "OBS-SEARCH-02",
+      "requested_max": 5,
+      "rendered_card_count": 1,
+      "assistant_shortlist_count": 1,
+      "card_limit_excess": 0,
+      "card_limit_mismatch_observed": false,
+      "named_constraint": "work_mode=remote",
+      "rendered_work_mode_assessable": 1,
+      "rendered_work_mode_violations": 0,
+      "rendered_work_mode_violation_rate": 0.0,
+      "rendered_work_mode_unknown": 0,
+      "source_work_mode_assessable": 0,
+      "source_work_mode_violations": 0,
+      "precision_at_5": null,
+      "all_profile_hard_constraint_violation_rate": null,
+      "duplicate_recommendation_rate": null,
+      "explanation_faithfulness_rate": null,
+      "job_freshness_rate": null,
+      "response_latency_ms": null,
+      "observation_bounds_ms": {
+        "first_picks": null,
+        "completed_response": 72471
+      },
+      "timing_method": "Controller-inclusive bound to final observed answer; first-picks bound not separately recorded. Not true server/user response latency."
+    }
+  ],
+  "limitations": [
+    "Prior paid-internship conversation context",
+    "Unconfirmed role draft already present",
+    "Live corpus may change",
+    "Coached explicit scope/strength language",
+    "Single account and two fresh batches with different prompts",
+    "No independent human relevance labels"
+  ],
+  "interpretation": "Descriptive replay of recorded observations; not a live vendor regression run, independent adjudication or population benchmark.",
+  "dataset_sha256": "7730fdfa64317a319d27b6605aa48aeb66bc99c0e94b61d813acc3a3ea3e9d55"
+}
