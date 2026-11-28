@@ -1,4 +1,41 @@
 @import "tailwindcss";
+.browser-runtime-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 42px 0;
+  padding: 12px 16px;
+  border: 1px solid #dedfce;
+  border-radius: 6px;
+  background: #f1f2e8;
+  color: #526144;
+  font-size: 11px;
+}
+.browser-runtime-banner > div {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.browser-runtime-banner strong {
+  font-size: 10px;
+}
+.browser-runtime-banner small {
+  color: #526144;
+  font-size: 9px;
+}
+@media (max-width: 680px) {
+  .browser-runtime-banner {
+    margin: 14px 20px 0;
+    align-items: flex-start;
+  }
+  .browser-runtime-banner small {
+    display: none;
+  }
+  .browser-runtime-banner > div {
+    gap: 6px;
+  }
+}
 @theme inline {
   --color-background: #fbfaf7;
   --color-foreground: #282b27;

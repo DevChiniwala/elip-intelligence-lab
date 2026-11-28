@@ -119,7 +119,9 @@ export function SettingsPage({
             <p>
               {diagnostics.data?.storage === "postgresql"
                 ? "PostgreSQL · native full-text + pgvector retrieval"
-                : "SQLite developer profile · local lexical + reproducible feature-hash embeddings"}
+                : process.env.NEXT_PUBLIC_RUNTIME === "browser"
+                  ? "SQLite in this browser · persisted on this device · reproducible feature-hash embeddings"
+                  : "SQLite developer profile · local lexical + reproducible feature-hash embeddings"}
             </p>
           </div>
           <Tag>{diagnostics.data?.storage ?? "Checking…"}</Tag>

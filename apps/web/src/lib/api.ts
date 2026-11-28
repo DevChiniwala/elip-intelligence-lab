@@ -3,6 +3,10 @@ export async function api<T>(
   method = "GET",
   body?: unknown,
 ): Promise<T> {
+  if (process.env.NEXT_PUBLIC_RUNTIME === "browser") {
+    const { browserApi } = await import("./browser-api");
+    return browserApi<T>(path, method, body);
+  }
   const response = await fetch(`/api/v1${path}`, {
     method,
     headers: { "Content-Type": "application/json" },

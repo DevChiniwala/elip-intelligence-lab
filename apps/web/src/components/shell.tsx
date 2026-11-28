@@ -13,6 +13,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useState } from "react";
+import { BrowserRuntimeBanner } from "@/components/browser-runtime-banner";
 const routes = [
   { path: "/", label: "Overview", icon: House },
   { path: "/memory", label: "Career Memory", icon: Layers3 },
@@ -27,7 +28,13 @@ const routes = [
   { path: "/settings", label: "Settings", icon: Settings2 },
 ];
 export function Shell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  const prefix = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const pathname =
+    (prefix && rawPathname.startsWith(prefix)
+      ? rawPathname.slice(prefix.length)
+      : rawPathname
+    ).replace(/\/$/, "") || "/";
   const [expanded, setExpanded] = useState(false);
   return (
     <div className="workspace">
@@ -104,11 +111,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <span />
               Synthetic demo
             </span>
-            <a href="/api/v1/docs" target="_blank" rel="noreferrer">
+            <a
+              href={
+                process.env.NEXT_PUBLIC_RUNTIME === "browser"
+                  ? `${prefix}/openapi.json`
+                  : "/api/v1/docs"
+              }
+              target="_blank"
+              rel="noreferrer"
+            >
               API reference <ArrowUpRight size={13} />
             </a>
           </div>
         </header>
+        {process.env.NEXT_PUBLIC_RUNTIME === "browser" && (
+          <BrowserRuntimeBanner />
+        )}
         <main id="main" tabIndex={-1}>
           {children}
         </main>

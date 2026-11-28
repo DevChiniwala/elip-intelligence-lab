@@ -18,3 +18,4 @@ playwright-report/
 .local/
 *.egg-info/
 *.tsbuildinfo
+apps/web/public/browser-app.zip
