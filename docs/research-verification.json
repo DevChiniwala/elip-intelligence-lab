@@ -1,0 +1,80 @@
+{
+  "verified_at": "2026-11-28T18:22:30.336415+00:00",
+  "implementation_commit": "62ac75e6d3ed6c8616fe183deff8f3fb9fdcc089",
+  "quality_run": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46174994695",
+  "quality_conclusion": "success",
+  "pages": {
+    "verified_at": "2026-11-28T18:20:12.391Z",
+    "url": "https://devchiniwala.github.io/elip-intelligence-lab/",
+    "http_status": 200,
+    "source_commit": "62ac75e6d3ed6c8616fe183deff8f3fb9fdcc089",
+    "runtime": "browser-python",
+    "storage": "SQLite persisted in IndexedDB",
+    "transport": "in-browser ASGI",
+    "temporary_search_applied": true,
+    "mobile_viewport": "390x844",
+    "mobile_horizontal_overflow": false,
+    "api_http_requests": 0,
+    "page_errors": [],
+    "screenshots": [
+      "docs/screenshots/search-context-live.png",
+      "docs/screenshots/search-context-mobile-live.png"
+    ],
+    "repository": "DevChiniwala/elip-intelligence-lab",
+    "workflow_url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46174994746",
+    "workflow_conclusion": "success",
+    "workflow_jobs": [
+      {
+        "name": "build",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46174994746/job/141071565005"
+      },
+      {
+        "name": "deploy",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46174994746/job/141072133273"
+      }
+    ],
+    "public_url_workflow_test": {
+      "result": "1 passed",
+      "displayed_elapsed": "1.1m",
+      "config": "apps/web/playwright.pages.config.ts",
+      "api_http_requests": 0
+    },
+    "direct_navigation_verified_this_release": [
+      "/matches/"
+    ],
+    "seven_routes_visited_in_full_ui_workflow": true
+  },
+  "backend": {
+    "sqlite": {
+      "tests_passed": 85,
+      "coverage_percent": 94.61,
+      "ci_seconds": 17.27
+    },
+    "postgresql": {
+      "tests_passed": 85,
+      "coverage_percent": 94.37,
+      "ci_seconds": 17.33
+    }
+  },
+  "web": {
+    "unit_tests_passed": 2,
+    "browser_tests_passed": 6,
+    "ci_browser_seconds": 23.3,
+    "lint": "passed",
+    "strict_types": "passed",
+    "production_build": "passed"
+  },
+  "docker": {
+    "result": "passed",
+    "retrieval_backend": "postgresql_fts_pgvector",
+    "newly_eligible": 31
+  },
+  "elip_account_experiments": {
+    "executed": 0,
+    "status": "not_executed_access_blocked",
+    "quality_metrics": null
+  },
+  "public_research": "REA 6.10.1 stdio MCP + Chrome DevTools Protocol; exact-origin public pages only."
+}

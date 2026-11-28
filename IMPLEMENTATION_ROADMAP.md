@@ -12,7 +12,7 @@ This roadmap extends an existing original implementation. Priorities are propose
 | Temporal memory / preview / outcome feedback | Existing original implementation | Persistent versions, CAS transactions, snapshot isolation, event history and confirmed feedback tests. |
 | Temporary search / explicit negative intent | Implemented independently | Request-scoped UI/API context, hard-constraint intersection, bounded soft penalties, audit snapshots, regression checks. |
 | Metric and resume-fact fixtures | Executed locally | Actual generated JSON; unknown measurements remain null and deliberately faulty synthetic examples are detected. |
-| Browser, CI and public publication | Verify after implementation | Production browser checks, CI and Pages workflow must pass before a new deployed-version claim. |
+| Browser, CI and public publication | Completed for the independent prototype | Both database suites, six browser tests, Docker smoke, Pages build/deploy and public-URL workflow passed; see [receipt](docs/research-verification.json). |
 
 ## 1. Unblock useful account observations
 

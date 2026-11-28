@@ -28,9 +28,13 @@ The updated local SQLite backend suite executed **85 tests**, all passing, with 
 
 Frontend lint, strict type checking, two unit tests and the production Next.js build passed. The updated production browser suite passed **six tests in 36.2 seconds**, including seven-route WCAG A/AA checks, mobile navigation, rollback and temporary search isolation. CI/deployment receipts are recorded in [docs/VERIFICATION.md](docs/VERIFICATION.md) when completed; prior public-site verification must not be confused with validation of this extension.
 
+## Published independent prototype
+
+[Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46174994695) passed on `62ac75e6d3ed6c8616fe183deff8f3fb9fdcc089`: **85 tests per database**, **94.61% SQLite / 94.37% PostgreSQL coverage**, **2 unit tests**, **6 browser tests** and Docker Compose smoke. [Pages build/deploy](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46174994746) passed. The updated full workflow passed against the public site (**1 passed; displayed 1.1m**). Live search controls were separately checked at desktop and 390×844, without horizontal overflow, page errors or HTTP API requests. [Machine-readable receipt](docs/research-verification.json).
+
 ## Synthetic measurement fixtures: deliberately include failures
 
-`python scripts/research/evaluate.py` executed [the original five-slot fixture](datasets/research/synthetic_observations.json) and wrote [evals/research-metrics.json](evals/research-metrics.json). These labels were authored to test metric arithmetic, **not collected from Elip or generated as proof of product improvement**.
+`python scripts/research/evaluate.py` executed [the original five-slot fixture](datasets/research/synthetic_observations.json) and wrote [evals/research-metrics.json](evals/research-metrics.json). These labels were authored by the coding agent without independent human adjudication, to test metric arithmetic, **not collected from Elip or generated as proof of product improvement**.
 
 | Metric | Actual fixture result | Denominator |
 |---|---:|---|

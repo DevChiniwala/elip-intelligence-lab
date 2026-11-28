@@ -39,3 +39,17 @@ The Pages Playwright workflow was then executed against **https://devchiniwala.g
 All seven public routes also passed direct navigation with no page errors or HTTP error responses. Mobile navigation at 390×844 had no document-width overflow. [Desktop](screenshots/live-pages.png) and [mobile](screenshots/live-pages-mobile.png) screenshots were captured from the public site. The deployment and live-test receipt is [pages-deployment.json](pages-deployment.json).
 
 The test corpus and candidate data are fabricated. Evaluation relevance labels are engineer-authored for a single query. These checks establish behavior of this prototype, not real-world hiring performance.
+
+
+## REA investigation and scoped-search extension
+
+2026-11-28. Implementation commit `62ac75e6d3ed6c8616fe183deff8f3fb9fdcc089`.
+
+- [Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46174994695): **85 SQLite tests, 94.61% coverage**; **85 PostgreSQL tests, 94.37% coverage**; **2 unit tests**, **6 browser tests** (23.3s), lint/types/build and Docker Compose smoke passed.
+- Final local checks: 85 backend tests, 94.61% SQLite coverage (28.52s); six production browser tests (36.2s), including accessibility and scoped-search isolation.
+- [Pages workflow](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46174994746) built, tested and deployed successfully. The updated public-URL workflow passed (1 passed, displayed 1.1m), including backend-acknowledged temporary exclusion and clearing.
+- Live temporary-search controls passed desktop and 390×844 checks, no document overflow, page errors or HTTP API calls. Actual [desktop](screenshots/search-context-live.png) and [mobile](screenshots/search-context-mobile-live.png) screenshots were reviewed.
+- Public research used actual REA 6.10.1 MCP discovery/inspection plus CDP on fresh exact-origin public pages. No authenticated captures or account information were published.
+- **Authenticated Elip trials remain unexecuted.** The research browser returned 403 and native browser access was rejected despite reported manual login. This is not evidence of personalization defects.
+
+Current receipts: [research-verification.json](research-verification.json), [ci-verification.json](ci-verification.json), [pages-deployment.json](pages-deployment.json). Earlier sections retain the original deployment checkpoint. This final documentation update changes no implementation.
