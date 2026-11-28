@@ -1,0 +1,67 @@
+{
+  "id": "0cc06f29-9b4c-4deb-a2dc-4113153c1c23",
+  "created_at": "2026-11-28T14:57:46.077126",
+  "fixture_version": "synthetic-v1",
+  "corpus_size": 240,
+  "query_count": 1,
+  "qrels_count": 13,
+  "extraction": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "cases": 12,
+    "unit": "category presence, not value-level accuracy"
+  },
+  "systems": [
+    {
+      "name": "Baseline A \u00b7 lexical",
+      "precision_at_5": 0.0,
+      "recall_at_10": 0.14285714285714285,
+      "ndcg_at_10": 0.11469800371676087,
+      "hard_constraint_violation_rate": 0.9,
+      "explanation_evidence_support": 1.0,
+      "evidence_claims": 35,
+      "eligible_count": 240,
+      "ranking_ms": 5.27
+    },
+    {
+      "name": "Baseline B \u00b7 hybrid + hard filters",
+      "precision_at_5": 0.6,
+      "recall_at_10": 0.42857142857142855,
+      "ndcg_at_10": 0.7629566021573736,
+      "hard_constraint_violation_rate": 0.0,
+      "explanation_evidence_support": 1.0,
+      "evidence_claims": 31,
+      "eligible_count": 66,
+      "ranking_ms": 2.0
+    },
+    {
+      "name": "Temporal memory + personal reranking",
+      "precision_at_5": 0.6,
+      "recall_at_10": 0.8571428571428571,
+      "ndcg_at_10": 0.866782024565165,
+      "hard_constraint_violation_rate": 0.0,
+      "explanation_evidence_support": 1.0,
+      "evidence_claims": 37,
+      "eligible_count": 66,
+      "ranking_ms": 2.04
+    }
+  ],
+  "reliability_probes": {
+    "preview_isolation": true,
+    "preference_update": true,
+    "temporal_history": true,
+    "application_transitions": true
+  },
+  "probe_success_rate": 1.0,
+  "application_transition_success_rate": 1,
+  "preference_update_accuracy": 1,
+  "retrieval_ms": 45.75,
+  "end_to_end_ms": 193.56,
+  "limitations": [
+    "One synthetic query; 13 engineer-authored graded relevance judgments; unlabelled jobs count as nonrelevant.",
+    "Category extraction metrics cover 12 scripted statements; they do not measure open-domain language understanding.",
+    "Evidence support checks references produced by deterministic templates, not free-form LLM faithfulness.",
+    "Persistence across independent database sessions and concurrent updates are verified by pytest, not this probe.",
+    "No live provider evaluation or cross-encoder benchmark. No claim of real-world hiring lift."
+  ]
+}

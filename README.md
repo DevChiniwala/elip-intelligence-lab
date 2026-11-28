@@ -1,0 +1,178 @@
+# Elip Intelligence Lab
+
+**A career that evolves with you. Intelligence you can inspect.**
+
+[![Quality](https://github.com/DevChiniwala/elip-intelligence-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/DevChiniwala/elip-intelligence-lab/actions/workflows/ci.yml)
+
+An open-source proof of concept for temporal career memory, match impact previews, application tracking and consent-based feedback learning. Every significant action uses a real FastAPI backend and persisted relational state. No paid API key is needed.
+
+**Independent project:** not affiliated with Elip AI or Tsenta. All seeded people, companies, jobs and outcomes are synthetic. No private vendor infrastructure or proprietary source is used. This prototype never submits applications or contacts employers. Elip already publicly describes persistent preferences and explained matches; these are experimental extensions, not claims that Elip lacks those capabilities. [Public-source analysis →](docs/COMPETITIVE_ANALYSIS.md)
+
+![Actual running overview](docs/screenshots/overview.png)
+
+## The problem
+
+“Remote only” can become “remote or Bengaluru.” A conversational transcript or similarity search alone may surface the wrong version of that preference. Meanwhile, application outcomes can reveal what a candidate values, but an employer rejection is not evidence that the candidate dislikes the role.
+
+The lab connects two inspectable loops: **preference → preview → explicit update**, and **application outcome → supported suggestion → preview → confirmation**.
+
+## What works
+
+| Capability | Behavior |
+|---|---|
+| Career Memory | Structured preferences with provenance, hard/soft classification, valid and transaction time, history, correction, expiry and restoration as a new version. |
+| Match Impact Preview | Real before/after rankings, new eligibility, exclusions, rank/score changes and reasons. Both calculations share a corpus, clock, retrieval orders and configuration. Previewing leaves active state unchanged; stale commits fail. |
+| Matching | 240 reproducible jobs, deterministic hard constraints, unknown-evidence separation, lexical/dense retrieval, RRF and documented personal reranking. Explanations cite actual profile, preference and job fields. |
+| Applications | Eight-stage Kanban and table, save/manual entry, notes, interview rounds, resume/deadline/follow-up metadata, archive, corrections and atomic event history. Optimistic changes roll back on server failure. |
+| Outcome learning | Three distinct candidate frontend declines generate a traceable soft-preference suggestion. Review, edit, ignore, suppress or preview/confirm it. Employer rejection does not count. |
+| Insights | Actual event-based conversions, status distribution, response intervals, reasons, confirmed changes and distinct recommended jobs saved. Denominators and missing data remain explicit. |
+| Evaluation Lab | Executes fixtures, compares three systems, persists results and exposes sample sizes, observed timing and limitations. |
+| Privacy | JSON export, actual tenant deletion and preference deletion with conservative redaction of copied personal artifacts. |
+
+![Actual match impact preview](docs/screenshots/impact-preview.png)
+
+## Run it
+
+### Docker with PostgreSQL and pgvector
+
+```sh
+git clone https://github.com/DevChiniwala/elip-intelligence-lab.git
+cd elip-intelligence-lab
+docker compose up --build
+```
+
+Open **http://localhost:3000**, then choose **Load canonical demo**. No credentials or model key are needed in synthetic demo mode. API: http://localhost:8000; interactive OpenAPI: http://localhost:8000/docs. Migrations and seed run before startup. The named PostgreSQL volume persists across restarts. Published ports bind to loopback.
+
+### Without Docker: persistent SQLite
+
+Requires Python 3.12+, Node 22+ and approximately 3 GB of free build space. Windows users can run `./scripts/setup.ps1`, then start the two processes below in separate terminals. On other systems:
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -e 'services/api[dev]' -c services/api/requirements.lock
+cd services/api
+alembic upgrade head
+python -m app.seed
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+```sh
+cd apps/web
+npm ci
+npm run dev
+```
+
+On Windows, activate with `.venv\Scripts\Activate.ps1`. The SQLite fallback uses local lexical scoring and signed feature-hash cosine retrieval, clearly labelled in the UI. It does not pretend to use PostgreSQL or a learned semantic model. Both profiles use the same domain services and persistence contracts.
+
+Copy the API settings from [.env.example](.env.example) to `services/api/.env` if needed. The web server separately accepts `API_URL` (default `http://127.0.0.1:8000`) and optional server-only `API_TOKEN`; `apps/web/.env.local` is supported. Relative database paths resolve from the API's working directory.
+
+## Walk through the canonical scenario
+
+1. Choose **Load canonical demo** in Overview or Settings. This replaces the demo tenant's data with four career preferences, seven synthetic application records and three candidate frontend declines.
+2. In Career Memory, enter `I am now open to remote or Bengaluru roles.` Inspect the real side-by-side preview. Cancel to leave memory untouched, or explicitly confirm.
+3. Reload the page and inspect the location timeline. Restoring an older value opens another preview and appends a new version after confirmation.
+4. Save a Job Match. In Application Tracker, move it Saved → Preparing → Applied → Interviewing. Open the drawer to record interview notes, resume version and dates. Inspect the original recommendation beside current compatibility.
+5. In Insights, inspect supporting decline events. Preview and confirm the infrastructure suggestion. Existing hard constraints remain intact.
+6. Run Evaluation Lab and inspect the executed results and limitations.
+
+To start from an empty workspace, reset in Settings and send `I want paid Applied AI roles at early-stage startups and remote work only.` Preview/confirm the extracted preferences, then record three distinct candidate rejections for **Too much frontend** yourself. Supported scripted language and the structured editor are both usable without a key. Ambiguous, unsupported or unsafe negations ask for clarification.
+
+<details>
+<summary>More screenshots from the running application</summary>
+
+![Career memory](docs/screenshots/memory.png)
+![Job matches](docs/screenshots/matches.png)
+![Application pipeline](docs/screenshots/tracker.png)
+![Event-derived insights](docs/screenshots/insights.png)
+![Executed evaluation](docs/screenshots/evaluation.png)
+
+</details>
+
+## Architecture
+
+```mermaid
+flowchart LR
+  UI[Next.js · TanStack Query · feature views] --> Proxy[Server-side API proxy]
+  Proxy --> API[FastAPI modular monolith]
+  API --> Memory[Temporal memory + revision guards]
+  API --> Matching[Constraints · retrieval · RRF · reranking]
+  API --> Tracker[Applications + atomic events]
+  Tracker --> Feedback[Traceable suggestions]
+  Feedback --> Memory
+  API --> Evaluation[Executed fixtures + diagnostics]
+  Memory --> DB[(PostgreSQL + pgvector\nor persistent SQLite)]
+  Matching --> DB
+  Tracker --> DB
+  API -. optional .-> LLM[Strict-schema OpenAI extraction]
+```
+
+```mermaid
+sequenceDiagram
+  Candidate->>API: Propose preference change
+  API->>Memory: Read current versions and revision
+  API->>Matching: Rank current + proposed on one snapshot
+  Matching-->>Candidate: Eligibility, rank/score deltas and evidence
+  Candidate->>API: Confirm preview
+  API->>Memory: Validate revision, corpus, profile, embeddings, config and expiry
+  Memory->>DB: Atomically append versions/sources and advance revision
+  API-->>Candidate: Updated memory and recalculated matches
+```
+
+```mermaid
+flowchart LR
+  Application[Application outcome] --> Events[(Atomic history)]
+  Events --> Rules[Repeated distinct candidate declines]
+  Rules --> Suggestion[Inspect · edit · ignore · suppress]
+  Suggestion --> Preview[Shared impact preview engine]
+  Preview --> Confirm[Explicit confirmation]
+  Confirm --> Soft[New user-confirmed soft preference]
+  Soft --> Ranking[Recalculate recommendations]
+```
+
+The backend separates extraction, memory, matching, applications/feedback and evaluation services, with shared SQLAlchemy transaction scope. Frontend features live in separate modules under `apps/web/src/features`; shared presentation and API contracts are explicit. [Design rationale](DESIGN.md), [architecture decisions](docs/ADR.md), [API contract](docs/API_CONTRACT.md), [OpenAPI schema](docs/openapi.json).
+
+## Measured evidence
+
+The local production build, TypeScript, ESLint, two Vitest tests and all five Playwright tests have passed. Browser checks cover the canonical workflow, mobile navigation/overflow/keyboard focus, optimistic rollback, WCAG A/AA checks on seven main routes and runtime screenshot capture. The backend has measured coverage above 94%; exact current counts and execution details are recorded in [VERIFICATION.md](docs/VERIFICATION.md).
+
+An executed SQLite-profile evaluation over 240 jobs, **one query** and **13 engineer-authored graded judgments** produced:
+
+| System | Precision@5 | Recall@10 | NDCG@10 | Top-ten constraint violations |
+|---|---:|---:|---:|---:|
+| Lexical baseline | 0.000 | 0.143 | 0.115 | 90% |
+| Hybrid + hard filters | 0.600 | 0.429 | 0.763 | 0% |
+| Temporal memory + personal reranking | 0.600 | 0.857 | 0.867 | 0% |
+
+Scripted category extraction precision/recall were 1.0 over 12 cases. These small synthetic results do **not** establish general language reliability, real-world ranking improvement or hiring lift. The full measured artifact is [evals/latest.json](evals/latest.json); [EVALUATION.md](EVALUATION.md) defines methodology and limitations.
+
+## Validate and reproduce
+
+```sh
+cd services/api
+ruff check app tests migrations
+pytest --cov=app --cov-report=term-missing --cov-report=xml --cov-fail-under=80
+python ../../scripts/evaluate.py
+python ../../scripts/export-dataset.py
+cd ../../apps/web
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+Activate the Python environment before Playwright so its server command uses installed API dependencies. Browser tests use the local synthetic database and reset demo records. `PLAYWRIGHT_CHROMIUM_EXECUTABLE` can point to an existing Chrome executable; CI installs Chromium. Tests exercise real database transactions; provider failures are mocked without making paid requests.
+
+## Stack, deployment and limits
+
+Next.js App Router, strict TypeScript, Tailwind, shadcn-style Radix components, TanStack Query, dnd-kit, Motion and Lucide. Python 3.12+, FastAPI, Pydantic, SQLAlchemy, Alembic, PostgreSQL/pgvector and full-text search. Pytest, Ruff, Vitest, Playwright/axe, Docker Compose and GitHub Actions. No Redis, queues or orchestration framework.
+
+[Deployment preparation](docs/DEPLOYMENT.md) covers Vercel and Railway. No public application deployment is claimed. **Shared demo mode is for synthetic data only.** The optional token-backed web proxy is a single-tenant gateway requiring deployment access control; it is not public multi-user authentication. See [SECURITY.md](SECURITY.md).
+
+The offline embedding is reproducible feature hashing, not a learned model. The parser has a finite grammar; compensation comparisons use annual INR. Reminders are stored dates, without external notifications. Feedback currently models repeated frontend declines. Implicit ranking and cross-encoder reranking are deferred. Live extraction has structured validation and failure tests but has not been benchmarked using a paid provider. At this corpus size, retrieval orders are computed over the full fixed snapshot and hard filtering gates returned candidates before personalized scoring. Larger corpora need versioned snapshot storage, retention limits and measured retrieval cutoffs.
+
+An existing career platform can integrate either feature vertical through its own candidate/corpus and authentication adapters. This code does not assume Elip's private architecture.
+
+MIT licensed. Contributions should preserve provenance, transaction boundaries, explicit consent and the synthetic-data distinction.

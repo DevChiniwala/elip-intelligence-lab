@@ -1,0 +1,146 @@
+from datetime import datetime
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
+
+Category = Literal[
+    "preferred_roles",
+    "responsibilities",
+    "technical_interests",
+    "compensation",
+    "employment_type",
+    "work_location",
+    "company_stage",
+    "industry",
+    "work_authorization",
+    "dealbreakers",
+    "aspirations",
+]
+Stage = Literal["saved", "preparing", "applied", "interviewing", "offer", "accepted", "rejected", "withdrawn"]
+
+
+class Input(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class PreferenceInput(Input):
+    category: Category
+    value: list[str] = Field(min_length=1, max_length=15)
+    constraint_type: Literal["hard", "soft"] = "soft"
+    confidence: float = Field(default=1, ge=0, le=1)
+    source_type: Literal["explicit_statement", "inferred", "user_confirmed"] = "explicit_statement"
+    source_text: str = Field(min_length=1, max_length=4000)
+    source_reference: str | None = Field(default=None, max_length=100)
+    valid_from: datetime | None = None
+    valid_to: datetime | None = None
+
+    @model_validator(mode="after")
+    def validate_preference(self):
+        self.value = list(dict.fromkeys(v.strip().lower() for v in self.value))
+        if any(not v or len(v) > 150 for v in self.value):
+            raise ValueError("Preference values must contain 1–150 characters.")
+        if self.source_type == "inferred" and self.constraint_type == "hard":
+            raise ValueError("Inferred preferences cannot be hard constraints.")
+        if self.valid_to and self.valid_from and self.valid_to <= self.valid_from:
+            raise ValueError("valid_to must be after valid_from.")
+        if self.category == "compensation" and (len(self.value) != 1 or not self.value[0].isdigit()):
+            raise ValueError("Compensation is one annual INR minimum integer.")
+        return self
+
+
+class MemoryChange(Input):
+    changes: list[PreferenceInput] = Field(min_length=1, max_length=15)
+    expected_revision: int = Field(ge=0)
+
+
+class MessageInput(Input):
+    text: str = Field(min_length=1, max_length=4000)
+    conversation_id: str | None = None
+
+
+class Extraction(Input):
+    _token_usage: dict = PrivateAttr(default_factory=dict)
+    preferences: list[PreferenceInput] = Field(default_factory=list, max_length=15)
+    clarification: str | None = None
+    mode: str = "deterministic_demo"
+
+
+class SearchInput(Input):
+    query: str = Field(default="Applied AI agent infrastructure python", max_length=500)
+    limit: int = Field(default=30, ge=1, le=240)
+
+
+class PreviewInput(MemoryChange):
+    query: str = Field(default="Applied AI agent infrastructure python", max_length=500)
+    suggestion_id: str | None = None
+
+
+class RevisionInput(Input):
+    expected_revision: int = Field(ge=0)
+
+
+class RestoreInput(RevisionInput):
+    version_id: str
+
+
+class ApplicationInput(Input):
+    job_id: str | None = None
+    match_result_id: str | None = None
+    title: str = Field(default="", max_length=150)
+    company: str = Field(default="", max_length=150)
+    description: str = Field(default="", max_length=4000)
+
+    @model_validator(mode="after")
+    def manual_fields(self):
+        if not self.job_id and (not self.title.strip() or not self.company.strip()):
+            raise ValueError("Manual opportunities need a title and company.")
+        return self
+
+
+class TransitionInput(Input):
+    new_status: Stage
+    expected_version: int = Field(ge=1)
+    idempotency_key: str = Field(min_length=8, max_length=100)
+    correction: bool = False
+    reason: str | None = Field(default=None, max_length=100)
+    actor: Literal["candidate", "employer", "unknown"] = "unknown"
+
+
+class ApplicationPatch(Input):
+    expected_version: int = Field(ge=1)
+    follow_up: str | None = Field(default=None, max_length=40)
+    deadline: str | None = Field(default=None, max_length=40)
+    resume_version: str | None = Field(default=None, max_length=100)
+    archived: bool | None = None
+    note: str | None = Field(default=None, max_length=4000)
+    note_kind: Literal["note", "interview"] = "note"
+
+
+class FeedbackInput(Input):
+    application_id: str
+    actor: Literal["candidate", "employer", "temporary", "unknown"]
+    reason: Literal[
+        "compensation_too_low",
+        "wrong_location",
+        "too_much_frontend",
+        "insufficient_depth",
+        "wrong_company_stage",
+        "seniority_mismatch",
+        "no_longer_interested",
+        "job_expired",
+        "employer_rejected",
+        "other",
+    ]
+    durable: bool = False
+
+
+class DismissInput(Input):
+    do_not_suggest: bool = False
+
+
+class ConfirmInput(Input):
+    preview_id: str
+
+
+class SettingsInput(Input):
+    implicit_ranking: bool

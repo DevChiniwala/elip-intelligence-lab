@@ -1,0 +1,17 @@
+# Security and privacy
+
+An independent synthetic proof of concept. No employer submission, recruiter messaging or email access is implemented.
+
+Local demo mode maps visitors to a shared fabricated tenant. Do not use it for personal data or expose it as an authenticated multi-user service. Non-demo API mode requires per-tenant bearer tokens configured in `TENANT_TOKENS`; tenants must be provisioned separately. Every user-specific query or mutation scopes ownership to authenticated identity. Bodies cannot select a tenant.
+
+The Next.js proxy keeps `API_TOKEN` server-side. A configured token makes that web deployment a single-tenant gateway, so protect it with hosting access control. It does not authenticate visitors. Real candidate use requires OIDC/signed sessions with per-request identity, TLS, least-privilege database access, encrypted backups and retention controls.
+
+SQLAlchemy binds input values. Pydantic bounds and validates requests. React renders descriptions as text, without raw HTML. Request logs contain route templates, request IDs, method, status and duration, never bodies, tokens or personal statements. Diagnostics retain at most 200 process-local records. The process-local rate limiter is a development safeguard; distributed ingress limiting is required for multiple workers.
+
+External job descriptions are data, never instructions. Explanations use field-grounded deterministic templates. Optional live extraction uses strict structured output, source-substring validation, explicit/inferred guards and timeouts. Failures cannot commit memory. A mocked failure test is not a live-provider quality benchmark.
+
+Preference deletion removes all its versions and source rows. Shared source statements can contain multiple preferences, so deletion conservatively redacts tenant conversation text, retained source quotations, match/preview/application recommendation snapshots and suggestion proposals, and removes evaluation artifacts. Other active structured preferences remain. Ordinary supersession preserves history instead.
+
+`DELETE /data` removes the tenant and dependent rows through foreign-key cascades. Export includes profile, preference history/sources, conversations, applications/events/notes and feedback/suggestions. In demo mode the next visit provisions a fresh synthetic identity. Backup deletion/retention is a hosting responsibility outside this local database boundary.
+
+Secrets belong in environment variables or hosting secret stores. `.env`, databases and build artifacts are ignored. Test identifiers are fabricated. Report vulnerabilities privately through GitHub private vulnerability reporting where enabled; no external audit or security certification is claimed.

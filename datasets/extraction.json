@@ -1,0 +1,75 @@
+[
+  {
+    "text": "I want paid Applied AI roles at early-stage startups and remote work only.",
+    "expected_categories": [
+      "company_stage",
+      "dealbreakers",
+      "preferred_roles",
+      "work_location"
+    ]
+  },
+  {
+    "text": "Remote only",
+    "expected_categories": [
+      "work_location"
+    ]
+  },
+  {
+    "text": "I am open to Bengaluru",
+    "expected_categories": [
+      "work_location"
+    ]
+  },
+  {
+    "text": "Full-time only",
+    "expected_categories": [
+      "employment_type"
+    ]
+  },
+  {
+    "text": "I need a minimum 24 LPA",
+    "expected_categories": [
+      "compensation"
+    ]
+  },
+  {
+    "text": "I want established companies only",
+    "expected_categories": [
+      "company_stage"
+    ]
+  },
+  {
+    "text": "I enjoy python and pytorch",
+    "expected_categories": [
+      "technical_interests"
+    ]
+  },
+  {
+    "text": "I want to own agent infrastructure",
+    "expected_categories": [
+      "responsibilities"
+    ]
+  },
+  {
+    "text": "I need sponsorship",
+    "expected_categories": [
+      "work_authorization"
+    ]
+  },
+  {
+    "text": "I want to be a technical lead",
+    "expected_categories": [
+      "aspirations"
+    ]
+  },
+  {
+    "text": "Maybe remote or somewhere else",
+    "expected_categories": []
+  },
+  {
+    "text": "I want fintech",
+    "expected_categories": [
+      "industry"
+    ]
+  }
+]

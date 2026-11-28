@@ -1,0 +1,23 @@
+# Design rationale
+
+Career preferences evolve. A conversation transcript preserves evidence but does not reliably identify current constraints: retrieval can surface obsolete statements, miss dealbreakers or confuse when a fact applies with when it was learned.
+
+Stable preference identities own append-only versions and source records. `valid_from/to` describe applicability; `recorded_at/superseded_at` describe transaction knowledge. Historical queries select the transaction-time version before checking validity, so expiration never revives a superseded predecessor. Restoration appends a new version. A per-user compare-and-swap revision serializes even new-category changes; each batch and its sources commit atomically. Timestamps preserve ordering when Windows repeats a wall-clock tick.
+
+Hard constraints decide eligibility independently of ranking. A high skill score cannot compensate for an unpaid job when paid work is required. Missing strict evidence goes into needs-verification unless another known conflict excludes the job. Soft preferences change ordering. Inferred preferences cannot become hard constraints or replace explicit statements.
+
+Impact previews retain corpus, profile, preferences, revision, retrieval orders, model identity, weights and one clock. Both rankings change only the proposed preferences. Previewing never changes active state. Commit checks revision, current validity, corpus/profile/configuration, expiry and lifecycle status. Privacy deletion conservatively redacts copied personal snapshots rather than leaving them as inactive records.
+
+The no-key embedding provider uses signed feature hashing, not a learned semantic model. PostgreSQL retrieves lexical/dense orders using full-text and pgvector queries; SQLite uses an explicitly labelled local fallback. RRF combines orders. Personalized compatibility is 85% weighted dimensions plus 15% normalized RRF. Dimension weights are skill overlap 30%, career intent 30%, experience alignment 10%, preference compatibility 20%, freshness 10%. `matching.CONFIG` is the versioned heuristic configuration boundary; these are not hiring probabilities.
+
+Explanations use deterministic evidence templates. Shared skills require profile/job overlap, preference claims require normalized job-field overlap, and missing qualifications and information remain visible. Untrusted descriptions never enter an instruction channel. Optional strict-schema OpenAI extraction offers flexible language support but cannot bypass deterministic guards. The demo parser deliberately supports a finite grammar and asks for clarification outside it.
+
+Applications have a current projection and an event history committed together. Idempotency keys prevent duplicate retries, optimistic versions prevent lost updates, and explicit corrections append events rather than overwriting history. Original recommendation and preference snapshots retain the candidate's earlier context. Notes, interview rounds, deadlines and follow-up dates are persisted; dates do not imply external reminder delivery.
+
+Three distinct candidate declines for frontend-heavy work produce a traceable suggestion. Employer rejection, unknown reasons and temporary circumstances do not count toward that rule. Confirming uses the existing preview engine and creates a soft user-confirmed preference. Ignore/edit/suppress remain explicit. This is a transparent heuristic, not reinforcement learning. Implicit weighting and cross-encoder reranking are deferred.
+
+The UI emphasizes inspecting memory, understanding changes, evaluating jobs, updating a pipeline and reviewing feedback. Warm surfaces, compact hierarchy, olive/amber accents and shallow borders provide structure. Brief transitions respect reduced motion. Stage selectors provide an accessible alternative to dragging; dialogs trap focus. Empty/unknown states describe the next useful action and synthetic labels remain visible.
+
+Mass application automation is outside scope: it would introduce external consequences and credential flows unrelated to demonstrating memory/feedback correctness. The tracker records user activity only.
+
+The monolith simplifies deployment and transaction reasoning. At 240 jobs, exact retrieval and full preview snapshots are credible. Larger corpora need immutable corpus identifiers, retrieval cutoffs, snapshot retention and load measurement before architectural expansion. Existing career platforms can adapt candidate/corpus ingestion and authentication at REST boundaries, adopting memory/preview or tracker/feedback independently. Production OIDC, backup retention, distributed limiting and external security review remain integration work. Nothing here assumes Elip's private architecture.
