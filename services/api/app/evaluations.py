@@ -1,6 +1,7 @@
 """Executed synthetic evaluation, never a claim about real hiring outcomes."""
 
 import math
+from datetime import datetime, time
 from time import perf_counter
 
 from sqlalchemy.orm import Session
@@ -10,7 +11,7 @@ from app.agents import CANONICAL, extract_demo
 from app.db import uid
 from app.models import EvaluationResult, EvaluationRun
 from app.schemas import ApplicationInput, PreferenceInput, PreviewInput, TransitionInput
-from app.seed import PROFILE, seed
+from app.seed import ANCHOR, PROFILE, seed
 
 EXTRACTION_CASES = [
     (CANONICAL, {"preferred_roles", "company_stage", "work_location", "dealbreakers"}),
@@ -103,13 +104,21 @@ def run(session: Session, user_id: str) -> dict:
     jobs, _, retrieved = matching.inputs(session, audit_user, "Applied AI agent infrastructure python")
     retrieval_ms = (perf_counter() - retrieval_start) * 1000
     systems = []
+    # Freshness must not drift when a reviewer repeats the fixture on a later date.
+    fixture_clock = datetime.combine(ANCHOR, time(12))
     for mode, name in [
         ("lexical", "Baseline A · lexical"),
         ("hybrid", "Baseline B · hybrid + hard filters"),
         ("proposed", "Temporal memory + personal reranking"),
     ]:
         result = matching.rank(
-            jobs, preferences, PROFILE, "Applied AI agent infrastructure python", retrieved, mode=mode
+            jobs,
+            preferences,
+            PROFILE,
+            "Applied AI agent infrastructure python",
+            retrieved,
+            mode=mode,
+            clock=fixture_clock,
         )
         violations = sum(bool(matching.constraints(r["job"], preferences)[1]) for r in result["results"][:10])
         claims = [e for row in result["results"][:10] for e in row["explanation"]["evidence"]]
@@ -158,6 +167,7 @@ def run(session: Session, user_id: str) -> dict:
     sandbox.rollback()
     data = {
         "fixture_version": "synthetic-v1",
+        "fixture_clock": fixture_clock.isoformat(),
         "corpus_size": len(jobs),
         "query_count": 1,
         "qrels_count": len(QRELS),

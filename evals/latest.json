@@ -1,7 +1,8 @@
 {
-  "id": "0cc06f29-9b4c-4deb-a2dc-4113153c1c23",
-  "created_at": "2026-11-28T14:57:46.077126",
+  "id": "76e95571-8bf1-495f-a362-4427df4b81df",
+  "created_at": "2026-11-28T15:12:17.337766",
   "fixture_version": "synthetic-v1",
+  "fixture_clock": "2026-11-28T12:00:00",
   "corpus_size": 240,
   "query_count": 1,
   "qrels_count": 13,
@@ -21,7 +22,7 @@
       "explanation_evidence_support": 1.0,
       "evidence_claims": 35,
       "eligible_count": 240,
-      "ranking_ms": 5.27
+      "ranking_ms": 3.42
     },
     {
       "name": "Baseline B \u00b7 hybrid + hard filters",
@@ -32,7 +33,7 @@
       "explanation_evidence_support": 1.0,
       "evidence_claims": 31,
       "eligible_count": 66,
-      "ranking_ms": 2.0
+      "ranking_ms": 1.33
     },
     {
       "name": "Temporal memory + personal reranking",
@@ -43,7 +44,7 @@
       "explanation_evidence_support": 1.0,
       "evidence_claims": 37,
       "eligible_count": 66,
-      "ranking_ms": 2.04
+      "ranking_ms": 1.35
     }
   ],
   "reliability_probes": {
@@ -55,8 +56,8 @@
   "probe_success_rate": 1.0,
   "application_transition_success_rate": 1,
   "preference_update_accuracy": 1,
-  "retrieval_ms": 45.75,
-  "end_to_end_ms": 193.56,
+  "retrieval_ms": 23.81,
+  "end_to_end_ms": 120.08,
   "limitations": [
     "One synthetic query; 13 engineer-authored graded relevance judgments; unlabelled jobs count as nonrelevant.",
     "Category extraction metrics cover 12 scripted statements; they do not measure open-domain language understanding.",
