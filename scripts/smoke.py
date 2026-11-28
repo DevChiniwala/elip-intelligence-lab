@@ -22,7 +22,7 @@ for attempt in range(30):
     try:
         state = call("/demo")
         break
-    except URLError:
+    except (URLError, ConnectionError, TimeoutError):
         if attempt == 29:
             raise
         time.sleep(2)

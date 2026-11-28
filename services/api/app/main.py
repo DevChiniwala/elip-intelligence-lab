@@ -186,7 +186,8 @@ async def unexpected_error(request, _):
 
 
 def tenant(
-    authorization: str | None = Header(default=None), session: Session = Depends(session_dependency)
+    authorization: str | None = Header(default=None),
+    session: Session = Depends(session_dependency, scope="function"),
 ) -> str:
     if settings().demo_mode:
         seed(session)
@@ -206,8 +207,9 @@ def tenant(
     raise DomainError(401, "unauthorized", "A valid tenant bearer token is required.")
 
 
-DB = Depends(session_dependency)
-TENANT = Depends(tenant)
+# Commit before sending success so an immediate refetch cannot read the old projection.
+DB = Depends(session_dependency, scope="function")
+TENANT = Depends(tenant, scope="function")
 PREFIX = "/api/v1"
 
 

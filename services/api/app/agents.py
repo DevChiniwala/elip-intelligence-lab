@@ -17,6 +17,12 @@ class ExtractionProvider(Protocol):
 
 def extract_demo(text: str) -> Extraction:
     t = text.lower()
+    if re.search(
+        r"\b(?:until|temporary|temporarily|for now)\b|\bfor (?:the )?(?:next )?\w+ (?:days|weeks|months)\b", t
+    ):
+        return Extraction(
+            clarification="What exact date should this preference expire? Use the structured editor's temporary-until field so a temporary requirement is not saved permanently."
+        )
     supported_negation_removed = re.sub(
         r"(?:will not accept|do not want|don't want|no|not)\s+unpaid(?:\s+internships)?", "", t
     )

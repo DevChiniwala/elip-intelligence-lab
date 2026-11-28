@@ -73,6 +73,11 @@ def test_unpaid_acceptance_not_misread_as_paid_requirement():
     assert not result.preferences and result.clarification
 
 
+def test_temporary_language_not_silently_made_permanent():
+    result = extract_demo("Remote only for the next three months")
+    assert not result.preferences and result.clarification
+
+
 def test_remote_to_relocation_preserves_unrelated(db, user_id):
     memory.apply(db, user_id, extract_demo(CANONICAL).preferences, 0)
     old = memory.active(db, user_id)

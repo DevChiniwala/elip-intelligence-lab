@@ -4,7 +4,7 @@
 
 | Check | Executed result |
 |---|---|
-| Persistent SQLite backend | **68 passed**, **94.26% statement coverage**, 17.88 seconds |
+| Persistent SQLite backend | **70 passed**, **94.27% statement coverage**, 11.67 seconds |
 | Ruff | Passed; formatted and linted app, tests and migrations |
 | Alembic | Fresh upgrade → downgrade → re-upgrade passed; regression test included |
 | TypeScript strict check | Passed |
@@ -20,5 +20,7 @@
 | Screenshots | Captured from the real production app at desktop and mobile sizes |
 
 The backend retains one upstream Starlette/httpx deprecation warning. No passing claim is made for a paid LLM benchmark or manual screen-reader testing. PostgreSQL and Docker are configured for GitHub Actions; their execution status will be recorded after the remote jobs finish. No public application deployment is claimed.
+
+The first CI pass validated SQLite and PostgreSQL but exposed commit-before-response timing and Docker startup retry issues. Both were fixed, including an ASGI response-boundary regression test; the final CI run is recorded below when complete.
 
 The test corpus and candidate data are fabricated. Evaluation relevance labels are engineer-authored for a single query. These checks establish behavior of this prototype, not real-world hiring performance.

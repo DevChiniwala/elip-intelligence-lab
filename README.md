@@ -134,7 +134,7 @@ The backend separates extraction, memory, matching, applications/feedback and ev
 
 ## Measured evidence
 
-The local production build, TypeScript, ESLint, two Vitest tests and all five Playwright tests have passed. Browser checks cover the canonical workflow, mobile navigation/overflow/keyboard focus, optimistic rollback, WCAG A/AA checks on seven main routes and runtime screenshot capture. The backend has measured coverage above 94%; exact current counts and execution details are recorded in [VERIFICATION.md](docs/VERIFICATION.md).
+The local production build, TypeScript, ESLint, two Vitest tests and all five Playwright tests have passed. Browser checks cover the canonical workflow, mobile navigation/overflow/keyboard focus, optimistic rollback, WCAG A/AA checks on seven main routes and runtime screenshot capture. The backend has **70 passing tests and 94.27% measured coverage**; execution details are recorded in [VERIFICATION.md](docs/VERIFICATION.md).
 
 An executed SQLite-profile evaluation over 240 jobs, **one query** and **13 engineer-authored graded judgments** produced:
 

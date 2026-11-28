@@ -8,6 +8,8 @@ FastAPI services share one SQLAlchemy transaction and relational database. Postg
 
 A stable preference identity owns append-only versions and source records. Valid-time intervals describe applicability; recorded/superseded times describe knowledge. A per-user revision compare-and-swap serializes changes, including new categories. Every mutation and its sources commit together. Deletion removes values and redacts copied personal snapshots and conversation text. Restoring creates a new version. Hard constraints come only from explicit statements or user confirmation.
 
+FastAPI database dependencies use function scope: commit finishes before a success response starts. A regression test observes persistence from a second session at the ASGI response boundary. Request-scoped cleanup could otherwise let an immediate client refetch see stale data.
+
 ## 003 — Isolated reproducible previews
 
 Store the complete job corpus snapshot, profile, memory revision, model ID, ranking weights and before/after results with each preview. Compute both rankings using those inputs and one clock. Commit checks memory revision, profile/corpus fingerprints, configuration and preview expiry; no active memory changes before commit. A feedback suggestion uses the same service.
