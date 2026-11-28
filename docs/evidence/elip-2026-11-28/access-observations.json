@@ -1,0 +1,37 @@
+{
+  "evidence_id": "E-ACCESS-01",
+  "date": "2026-11-28",
+  "classification": "investigation_access_limitation_not_a_product_bug",
+  "normal_navigations": [
+    {
+      "url": "https://app.tryelip.ai/chat",
+      "http_status": 403,
+      "title": "Attention Required! | Cloudflare"
+    },
+    {
+      "url": "https://dashboard.tryelip.ai/",
+      "observed_final_url": "https://app.tryelip.ai/",
+      "http_status": 403,
+      "title": "Attention Required! | Cloudflare"
+    }
+  ],
+  "user_report": "User reported signing in normally; authenticated UI was not observed by the agent.",
+  "native_browser_observation": "Elip-titled browser window existed; account contents were not read.",
+  "native_tool_results": [
+    "Computer Use was not approved to use Google Chrome",
+    "Computer Use was not approved to use Microsoft Edge"
+  ],
+  "after_user_approval_report": "Chrome access continued to return the same permission rejection, including the subsequent continuation.",
+  "account_experiments_executed": 0,
+  "screenshot": "access-block-heading.png",
+  "excluded_from_publication": [
+    "client IP",
+    "Cloudflare Ray ID",
+    "cookies",
+    "session state",
+    "account identifiers",
+    "raw authenticated captures"
+  ],
+  "response_latency_ms": null,
+  "interpretation": "No inference about ordinary-user availability or personalization quality is supported."
+}

@@ -2875,3 +2875,45 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+.search-context-controls {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 0 0 20px;
+}
+.search-context-controls legend {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 5px;
+}
+.search-context-controls p,
+.search-context-controls small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.context-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin: 12px 0;
+}
+.context-fields label {
+  display: flex;
+  flex: 1;
+  min-width: 130px;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+}
+.context-fields input,
+.context-fields select {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  padding: 6px 8px;
+  font: inherit;
+  color: inherit;
+}

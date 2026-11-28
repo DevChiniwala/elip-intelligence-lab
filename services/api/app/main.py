@@ -329,7 +329,7 @@ def jobs(q: str = "", session: Session = DB, user_id: str = TENANT):
 
 @app.post(PREFIX + "/matches/search")
 def search(body: SearchInput, session: Session = DB, user_id: str = TENANT):
-    return matching.search(session, user_id, body.query, body.limit)
+    return matching.search(session, user_id, body.query, body.limit, body.context)
 
 
 @app.post(PREFIX + "/matches/preview")

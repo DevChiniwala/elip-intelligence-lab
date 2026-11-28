@@ -38,6 +38,19 @@ test("GitHub Pages runs real Python, persists SQLite, and completes the core wor
     page.getByRole("heading", { name: "Remote · Bengaluru" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Job Matches", exact: true }).click();
+  await page.getByLabel("Temporary negative keyword").fill("frontend");
+  await page.getByLabel("Negative preference strength").selectOption("hard");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(
+    page.getByText(
+      "Applied to these results only: exclude frontend. Saved preferences are unchanged.",
+    ),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Clear context", exact: true })
+    .click();
+  await expect(page.getByLabel("Temporary negative keyword")).toHaveValue("");
+  await expect(page.getByText(/Applied to these results only:/)).toHaveCount(0);
   await page
     .getByRole("button", { name: "Save job", exact: true })
     .first()

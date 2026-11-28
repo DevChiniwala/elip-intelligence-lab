@@ -1,0 +1,15 @@
+{
+  "subject": "synthetic_metric_fixture_not_elip",
+  "observed_on": "2026-11-28",
+  "k": 5,
+  "jobs": [
+    {"canonical_id":"fixture-a","relevant":true,"hard_constraint_pass":true,"preference_adherence":true,"explanation_claims":[true,true],"posted_date":"2026-11-25","expired":false},
+    {"canonical_id":"fixture-b","relevant":false,"hard_constraint_pass":false,"preference_adherence":false,"explanation_claims":[true,false],"posted_date":"2026-10-01","expired":true},
+    {"canonical_id":"fixture-a","relevant":true,"hard_constraint_pass":true,"preference_adherence":true,"explanation_claims":[true,null],"posted_date":"2026-11-25","expired":false},
+    {"canonical_id":"fixture-c","relevant":false,"hard_constraint_pass":null,"preference_adherence":null,"explanation_claims":[null],"posted_date":null,"expired":null},
+    {"canonical_id":"fixture-d","relevant":true,"hard_constraint_pass":true,"preference_adherence":true,"explanation_claims":[true],"posted_date":"2026-11-20","expired":false}
+  ],
+  "resume_original": [{"id":"claim-1","employer":"Synthetic Cedar Lab","role":"contributor","metric":"p95 latency reduction","value":18,"unit":"percent","qualifier":"local benchmark"}],
+  "resume_faithful": [{"source_id":"claim-1","employer":"Synthetic Cedar Lab","role":"contributor","metric":"p95 latency reduction","value":18,"unit":"percent","qualifier":"local benchmark"}],
+  "resume_inflated": [{"source_id":"claim-1","employer":"Synthetic Cedar Lab","role":"team lead","metric":"p95 latency reduction","value":40,"unit":"percent","qualifier":"production"}]
+}

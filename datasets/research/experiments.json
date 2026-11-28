@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "subject": "elip_authenticated_product",
+  "prepared_on": "2026-11-28",
+  "status": "not_executed_access_blocked",
+  "baseline": "Must be observed in approved account; no invented candidate profile.",
+  "k": 5,
+  "max_recorded_jobs": 10,
+  "restoration": "A -> B -> A via normal UI where supported; stop if state cannot be safely restored.",
+  "trials": [
+    {
+      "id": "EXP-01",
+      "variable": "role",
+      "name": "Desired role",
+      "procedure": "Change only the stated target role; keep skills/location/pay unchanged.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    },
+    {
+      "id": "EXP-02",
+      "variable": "skills",
+      "name": "Skill emphasis",
+      "procedure": "Emphasize one skill already present in the real approved source profile; do not invent experience.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    },
+    {
+      "id": "EXP-03",
+      "variable": "location",
+      "name": "Location",
+      "procedure": "Compare remote-only with remote or Bengaluru using an explicit temporary-vs-lasting scope.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    },
+    {
+      "id": "EXP-04",
+      "variable": "compensation",
+      "name": "Compensation",
+      "procedure": "Change only the minimum in a stated currency/period; label missing ranges unknown.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    },
+    {
+      "id": "EXP-05",
+      "variable": "company_stage",
+      "name": "Company stage",
+      "procedure": "Compare early-stage vs established preference with all other criteria fixed.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    },
+    {
+      "id": "EXP-06",
+      "variable": "seniority",
+      "name": "Seniority",
+      "procedure": "Change desired scope/seniority, not factual years or titles in the source resume.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    },
+    {
+      "id": "EXP-07",
+      "variable": "work_mode",
+      "name": "Work mode",
+      "procedure": "Compare remote vs hybrid using a supported scoped control; preserve location independently if possible.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    },
+    {
+      "id": "EXP-08",
+      "variable": "negative",
+      "name": "Negative preference",
+      "procedure": "Compare no exclusion with frontend-heavy dispreference; distinguish soft from hard.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    },
+    {
+      "id": "EXP-09",
+      "variable": "aspiration",
+      "name": "Career aspiration",
+      "procedure": "Change desired future responsibility while keeping existing skill and experience facts fixed.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    },
+    {
+      "id": "EXP-10",
+      "variable": "temporary",
+      "name": "Temporary context",
+      "procedure": "One-search instruction then repeat baseline with no context; inspect memory revision/state.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    },
+    {
+      "id": "EXP-11",
+      "variable": "retention",
+      "name": "Cross-session retention",
+      "procedure": "New conversation and normal reload; only claim cross-device retention if independently tested.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    },
+    {
+      "id": "EXP-12",
+      "variable": "outdated",
+      "name": "Outdated preference",
+      "procedure": "Clear A-to-B update then fresh query; check current vs superseded preference evidence.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    },
+    {
+      "id": "EXP-13",
+      "variable": "duplicates",
+      "name": "Duplicate and freshness audit",
+      "procedure": "Use visible canonical requisition identity, posted/checked/expiry evidence; a carousel is excluded.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    },
+    {
+      "id": "EXP-14",
+      "variable": "resume",
+      "name": "Resume faithfulness",
+      "procedure": "Compare a reviewed draft against source claims including numbers, qualifiers and attribution; never send it.",
+      "execution_status": "not_executed",
+      "before": null,
+      "after": null,
+      "restored": null,
+      "metrics": null,
+      "confounders_to_record": [
+        "corpus churn",
+        "thread history",
+        "model stochasticity",
+        "missing fields",
+        "account/profile state"
+      ]
+    }
+  ]
+}

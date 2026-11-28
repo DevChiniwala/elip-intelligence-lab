@@ -161,10 +161,27 @@ export function Evidence({ explanation }: { explanation?: Explanation }) {
       <h3>Hard constraint decisions</h3>
       {explanation.constraint_evidence.map((e, i) => (
         <p key={i}>
-          {e.satisfied ? "✓" : "?"} {label(e.category)} ·{" "}
-          <code>{JSON.stringify(e.actual)}</code>
+          {e.satisfied ? "✓" : "?"} {label(e.category)}
+          {e.preference_id?.startsWith("search-context:")
+            ? " (this search only)"
+            : ""}{" "}
+          · <code>{JSON.stringify(e.actual)}</code>
         </p>
       ))}
+      {!!explanation.search_context_adjustments?.matched_negative_terms
+        .length && (
+        <p>
+          This search only:{" "}
+          {explanation.search_context_adjustments.matched_negative_terms.join(
+            ", ",
+          )}{" "}
+          reduced compatibility by{" "}
+          {explanation.search_context_adjustments.deduction_points} points.{" "}
+          <code>
+            {explanation.search_context_adjustments.job_references.join(", ")}
+          </code>
+        </p>
+      )}
       <h3>Qualifications to check</h3>
       <p>
         {explanation.missing_qualifications.length

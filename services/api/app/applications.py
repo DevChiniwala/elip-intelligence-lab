@@ -89,6 +89,7 @@ def create(session: Session, user_id: str, request: ApplicationInput) -> dict:
                 "explanation": explanation.data if explanation else {},
                 "preferences": run.metadata_json["preferences"],
                 "revision": run.revision,
+                "search_context": run.metadata_json.get("search_context", {}),
             }
         else:
             prefs = memory.active(session, user_id)

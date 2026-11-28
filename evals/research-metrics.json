@@ -1,0 +1,62 @@
+{
+  "executed_at": "2026-11-28T18:14:09.946749+00:00",
+  "subject": "synthetic_metric_fixture_not_elip",
+  "fixture_sha256": "7bb176efd63448b80814cdd7eac853618af717443952ab00128721e0475c6da7",
+  "synthetic_metrics": {
+    "k": 5,
+    "returned": 5,
+    "precision_at_k": 0.6,
+    "relevance_labels": 5,
+    "hard_constraint_violations": 1,
+    "assessable_hard_constraints": 4,
+    "known_hard_constraint_violation_rate": 0.25,
+    "hard_constraint_unknown_rate": 0.2,
+    "preference_adherence": 0.75,
+    "preference_assessable": 4,
+    "duplicate_recommendation_rate": 0.2,
+    "explanation_evidence_support": 0.8333,
+    "explanation_claims_assessed": 6,
+    "explanation_claims_unknown": 2,
+    "known_expired_jobs": 1,
+    "posting_dates_available": 4,
+    "posting_older_than_30_days": 1,
+    "future_posting_dates": 0,
+    "response_latency_ms": null
+  },
+  "faithful_resume": {
+    "claims_checked": 1,
+    "factual_changes": [],
+    "passed": true
+  },
+  "inflated_resume": {
+    "claims_checked": 1,
+    "factual_changes": [
+      {
+        "source_id": "claim-1",
+        "field": "role"
+      },
+      {
+        "source_id": "claim-1",
+        "field": "value"
+      },
+      {
+        "source_id": "claim-1",
+        "field": "qualifier"
+      }
+    ],
+    "passed": false
+  },
+  "vendor_measurements": {
+    "subject": "elip_authenticated_product",
+    "status": "not_executed_access_blocked",
+    "recommendation_cohorts": 0,
+    "precision_at_5": null,
+    "hard_constraint_violation_rate": null,
+    "response_latency_ms": null
+  },
+  "limitations": [
+    "Synthetic metric calculation is not Elip performance.",
+    "Structured resume facts and labels were authored by the coding agent, without independent human adjudication; natural-language extraction is not evaluated.",
+    "No live recommendation cohort or authenticated baseline was available."
+  ]
+}

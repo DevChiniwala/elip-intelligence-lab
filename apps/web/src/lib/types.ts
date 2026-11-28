@@ -47,6 +47,7 @@ export type Explanation = {
   summary: string;
   evidence: { reference: string; job_reference: string; claim: string }[];
   constraint_evidence: {
+    preference_id?: string;
     category: string;
     actual: unknown;
     satisfied: boolean;
@@ -54,6 +55,13 @@ export type Explanation = {
   missing_qualifications: string[];
   uncertainties: string[];
   score_label: string;
+  search_context_adjustments?: {
+    scope: string;
+    matched_negative_terms: string[];
+    deduction_points: number;
+    job_references: string[];
+    method: string;
+  };
 };
 export type Match = {
   job: Job;
@@ -64,6 +72,10 @@ export type Match = {
   match_result_id?: string;
 };
 export type Matches = {
+  search_context?: {
+    work_locations: string[];
+    exclusions: { term: string; constraint_type: "hard" | "soft" }[];
+  };
   results: Match[];
   eligible_count: number;
   excluded: { job: Job; reasons: string[] }[];

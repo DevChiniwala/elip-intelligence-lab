@@ -1,0 +1,113 @@
+[
+  {
+    "evidence_id": "E-PUBLIC-01",
+    "observed_at": "2026-11-28T18:10:14.674Z",
+    "label": "observed_public_page",
+    "url": "https://tryelip.ai/",
+    "http_status": 200,
+    "browser": "158.0.8127.38",
+    "rea_version": "6.10.1",
+    "rea_evidence_id": "ev_75f5f4b9579ca36f92a22ea8b41efcfe6537c04f63af9eec3064c3619873b613",
+    "rea_sections": [
+      "browser",
+      "target",
+      "capture_window",
+      "completeness",
+      "frames",
+      "dom",
+      "accessibility",
+      "scripts",
+      "resources",
+      "network",
+      "console",
+      "workers",
+      "metadata",
+      "storage",
+      "limitations"
+    ],
+    "navigation_and_observation_ms": 11538,
+    "title": "Elip: your AI career agent",
+    "headings": [
+      "Your career has an agent now."
+    ],
+    "script_paths": [
+      "https://tryelip.ai/_next/static/chunks/home/after-load-WETGLG3P.js"
+    ],
+    "navigation": [
+      {
+        "dom_content_loaded_ms": 791,
+        "load_ms": 826,
+        "response_start_ms": 368
+      }
+    ],
+    "sanitization": "First-party framework-style paths only; no storage, cookies, bodies, console text, scripts or third-party identifiers published.",
+    "limitations": [
+      "Single browser sample; navigation timing is not chat/recommendation latency.",
+      "Marketing client assets do not establish authenticated-app or server technologies.",
+      "REA raw evidence retained outside Git; only sanitized summary published."
+    ]
+  },
+  {
+    "evidence_id": "E-PUBLIC-02",
+    "observed_at": "2026-11-28T18:10:26.761Z",
+    "label": "observed_public_page",
+    "url": "https://tsenta.com/",
+    "http_status": 200,
+    "browser": "158.0.8127.38",
+    "rea_version": "6.10.1",
+    "rea_evidence_id": "ev_1306bc74f1040dbc88df18f1424a8367f6d309880a21fd288d5059f6e9d20dd5",
+    "rea_sections": [
+      "browser",
+      "target",
+      "capture_window",
+      "completeness",
+      "frames",
+      "dom",
+      "accessibility",
+      "scripts",
+      "resources",
+      "network",
+      "console",
+      "workers",
+      "metadata",
+      "storage",
+      "limitations"
+    ],
+    "navigation_and_observation_ms": 11906,
+    "title": "Tsenta | AI Agent That Auto-Applies to Jobs for You",
+    "headings": [
+      "Be the first to apply to every job that fits you. Hands off."
+    ],
+    "script_paths": [
+      "https://tsenta.com/_next/static/immutable/chunks/2hr76b3r1v5r7.js",
+      "https://tsenta.com/_next/static/immutable/chunks/1m4nxbpqirk8o.js",
+      "https://tsenta.com/_next/static/immutable/chunks/44q-rkwp64x1m.js",
+      "https://tsenta.com/_next/static/immutable/chunks/turbopack-3h_ctkfaeun7f.js",
+      "https://tsenta.com/_next/static/immutable/chunks/3opibbgpwrnzk.js",
+      "https://tsenta.com/_next/static/immutable/chunks/1eihebee_p8kl.js",
+      "https://tsenta.com/_next/static/immutable/chunks/1zxchrw-1m4i6.js",
+      "https://tsenta.com/_next/static/immutable/chunks/3mbavs7pzoa90.js",
+      "https://tsenta.com/_next/static/immutable/chunks/1s07o21szwqcz.js",
+      "https://tsenta.com/_next/static/immutable/chunks/0_bae1819r7n-.js",
+      "https://tsenta.com/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+      "https://tsenta.com/_next/static/immutable/chunks/1fs0s6zlw3mw1.js",
+      "https://tsenta.com/_next/static/immutable/chunks/2ftycbenb-j3q.js",
+      "https://tsenta.com/_next/static/immutable/chunks/28s57srlsyipg.js",
+      "https://tsenta.com/_next/static/immutable/chunks/0hz_bf_iz3f7w.js",
+      "https://tsenta.com/_next/static/immutable/chunks/2g7vbax5jxxsv.js"
+    ],
+    "navigation": [
+      {
+        "dom_content_loaded_ms": 707,
+        "load_ms": 9594,
+        "response_start_ms": 526
+      }
+    ],
+    "sanitization": "First-party framework-style paths only; no storage, cookies, bodies, console text, scripts or third-party identifiers published.",
+    "limitations": [
+      "Single browser sample; navigation timing is not chat/recommendation latency.",
+      "Marketing client assets do not establish authenticated-app or server technologies.",
+      "REA raw evidence retained outside Git; only sanitized summary published."
+    ]
+  }
+]

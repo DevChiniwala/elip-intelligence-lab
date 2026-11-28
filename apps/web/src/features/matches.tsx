@@ -42,16 +42,25 @@ export function MatchPage({
   prefs: Preference[];
   onPreview: (c: Change[]) => void;
 }) {
+  const emptyContext = {
+    work_locations: [] as string[],
+    exclusions: [] as { term: string; constraint_type: "hard" | "soft" }[],
+  };
   const [query, setQuery] = useState(""),
     [submitted, setSubmitted] = useState(""),
+    [location, setLocation] = useState(""),
+    [avoid, setAvoid] = useState(""),
+    [avoidType, setAvoidType] = useState<"hard" | "soft">("soft"),
+    [context, setContext] = useState(emptyContext),
     [selected, setSelected] = useState<Match | null>(null),
     [tab, setTab] = useState("eligible");
   const matches = useQuery({
-    queryKey: ["matches", submitted],
+    queryKey: ["matches", submitted, context],
     queryFn: () =>
       api<Matches>("/matches/search", "POST", {
         query: submitted || "Applied AI agent infrastructure python",
         limit: 60,
+        context,
       }),
   });
   const apps = useQuery({
@@ -91,6 +100,12 @@ export function MatchPage({
             onSubmit={(e) => {
               e.preventDefault();
               setSubmitted(query);
+              setContext({
+                work_locations: location ? [location] : [],
+                exclusions: avoid.trim()
+                  ? [{ term: avoid.trim(), constraint_type: avoidType }]
+                  : [],
+              });
             }}
           >
             <Search size={18} />
@@ -107,6 +122,82 @@ export function MatchPage({
               Search
             </Button>
           </form>
+          <fieldset className="search-context-controls">
+            <legend>This search only</legend>
+            <p>
+              Temporary filters narrow your saved hard constraints. Career
+              memory stays unchanged.
+            </p>
+            <div className="context-fields">
+              <label>
+                Location
+                <select
+                  aria-label="Temporary search location"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                >
+                  <option value="">Use career memory</option>
+                  <option value="remote">Remote</option>
+                  <option value="bengaluru">Bengaluru</option>
+                  <option value="gurugram">Gurugram</option>
+                </select>
+              </label>
+              <label>
+                Avoid a keyword
+                <input
+                  aria-label="Temporary negative keyword"
+                  value={avoid}
+                  onChange={(e) => setAvoid(e.target.value)}
+                  placeholder="e.g. frontend"
+                  maxLength={80}
+                />
+              </label>
+              <label>
+                Strength
+                <select
+                  aria-label="Negative preference strength"
+                  value={avoidType}
+                  onChange={(e) =>
+                    setAvoidType(e.target.value as "hard" | "soft")
+                  }
+                >
+                  <option value="soft">Prefer less</option>
+                  <option value="hard">Exclude</option>
+                </select>
+              </label>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setLocation("");
+                  setAvoid("");
+                  setContext(emptyContext);
+                }}
+              >
+                Clear context
+              </Button>
+            </div>
+            <small>
+              Choose filters, then Search. Keyword matching is a transparent
+              lexical heuristic.
+            </small>
+            {!!(
+              matches.data?.search_context?.work_locations.length ||
+              matches.data?.search_context?.exclusions.length
+            ) && (
+              <p role="status">
+                Applied to these results only:{" "}
+                {[
+                  ...matches.data!.search_context!.work_locations,
+                  ...matches.data!.search_context!.exclusions.map(
+                    (item) =>
+                      `${item.constraint_type === "hard" ? "exclude" : "prefer less"} ${item.term}`,
+                  ),
+                ].join("; ")}
+                . Saved preferences are unchanged.
+              </p>
+            )}
+          </fieldset>
           <div className="tabs" role="tablist" aria-label="Match eligibility">
             {[
               {

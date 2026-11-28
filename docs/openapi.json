@@ -2283,6 +2283,54 @@
         ],
         "title": "RevisionInput"
       },
+      "SearchContext": {
+        "properties": {
+          "work_locations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Work Locations"
+          },
+          "exclusions": {
+            "items": {
+              "$ref": "#/components/schemas/SearchExclusion"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Exclusions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SearchContext"
+      },
+      "SearchExclusion": {
+        "properties": {
+          "term": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Term"
+          },
+          "constraint_type": {
+            "type": "string",
+            "enum": [
+              "hard",
+              "soft"
+            ],
+            "title": "Constraint Type",
+            "default": "soft"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "term"
+        ],
+        "title": "SearchExclusion"
+      },
       "SearchInput": {
         "properties": {
           "query": {
@@ -2297,6 +2345,9 @@
             "minimum": 1.0,
             "title": "Limit",
             "default": 30
+          },
+          "context": {
+            "$ref": "#/components/schemas/SearchContext"
           }
         },
         "additionalProperties": false,

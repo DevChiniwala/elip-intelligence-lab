@@ -1,0 +1,107 @@
+[
+  {
+    "source_id": "S-ELIP-HOME",
+    "url": "https://tryelip.ai/",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Career-agent positioning and public interface"
+  },
+  {
+    "source_id": "S-ELIP-FAQ",
+    "url": "https://tryelip.ai/questions",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Persistence, explanation, review and partner/public listing contracts"
+  },
+  {
+    "source_id": "S-ELIP-AGENTS",
+    "url": "https://tryelip.ai/agents",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Documented MCP capabilities and boundaries"
+  },
+  {
+    "source_id": "S-ELIP-CARD",
+    "url": "https://tryelip.ai/.well-known/mcp/server-card.json",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Public MCP transport/auth declaration"
+  },
+  {
+    "source_id": "S-ELIP-PRICE",
+    "url": "https://tryelip.ai/pricing",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Candidate-free and employer success-fee model"
+  },
+  {
+    "source_id": "S-TSENTA-HOME",
+    "url": "https://tsenta.com/",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Discovery, cloud execution and tracking proposition"
+  },
+  {
+    "source_id": "S-TSENTA-PRICE",
+    "url": "https://tsenta.com/pricing",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Paid volume tiers and initial allowance"
+  },
+  {
+    "source_id": "S-TSENTA-MCP",
+    "url": "https://tsenta.com/mcp",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "OAuth assistant integration including supported submissions"
+  },
+  {
+    "source_id": "S-TSENTA-HELP",
+    "url": "https://help.tsenta.com/",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Official help navigation"
+  },
+  {
+    "source_id": "S-TSENTA-TAILOR",
+    "url": "https://help.tsenta.com/resume-tailoring-and-cover-letters",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Saved resume instructions, diff/review and rewriting caveats"
+  },
+  {
+    "source_id": "S-TSENTA-AUTO",
+    "url": "https://help.tsenta.com/turn-on-auto-apply",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Explicit automation filters and controls"
+  },
+  {
+    "source_id": "S-TSENTA-TRACK",
+    "url": "https://help.tsenta.com/track-job-applications",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Tracking, manual entries, reply stages and corrections"
+  },
+  {
+    "source_id": "S-REA",
+    "url": "https://github.com/morluto/rea",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Tool capabilities and source distribution"
+  },
+  {
+    "source_id": "S-REA-SAFETY",
+    "url": "https://github.com/morluto/rea/blob/main/SECURITY.md",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Local capability/security boundary"
+  },
+  {
+    "source_id": "S-REA-BROWSER",
+    "url": "https://github.com/morluto/rea/blob/main/docs/guides/web/browser-observation.md",
+    "access_date": "2026-11-28",
+    "classification": "public_documentation_not_runtime_verification",
+    "purpose": "Passive CDP observation contracts"
+  }
+]

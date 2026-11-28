@@ -1,5 +1,7 @@
 # Public product research
 
+The expanded assignment report is [COMPETITIVE_ANALYSIS.md](../COMPETITIVE_ANALYSIS.md), with [sanitized public/tool evidence](evidence/elip-2026-11-28/README.md). Authenticated product testing remains unexecuted; a user-reported login did not grant the browser tool access.
+
 Access date: **2026-11-28**. These are public vendor statements, not independently verified performance claims. No signed-in product testing, private infrastructure access or proprietary source review was performed.
 
 | Area | Elip: publicly documented | Tsenta: publicly documented | Lab hypothesis / uncertainty |

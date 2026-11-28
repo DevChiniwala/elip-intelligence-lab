@@ -11,7 +11,7 @@ from app.config import settings
 from app.db import now, owned
 from app.errors import DomainError
 from app.models import Job, JobEmbedding, MatchExplanation, MatchResult, MatchRun, Profile, Suggestion
-from app.schemas import PreferenceInput, PreviewInput
+from app.schemas import PreferenceInput, PreviewInput, SearchContext
 from app.seed import MODEL_ID, embed, tokens
 
 WEIGHTS = {
@@ -27,6 +27,8 @@ CONFIG = {
     "rrf_k": 60,
     "rrf_weight": 0.15,
     "embedding_model": MODEL_ID,
+    "negative_term_penalty": 0.05,
+    "negative_term_penalty_cap": 0.15,
 }
 
 
@@ -128,14 +130,31 @@ def rank(
     clock: datetime | None = None,
     config: dict | None = None,
     implicit: float = 0,
+    search_context: SearchContext | None = None,
 ) -> dict:
     started = perf_counter()
     config, clock = config or CONFIG, clock or now()
+    context = search_context or SearchContext()
+    if context.work_locations:
+        prefs = [
+            *prefs,
+            {
+                "id": "search-context:work_location",
+                "category": "work_location",
+                "value": context.work_locations,
+                "constraint_type": "hard",
+            },
+        ]
     retrieved = retrieved or retrieval(jobs, query)
     indexes = [{job_id: i + 1 for i, job_id in enumerate(retrieved[name])} for name in ["lexical", "dense"]]
     eligible, excluded, verification = [], [], []
     for job in jobs:
         decisions, issues = constraints(job, prefs)
+        job_tokens = set(tokens(job_text(job)))
+        negative_matches = [item for item in context.exclusions if set(tokens(item.term)) <= job_tokens]
+        for item in negative_matches:
+            if item.constraint_type == "hard":
+                issues.append(f"conflict:search_context:excluded_term:{item.term}")
         if mode != "lexical" and issues:
             item = {"job": job, "reasons": issues}
             (
@@ -188,6 +207,28 @@ def rank(
         )
         if mode == "proposed" and implicit and job.get("focus") == "frontend":
             score -= min(0.03, implicit)
+        soft_negatives = [item.term for item in negative_matches if item.constraint_type == "soft"]
+        deduction = (
+            0
+            if mode != "proposed"
+            else min(
+                config["negative_term_penalty_cap"], len(soft_negatives) * config["negative_term_penalty"]
+            )
+        )
+        negative_references = sorted(
+            {
+                f"job:{job['id']}:{field}"
+                for field, text in {
+                    "title": job["title"],
+                    "description": job["description"],
+                    "required_skills": " ".join(job["required_skills"]),
+                    "focus": job.get("focus", ""),
+                }.items()
+                if any(set(tokens(term)) & set(tokens(text)) for term in soft_negatives)
+            }
+        )
+        if mode != "lexical":
+            score = max(0, score - deduction)
         uncertainties = [
             f"{label} is not published."
             for key, label in [
@@ -229,6 +270,13 @@ def rank(
                     "uncertainties": uncertainties,
                     "method": "deterministic_grounded",
                     "score_label": "Heuristic compatibility; not hiring probability",
+                    "search_context_adjustments": {
+                        "scope": "this_search_only",
+                        "matched_negative_terms": soft_negatives,
+                        "deduction_points": round(deduction * 100, 2),
+                        "job_references": negative_references,
+                        "method": "explicit lexical terms; no inferred lasting preference",
+                    },
                 },
             }
         )
@@ -258,12 +306,15 @@ def inputs(session: Session, user_id: str, query: str):
     return jobs, profile, retrieved
 
 
-def search(session: Session, user_id: str, query: str, limit: int = 30) -> dict:
+def search(
+    session: Session, user_id: str, query: str, limit: int = 30, context: SearchContext | None = None
+) -> dict:
     started = perf_counter()
     jobs, profile, retrieved = inputs(session, user_id, query)
     retrieval_ms = (perf_counter() - started) * 1000
     prefs = memory.active(session, user_id)
-    result = rank(jobs, prefs, profile, query, retrieved)
+    context = context or SearchContext()
+    result = rank(jobs, prefs, profile, query, retrieved, search_context=context)
     run = MatchRun(
         user_id=user_id,
         kind="search",
@@ -275,6 +326,7 @@ def search(session: Session, user_id: str, query: str, limit: int = 30) -> dict:
             "profile": profile,
             "query": query,
             "retrieval_ms": round(retrieval_ms, 2),
+            "search_context": context.model_dump(mode="json"),
         },
     )
     session.add(run)
@@ -292,6 +344,8 @@ def search(session: Session, user_id: str, query: str, limit: int = 30) -> dict:
         "revision": run.revision,
         "config": CONFIG,
         "retrieval_ms": round(retrieval_ms, 2),
+        "search_context": context.model_dump(mode="json"),
+        "context_scope": "this_search_only",
     }
 
 

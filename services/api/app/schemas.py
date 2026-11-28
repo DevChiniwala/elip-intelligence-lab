@@ -65,9 +65,38 @@ class Extraction(Input):
     mode: str = "deterministic_demo"
 
 
+class SearchExclusion(Input):
+    term: str = Field(min_length=1, max_length=80)
+    constraint_type: Literal["hard", "soft"] = "soft"
+
+    @model_validator(mode="after")
+    def normalize_term(self):
+        import re
+
+        self.term = " ".join(self.term.lower().split())
+        if not re.search(r"[a-z0-9]", self.term):
+            raise ValueError("Use at least one English keyword for this lexical demo.")
+        return self
+
+
+class SearchContext(Input):
+    work_locations: list[str] = Field(default_factory=list, max_length=10)
+    exclusions: list[SearchExclusion] = Field(default_factory=list, max_length=10)
+
+    @model_validator(mode="after")
+    def normalize_locations(self):
+        self.work_locations = list(dict.fromkeys(v.strip().lower() for v in self.work_locations))
+        if any(not v or len(v) > 100 for v in self.work_locations):
+            raise ValueError("Search locations must contain 1–100 characters.")
+        if len({item.term for item in self.exclusions}) != len(self.exclusions):
+            raise ValueError("Each negative search term must be unique.")
+        return self
+
+
 class SearchInput(Input):
     query: str = Field(default="Applied AI agent infrastructure python", max_length=500)
     limit: int = Field(default=30, ge=1, le=240)
+    context: SearchContext = Field(default_factory=SearchContext)
 
 
 class PreviewInput(MemoryChange):

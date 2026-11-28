@@ -13,6 +13,12 @@ An open-source proof of concept for temporal career memory, match impact preview
 
 ![Actual live GitHub Pages overview](docs/screenshots/live-pages.png)
 
+## Product investigation
+
+[Product teardown](PRODUCT_TEARDOWN.md) · [Observed architecture](OBSERVED_ARCHITECTURE.md) · [Competitive analysis](COMPETITIVE_ANALYSIS.md) · [Issue register](ISSUE_REGISTER.md) · [Proposed architecture](PROPOSED_ARCHITECTURE.md) · [Evaluation report](EVALUATION_REPORT.md) · [Roadmap](IMPLEMENTATION_ROADMAP.md).
+
+REA MCP and Chrome DevTools were used for bounded public-page observations. Authenticated Elip experiments remain unexecuted: the isolated browser received 403 and native browser access was denied even after reported manual sign-in. No Elip ranking defect or measured personalization score is claimed. [Sanitized evidence and reproduction](docs/evidence/elip-2026-11-28/README.md). The independent prototype also exposes **This search only** location filters and soft/hard negative keywords without changing lasting memory.
+
 ## The problem
 
 “Remote only” can become “remote or Bengaluru.” A conversational transcript or similarity search alone may surface the wrong version of that preference. Meanwhile, application outcomes can reveal what a candidate values, but an employer rejection is not evidence that the candidate dislikes the role.

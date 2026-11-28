@@ -1,0 +1,46 @@
+{
+  "evidence_id": "E-TOOL-01",
+  "rea_version": "6.10.1",
+  "node_version": "22.23.4",
+  "installation": "Official rea-agents npm package; optional native providers and lifecycle scripts omitted; files stored on D:.",
+  "node_archive_sha256": "cbc74b5e0982c9dbb41525fd8fb5dcd32fbee237863f7829072f4639a1ce5f20",
+  "transport": "dedicated local stdio MCP session",
+  "scope": "browser",
+  "advertised_tools": [
+    "list_browser_targets",
+    "inspect_web_page",
+    "analyze_web_bundle",
+    "observe_web_session",
+    "discover_webmcp_tools",
+    "compare_web_captures",
+    "capture_web_screenshot",
+    "compare_web_screenshots",
+    "capture_browser_scenario",
+    "observe_web_execution",
+    "inspect_web_event_listeners",
+    "inspect_web_network_capture"
+  ],
+  "invoked_tools": [
+    "list_browser_targets",
+    "inspect_web_page"
+  ],
+  "allowed_origins": [
+    "https://tryelip.ai",
+    "https://tsenta.com"
+  ],
+  "capture_options": {
+    "include_accessibility_text": false,
+    "include_console_text": false,
+    "include_json_body_shapes": false,
+    "include_websocket_shapes": false,
+    "include_storage_keys": false,
+    "include_storage_fingerprints": false,
+    "include_script_sources": false
+  },
+  "global_agent_registration_changed": false,
+  "limitations": [
+    "The host tool inventory did not contain REA; a verified SDK-to-local-MCP session was used.",
+    "Browser family includes active/static tools; only the two named passive discovery/inspection calls were invoked.",
+    "Raw REA evidence is retained outside Git and the browser was closed after collection."
+  ]
+}
