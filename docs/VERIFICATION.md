@@ -21,6 +21,13 @@
 
 The backend retains one upstream Starlette/httpx deprecation warning. No passing claim is made for a paid LLM benchmark or manual screen-reader testing. No public application deployment is claimed.
 
-The first CI pass validated SQLite and PostgreSQL but exposed commit-before-response timing and Docker startup retry issues. Both were fixed, including an ASGI response-boundary regression test. [The next CI run](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46158180884) passed all four jobs: SQLite (70 tests), PostgreSQL (70 tests), web (build, lint, strict types, 2 unit and 5 browser tests), and a real Docker Compose HTTP workflow using PostgreSQL full-text/pgvector retrieval. The machine-readable receipt is docs/ci-verification.json. Ranking evaluation also freezes its fixture clock to prevent freshness drift on later dates.
+The first CI pass validated SQLite and PostgreSQL but exposed commit-before-response timing and Docker startup retry issues. Both were fixed, including an ASGI response-boundary regression test. [The final implementation CI run](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46158835154) passed all four jobs on commit `dcb4b2c37126b06d795c8d0bc9d425a7b12feb6b`:
+
+- SQLite: **70 passed**, **94.28% coverage**, 9.43 seconds.
+- PostgreSQL: **70 passed**, **94.03% coverage**, 11.68 seconds.
+- Web: lint, strict types, production build, **2 unit tests** and **5 browser tests** passed (browser suite: 22.9 seconds).
+- Docker Compose: fresh images, PostgreSQL/pgvector migrations and the complete HTTP workflow passed; the preview unlocked **31** synthetic jobs and the response reported `postgresql_fts_pgvector` retrieval.
+
+The machine-readable receipt is [ci-verification.json](ci-verification.json). Ranking evaluation freezes its fixture clock to prevent freshness drift on later dates. A subsequent documentation-only commit records this receipt without rerunning unchanged implementation tests.
 
 The test corpus and candidate data are fabricated. Evaluation relevance labels are engineer-authored for a single query. These checks establish behavior of this prototype, not real-world hiring performance.

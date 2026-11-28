@@ -134,7 +134,7 @@ The backend separates extraction, memory, matching, applications/feedback and ev
 
 ## Measured evidence
 
-The local production build, TypeScript, ESLint, two Vitest tests and all five Playwright tests have passed. Browser checks cover the canonical workflow, mobile navigation/overflow/keyboard focus, optimistic rollback, WCAG A/AA checks on seven main routes and runtime screenshot capture. The backend has **70 passing tests and 94.28% measured coverage**. [GitHub Actions](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46158180884) also passed SQLite, PostgreSQL, web and Docker Compose checks; details are in [VERIFICATION.md](docs/VERIFICATION.md).
+The local production build, TypeScript, ESLint, two Vitest tests and all five Playwright tests have passed. Browser checks cover the canonical workflow, mobile navigation/overflow/keyboard focus, optimistic rollback, WCAG A/AA checks on seven main routes and runtime screenshot capture. The backend has **70 passing tests and 94.28% measured SQLite coverage** (**94.03% on PostgreSQL**). [GitHub Actions](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46158835154) passed SQLite, PostgreSQL, web and Docker Compose checks; details are in [VERIFICATION.md](docs/VERIFICATION.md).
 
 An executed SQLite-profile evaluation over 240 jobs, **one query** and **13 engineer-authored graded judgments** produced:
 
