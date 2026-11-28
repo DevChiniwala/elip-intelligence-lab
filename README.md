@@ -3,12 +3,15 @@
 **A career that evolves with you. Intelligence you can inspect.**
 
 [![Quality](https://github.com/DevChiniwala/elip-intelligence-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/DevChiniwala/elip-intelligence-lab/actions/workflows/ci.yml)
+[![GitHub Pages](https://github.com/DevChiniwala/elip-intelligence-lab/actions/workflows/pages.yml/badge.svg)](https://github.com/DevChiniwala/elip-intelligence-lab/actions/workflows/pages.yml)
 
 An open-source proof of concept for temporal career memory, match impact previews, application tracking and consent-based feedback learning. Every significant action uses a real FastAPI backend and persisted relational state. No paid API key is needed.
 
+**[Open the live demo →](https://devchiniwala.github.io/elip-intelligence-lab/)** No sign-in required. The GitHub Pages edition runs the same Python/FastAPI logic in a browser worker and persists SQLite in your device's IndexedDB. First load downloads Python and its dependencies; a banner reports progress. Your demo data is private to that browser. [How the Pages runtime works](docs/GITHUB_PAGES.md).
+
 **Independent project:** not affiliated with Elip AI or Tsenta. All seeded people, companies, jobs and outcomes are synthetic. No private vendor infrastructure or proprietary source is used. This prototype never submits applications or contacts employers. Elip already publicly describes persistent preferences and explained matches; these are experimental extensions, not claims that Elip lacks those capabilities. [Public-source analysis →](docs/COMPETITIVE_ANALYSIS.md)
 
-![Actual running overview](docs/screenshots/overview.png)
+![Actual live GitHub Pages overview](docs/screenshots/live-pages.png)
 
 ## The problem
 
@@ -134,7 +137,7 @@ The backend separates extraction, memory, matching, applications/feedback and ev
 
 ## Measured evidence
 
-The local production build, TypeScript, ESLint, two Vitest tests and all five Playwright tests have passed. Browser checks cover the canonical workflow, mobile navigation/overflow/keyboard focus, optimistic rollback, WCAG A/AA checks on seven main routes and runtime screenshot capture. The backend has **70 passing tests and 94.28% measured SQLite coverage** (**94.03% on PostgreSQL**). [GitHub Actions](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46158835154) passed SQLite, PostgreSQL, web and Docker Compose checks; details are in [VERIFICATION.md](docs/VERIFICATION.md).
+The local production build, TypeScript, ESLint, two Vitest tests and all five Playwright tests have passed. Browser checks cover the canonical workflow, mobile navigation/overflow/keyboard focus, optimistic rollback, WCAG A/AA checks on seven main routes and runtime screenshot capture. The backend has **70 passing tests and 94.28% measured SQLite coverage** (**94.03% on PostgreSQL**). [GitHub Actions](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46163269175) passed SQLite, PostgreSQL, web and Docker Compose checks. The separate Pages workflow passed before publishing, and the full browser demo workflow passed against the public URL in **38.7 seconds**. Details and deployment receipts are in [VERIFICATION.md](docs/VERIFICATION.md).
 
 An executed SQLite-profile evaluation over 240 jobs, **one query** and **13 engineer-authored graded judgments** produced:
 
@@ -169,7 +172,7 @@ Activate the Python environment before Playwright so its server command uses ins
 
 Next.js App Router, strict TypeScript, Tailwind, shadcn-style Radix components, TanStack Query, dnd-kit, Motion and Lucide. Python 3.12+, FastAPI, Pydantic, SQLAlchemy, Alembic, PostgreSQL/pgvector and full-text search. Pytest, Ruff, Vitest, Playwright/axe, Docker Compose and GitHub Actions. No Redis, queues or orchestration framework.
 
-[Deployment preparation](docs/DEPLOYMENT.md) covers Vercel and Railway. No public application deployment is claimed. **Shared demo mode is for synthetic data only.** The optional token-backed web proxy is a single-tenant gateway requiring deployment access control; it is not public multi-user authentication. See [SECURITY.md](SECURITY.md).
+[Deployment documentation](docs/DEPLOYMENT.md) covers the published GitHub Pages edition and server preparation for Vercel and Railway. **Demo mode is for synthetic data only.** The optional token-backed server web proxy is a single-tenant gateway requiring deployment access control; it is not public multi-user authentication. See [SECURITY.md](SECURITY.md).
 
 The offline embedding is reproducible feature hashing, not a learned model. The parser has a finite grammar; compensation comparisons use annual INR. Reminders are stored dates, without external notifications. Feedback currently models repeated frontend declines. Implicit ranking and cross-encoder reranking are deferred. Live extraction has structured validation and failure tests but has not been benchmarked using a paid provider. At this corpus size, retrieval orders are computed over the full fixed snapshot and hard filtering gates returned candidates before personalized scoring. Larger corpora need versioned snapshot storage, retention limits and measured retrieval cutoffs.
 

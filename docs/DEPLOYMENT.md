@@ -1,6 +1,10 @@
-# Deployment preparation
+# Deployment
 
-No public app deployment is claimed. Repository publication and passing CI are separate from hosting a running application.
+## GitHub Pages: published browser edition
+
+Open https://devchiniwala.github.io/elip-intelligence-lab/. The Pages workflow builds the exported interface, tests the real Python workflow using only a static server, then publishes the artifact. Each visitor runs the same Python domain services through an in-browser ASGI adapter, with SQLite persisted to IndexedDB. No public API server is required. This edition uses deterministic extraction and local retrieval; PostgreSQL and paid providers are available through the separate server deployment.
+
+See [GITHUB_PAGES.md](GITHUB_PAGES.md) for architecture, build commands, browser requirements and storage limits. `/elip-intelligence-lab/deployment.json` identifies the deployed source commit. The server deployments below are prepared but have not been publicly deployed.
 
 ## Local PostgreSQL
 

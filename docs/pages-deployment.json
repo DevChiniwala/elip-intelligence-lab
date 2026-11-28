@@ -1,0 +1,35 @@
+{
+  "verified_at": "2026-11-28T16:10:45.220Z",
+  "url": "https://devchiniwala.github.io/elip-intelligence-lab/",
+  "http_status": 200,
+  "source_commit": "02605a0c90b138d03db85f15f8c67003a10a52ec",
+  "runtime": "browser-python",
+  "storage": "SQLite persisted in IndexedDB",
+  "transport": "in-browser ASGI",
+  "direct_routes": 7,
+  "mobile_viewport": "390x844",
+  "mobile_horizontal_overflow": false,
+  "page_errors": [],
+  "screenshot": "docs/screenshots/live-pages.png",
+  "repository": "DevChiniwala/elip-intelligence-lab",
+  "workflow_url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46163269212",
+  "workflow_conclusion": "success",
+  "workflow_jobs": [
+    {
+      "name": "build",
+      "conclusion": "success",
+      "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46163269212/job/141035101473"
+    },
+    {
+      "name": "deploy",
+      "conclusion": "success",
+      "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46163269212/job/141035521188"
+    }
+  ],
+  "public_url_workflow_test": {
+    "result": "1 passed",
+    "duration_seconds": 38.7,
+    "config": "apps/web/playwright.pages.config.ts",
+    "api_http_requests": 0
+  }
+}

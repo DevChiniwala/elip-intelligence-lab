@@ -19,15 +19,23 @@
 | Evaluation artifact | Executed and persisted; see evals/latest.json |
 | Screenshots | Captured from the real production app at desktop and mobile sizes |
 
-The backend retains one upstream Starlette/httpx deprecation warning. No passing claim is made for a paid LLM benchmark or manual screen-reader testing. No public application deployment is claimed.
+The backend retains one upstream Starlette/httpx deprecation warning. No passing claim is made for a paid LLM benchmark or manual screen-reader testing.
 
-The first CI pass validated SQLite and PostgreSQL but exposed commit-before-response timing and Docker startup retry issues. Both were fixed, including an ASGI response-boundary regression test. [The final implementation CI run](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46158835154) passed all four jobs on commit `dcb4b2c37126b06d795c8d0bc9d425a7b12feb6b`:
+CI exposed commit-before-response timing and Docker startup retry issues during implementation. Both were fixed, including an ASGI response-boundary regression test. [The published implementation CI run](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46163269175) passed all four jobs on commit `02605a0c90b138d03db85f15f8c67003a10a52ec`:
 
-- SQLite: **70 passed**, **94.28% coverage**, 9.43 seconds.
-- PostgreSQL: **70 passed**, **94.03% coverage**, 11.68 seconds.
-- Web: lint, strict types, production build, **2 unit tests** and **5 browser tests** passed (browser suite: 22.9 seconds).
+- SQLite: **70 passed**, **94.28% coverage**, 8.51 seconds.
+- PostgreSQL: **70 passed**, **94.03% coverage**, 11.92 seconds.
+- Web: lint, strict types, production build, **2 unit tests** and **5 browser tests** passed (browser suite: 24.3 seconds).
 - Docker Compose: fresh images, PostgreSQL/pgvector migrations and the complete HTTP workflow passed; the preview unlocked **31** synthetic jobs and the response reported `postgresql_fts_pgvector` retrieval.
 
 The machine-readable receipt is [ci-verification.json](ci-verification.json). Ranking evaluation freezes its fixture clock to prevent freshness drift on later dates. A subsequent documentation-only commit records this receipt without rerunning unchanged implementation tests.
+
+## Public GitHub Pages edition
+
+[The Pages workflow](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46163269212) built, browser-tested and successfully deployed the same source commit. The live [deployment metadata](https://devchiniwala.github.io/elip-intelligence-lab/deployment.json) identifies that commit.
+
+The Pages Playwright workflow was then executed against **https://devchiniwala.github.io/elip-intelligence-lab/**: **1 passed, 38.7 seconds**. It exercised Python initialization, a real preference preview/commit, SQLite persistence after reload, saving a job, application transitions, feedback preview/confirmation, executed evaluation and JSON export. It asserted that no HTTP API server requests were made. The same domain services ran inside the browser; this is not evidence of a hosted PostgreSQL API.
+
+All seven public routes also passed direct navigation with no page errors or HTTP error responses. Mobile navigation at 390×844 had no document-width overflow. [Desktop](screenshots/live-pages.png) and [mobile](screenshots/live-pages-mobile.png) screenshots were captured from the public site. The deployment and live-test receipt is [pages-deployment.json](pages-deployment.json).
 
 The test corpus and candidate data are fabricated. Evaluation relevance labels are engineer-authored for a single query. These checks establish behavior of this prototype, not real-world hiring performance.

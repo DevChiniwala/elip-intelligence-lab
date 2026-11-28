@@ -2,7 +2,9 @@
 
 An independent synthetic proof of concept. No employer submission, recruiter messaging or email access is implemented.
 
-Local demo mode maps visitors to a shared fabricated tenant. Do not use it for personal data or expose it as an authenticated multi-user service. Non-demo API mode requires per-tenant bearer tokens configured in `TENANT_TOKENS`; tenants must be provisioned separately. Every user-specific query or mutation scopes ownership to authenticated identity. Bodies cannot select a tenant.
+Server demo mode maps visitors to a shared fabricated tenant. Do not use it for personal data or expose it as an authenticated multi-user service. Non-demo API mode requires per-tenant bearer tokens configured in `TENANT_TOKENS`; tenants must be provisioned separately. Every user-specific query or mutation scopes ownership to authenticated identity. Bodies cannot select a tenant.
+
+The GitHub Pages edition instead creates a separate SQLite database in each visitor's browser, persisted through IndexedDB. Its API calls execute locally in a serialized Python worker. The public bundle contains source code and migrations, never server credentials or databases. Python dependencies are downloaded from pinned public distribution endpoints. A Web Lock prevents concurrent tabs from overwriting storage. Clearing site data removes this demo database; local browser storage is not an encrypted vault or a cross-device backup. Use synthetic inputs for the demo.
 
 The Next.js proxy keeps `API_TOKEN` server-side. A configured token makes that web deployment a single-tenant gateway, so protect it with hosting access control. It does not authenticate visitors. Real candidate use requires OIDC/signed sessions with per-request identity, TLS, least-privilege database access, encrypted backups and retention controls.
 
