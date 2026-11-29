@@ -25,6 +25,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -e '.[dev]' -c requirements.lock
       - run: python ../../scripts/research/audit_account_observations.py --check
+      - run: python ../../scripts/research/audit_deep_memory.py --check
+      - run: ruff check ../../scripts/research/audit_deep_memory.py ../../scripts/research/test_deep_memory.py
       - run: python -m unittest discover -s ../../scripts/research -p 'test_*.py'
       - run: ruff check app tests migrations
       - run: alembic upgrade head && python -m app.seed

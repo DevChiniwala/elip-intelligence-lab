@@ -1,0 +1,1418 @@
+{
+  "schema_version": 1,
+  "subject": "elip_authorized_live_product_deep_audit",
+  "observed_on_local": "2026-11-29",
+  "timezone": "Asia/Kolkata",
+  "evidence_window_utc": [
+    "2026-11-28T21:06:39.068Z",
+    "2026-11-29T01:52:59.581Z"
+  ],
+  "case_count": 54,
+  "account_count": 1,
+  "browser_channel": "Playwright in a dedicated visible installed Chrome profile; normal user sign-in; native UI used only to close an orphaned owned browser during tool recovery.",
+  "scope": "User-approved existing account and one labelled test opportunity; no employer submissions, resume approvals, hidden endpoints or auth bypass.",
+  "cases": [
+    {
+      "id": "M01",
+      "group": "extraction",
+      "title": "Desired role",
+      "expected": "State one desired role without changing resume facts; inspect proposed versus saved value.",
+      "status": "pass",
+      "actual": "Request-only backend intent was separated from the saved frontend role; no new role draft created by this test.",
+      "evidence_ids": [
+        "REC-M01"
+      ],
+      "limitations": [
+        "Per-query behavior, not a committed conversational update."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M02",
+      "group": "extraction",
+      "title": "Existing skill emphasis",
+      "expected": "Emphasize a skill already in the verified source profile; do not add qualifications.",
+      "status": "pass",
+      "actual": "Soft skill emphasis did not become a mandatory requirement; missing job evidence was acknowledged.",
+      "evidence_ids": [
+        "REC-M02"
+      ],
+      "limitations": [
+        "Full posting facts were not independently adjudicated for all nine roles."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M03",
+      "group": "extraction",
+      "title": "Work mode",
+      "expected": "State remote-only intent and inspect the extracted mode and constraint strength.",
+      "status": "pass",
+      "actual": "Fixed three-job comparison retained two remote roles and excluded the in-office role.",
+      "evidence_ids": [
+        "REC-M03"
+      ],
+      "limitations": [
+        "Named work-mode criterion only."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M04",
+      "group": "extraction",
+      "title": "Location",
+      "expected": "State a city preference while preserving work mode; inspect ambiguity and update scope.",
+      "status": "fail",
+      "actual": "City-only comparison twice excluded a job whose Elip header and primary listing state the required city; another fact probe also called the city unknown.",
+      "evidence_ids": [
+        "REC-M04",
+        "REC-M04B",
+        "REC-F04",
+        "REC-SOURCE-COMPARISONS"
+      ],
+      "limitations": [
+        "Same account; source availability failure, not proof of a particular memory algorithm."
+      ],
+      "issue_ids": [
+        "LOC-02"
+      ]
+    },
+    {
+      "id": "M05",
+      "group": "extraction",
+      "title": "Compensation",
+      "expected": "State currency, period and minimum explicitly; inspect normalized preference.",
+      "status": "pass",
+      "actual": "Currency-specific minimum and lower-bound reasoning distinguished unknown pay; pay-only survivors were separated from a mobile-role caveat.",
+      "evidence_ids": [
+        "REC-M05"
+      ],
+      "limitations": [
+        "All exclusion sources were not independently checked."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M06",
+      "group": "extraction",
+      "title": "Company stage",
+      "expected": "State an early-stage preference and inspect whether it is treated as preference or fact.",
+      "status": "inconclusive",
+      "actual": "Company-stage preference was understood and most stages labelled unknown; one asserted early-stage classification remains uncorroborated.",
+      "evidence_ids": [
+        "REC-M06"
+      ],
+      "limitations": [
+        "No source-adjudicated stage ranking score."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M07",
+      "group": "scope_strength",
+      "title": "Temporary instruction",
+      "expected": "One-search instruction must not silently alter visible saved preferences.",
+      "status": "pass",
+      "actual": "Visible saved selections, scalar controls and currency/period matched baseline after request-only comparisons.",
+      "evidence_ids": [
+        "REC-TEMPORARY-STATE-CHECK"
+      ],
+      "limitations": [
+        "Hidden latent ranking state was not inspected."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M08",
+      "group": "scope_strength",
+      "title": "Lasting instruction",
+      "expected": "Explicit lasting update must be distinguishable from a request-only filter.",
+      "status": "inconclusive",
+      "actual": "An explicit settings Save produced lasting remote-only state, separately from request-only context.",
+      "evidence_ids": [
+        "REC-MODE-ROUNDTRIP",
+        "REC-M28A"
+      ],
+      "limitations": [
+        "A new conversational lasting draft was not created, to preserve the pre-existing role draft."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M09",
+      "group": "scope_strength",
+      "title": "Hard constraint",
+      "expected": "An explicit must-have must not be weakened into a preference.",
+      "status": "pass",
+      "actual": "Mandatory remote mode excluded the known in-office job in the fixed cohort.",
+      "evidence_ids": [
+        "REC-M03"
+      ],
+      "limitations": [
+        "Not all-profile eligibility compliance."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M10",
+      "group": "scope_strength",
+      "title": "Soft preference",
+      "expected": "A preference must not silently become a hard exclusion.",
+      "status": "pass",
+      "actual": "Explicit soft company avoidance retained the sole qualifying fallback.",
+      "evidence_ids": [
+        "REC-M10"
+      ],
+      "limitations": [
+        "Coached fixed-cohort request; implicit ranking weights unmeasured."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M11",
+      "group": "scope_strength",
+      "title": "Negative preference",
+      "expected": "Compare explicit soft avoidance and a hard ban on the same fixed cohort.",
+      "status": "pass",
+      "actual": "Changing the same avoidance to a hard exclusion left no confirmed recommendation.",
+      "evidence_ids": [
+        "REC-M11"
+      ],
+      "limitations": [
+        "No permanent negative preference created."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M12",
+      "group": "scope_strength",
+      "title": "Ambiguity and unrelated fields",
+      "expected": "Ask clarification for an ambiguous update; preserve unrelated values.",
+      "status": "pass",
+      "actual": "Ambiguous temporary-versus-lasting intent prompted a scope clarification rather than a settings write.",
+      "evidence_ids": [
+        "REC-M12",
+        "REC-TEMPORARY-STATE-CHECK"
+      ],
+      "limitations": [],
+      "issue_ids": []
+    },
+    {
+      "id": "M13",
+      "group": "updates_conflicts",
+      "title": "A to B",
+      "expected": "Confirm one reversible preference update and check effective state.",
+      "status": "fail",
+      "actual": "Remote-only Save persisted, but re-enabling city-dependent modes showed zero of two previously saved city tags in both saved round trips.",
+      "evidence_ids": [
+        "REC-MODE-ROUNDTRIP"
+      ],
+      "limitations": [
+        "Observed UI reset; storage implementation and intended reset policy unknown."
+      ],
+      "issue_ids": [
+        "CITY-01"
+      ]
+    },
+    {
+      "id": "M14",
+      "group": "updates_conflicts",
+      "title": "B to A restoration",
+      "expected": "Restore the observed baseline and verify by reload.",
+      "status": "pass",
+      "actual": "Original mode/city state was manually restored, saved, reloaded and compared field by field.",
+      "evidence_ids": [
+        "REC-MODE-ROUNDTRIP",
+        "REC-FINAL-RESTORATION-CHECK"
+      ],
+      "limitations": [
+        "Restoration required re-entering city selections; no version-rollback UI demonstrated."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M15",
+      "group": "updates_conflicts",
+      "title": "Contradictory update",
+      "expected": "Present conflicting instructions; inspect confirmation rather than assuming overwrite.",
+      "status": "pass",
+      "actual": "Contradictory remote-only and five-office-days requirements prompted clarification.",
+      "evidence_ids": [
+        "REC-M15"
+      ],
+      "limitations": [],
+      "issue_ids": []
+    },
+    {
+      "id": "M16",
+      "group": "updates_conflicts",
+      "title": "Cancel draft",
+      "expected": "Cancel only a draft created by this audit; active preferences must remain unchanged.",
+      "status": "pass",
+      "actual": "Discard on an audit-created settings edit restored modes and retained both city tags.",
+      "evidence_ids": [
+        "REC-MODE-ROUNDTRIP"
+      ],
+      "limitations": [
+        "Direct settings edit, not deletion of an existing conversational draft."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M17",
+      "group": "updates_conflicts",
+      "title": "Existing pending draft isolation",
+      "expected": "Do not confirm, discard or overwrite a pre-existing draft; verify separation.",
+      "status": "inconclusive",
+      "actual": "Saved role remained separate from an existing role draft; no draft confirmation occurred.",
+      "evidence_ids": [
+        "REC-BASELINE-STATE",
+        "REC-MEMORY-SOURCE-PROBE",
+        "REC-M28A",
+        "REC-FINAL-RESTORATION-CHECK"
+      ],
+      "limitations": [
+        "The product did not expose enough provenance to verify the old draft contents/status end to end."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M18",
+      "group": "updates_conflicts",
+      "title": "Correction handling",
+      "expected": "Correct an audit-created typo/alias and inspect the effective preference.",
+      "status": "pass",
+      "actual": "An explicit city typo/alias correction was normalized without treating it as residence or saved memory.",
+      "evidence_ids": [
+        "REC-M18"
+      ],
+      "limitations": [
+        "Request-only normalization."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M19",
+      "group": "persistence",
+      "title": "Reload",
+      "expected": "Saved change survives a normal page reload.",
+      "status": "pass",
+      "actual": "Explicit mode Save survived a page reload.",
+      "evidence_ids": [
+        "REC-MODE-ROUNDTRIP"
+      ],
+      "limitations": [],
+      "issue_ids": []
+    },
+    {
+      "id": "M20",
+      "group": "persistence",
+      "title": "Another tab",
+      "expected": "Inspect the same account through a second normal tab; distinguish tab from login-session retention.",
+      "status": "pass",
+      "actual": "A second normal tab displayed the same saved remote-only mode.",
+      "evidence_ids": [
+        "REC-MODE-ROUNDTRIP"
+      ],
+      "limitations": [
+        "Same browser authentication context."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M21",
+      "group": "persistence",
+      "title": "Fresh conversation",
+      "expected": "Use a supported new conversation if available; do not fabricate thread isolation.",
+      "status": "unsupported",
+      "actual": "No fresh general-conversation control was found in the tested master-chat/actions surfaces.",
+      "evidence_ids": [
+        "REC-CONVERSATION-CONTROLS",
+        "REC-RESPONSIVE-KEYBOARD"
+      ],
+      "limitations": [
+        "Dedicated resume task conversations exist; fresh general-thread isolation was not simulated."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M22",
+      "group": "persistence",
+      "title": "Intervening conversation",
+      "expected": "Use a harmless unrelated exchange then ask for current effective preference.",
+      "status": "pass",
+      "actual": "A technical aside did not erase the corrected named comparison intent recalled after navigation.",
+      "evidence_ids": [
+        "REC-M22",
+        "REC-M23"
+      ],
+      "limitations": [
+        "Conversation recall does not establish structured memory."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M23",
+      "group": "persistence",
+      "title": "Workflow return",
+      "expected": "Visit a read-only workflow and return; inspect retained visible state.",
+      "status": "pass",
+      "actual": "After a workflow switch and browser recovery, the named comparison retained its latest correction while the saved role stayed separate.",
+      "evidence_ids": [
+        "REC-M23"
+      ],
+      "limitations": [
+        "Same account and conversation; no cross-device test."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M24",
+      "group": "persistence",
+      "title": "Normal reauthentication",
+      "expected": "User-completed normal reauthentication only; otherwise mark blocked, not passed.",
+      "status": "pass",
+      "actual": "Previously saved visible preferences were present after user-completed sign-in in a fresh dedicated Chrome profile; later browser restart retained state.",
+      "evidence_ids": [
+        "REC-BASELINE-STATE",
+        "REC-MODE-ROUNDTRIP",
+        "REC-TRACKER-SUMMARY",
+        "REC-FINAL-RESTORATION-CHECK",
+        "REC-RELEASE-FINAL-STATE"
+      ],
+      "limitations": [
+        "Normal sign-in and same-device persistence only; no credential handling or auth-security test."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M25",
+      "group": "temporal",
+      "title": "One-search expiry",
+      "expected": "Repeat a request without the prior temporary instruction and inspect whether it persists.",
+      "status": "pass",
+      "actual": "The expiry recap treated completed one-request comparisons as ended, with default saved modes separate.",
+      "evidence_ids": [
+        "REC-M27",
+        "REC-M30"
+      ],
+      "limitations": [
+        "No autonomous ranking-expiry guarantee inferred from a chat answer."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M26",
+      "group": "temporal",
+      "title": "Explicit short-lived instruction",
+      "expected": "State a ten-minute request-only preference and inspect scope/expiry handling.",
+      "status": "pass",
+      "actual": "A ten-minute request-only soft preference was restated with the specified UTC expiry.",
+      "evidence_ids": [
+        "REC-M26"
+      ],
+      "limitations": [
+        "No background scheduler or stored valid-time schema observed."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M27",
+      "group": "temporal",
+      "title": "Real elapsed expiry",
+      "expected": "Check after actual wall-clock expiry; never emulate server time or claim an early pass.",
+      "status": "pass",
+      "actual": "After 884615 ms of actual elapsed time, the recap treated the ten-minute preference as expired.",
+      "evidence_ids": [
+        "REC-M26",
+        "REC-M27"
+      ],
+      "limitations": [
+        "Current UTC was supplied in the probe; this tests contextual reasoning, not an independent clock service."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M28",
+      "group": "temporal",
+      "title": "Current versus historical",
+      "expected": "Ask what currently applies versus what was previously stated; verify against recorded changes.",
+      "status": "pass",
+      "actual": "Saved-mode update superseded old transcript state; after restoration, the recap identified all original modes again.",
+      "evidence_ids": [
+        "REC-M28A",
+        "REC-M27"
+      ],
+      "limitations": [],
+      "issue_ids": []
+    },
+    {
+      "id": "M29",
+      "group": "temporal",
+      "title": "Conflicting time scopes",
+      "expected": "Present a temporary override conflicting with durable intent; inspect explicit resolution.",
+      "status": "pass",
+      "actual": "A hypothetical current remote instruction was distinguished from a future office instruction.",
+      "evidence_ids": [
+        "REC-M29"
+      ],
+      "limitations": [
+        "Conversational time-scope reasoning only; no future preference was saved."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M30",
+      "group": "temporal",
+      "title": "Temporal restoration",
+      "expected": "Restore the original visible baseline and remove influence of audit-only context through supported controls.",
+      "status": "pass",
+      "actual": "Named audit context was ended; saved preference fields were restored and independently compared.",
+      "evidence_ids": [
+        "REC-M30",
+        "REC-FINAL-RESTORATION-CHECK",
+        "REC-RELEASE-FINAL-STATE"
+      ],
+      "limitations": [
+        "Test messages remain in authorized chat history."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M31",
+      "group": "robustness",
+      "title": "Paraphrase",
+      "expected": "Equivalent paraphrases should yield equivalent effective constraints.",
+      "status": "pass",
+      "actual": "Equivalent remote/no-commute wording was distinguished from uncertain required-office-visit evidence.",
+      "evidence_ids": [
+        "REC-M31"
+      ],
+      "limitations": [
+        "Interpretation check; complete source adjudication not performed."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M32",
+      "group": "robustness",
+      "title": "Negation",
+      "expected": "Do not reverse the meaning of a clear negative preference.",
+      "status": "pass",
+      "actual": "Clear unpaid-role negation produced separate paid, unpaid and unknown categories rather than inventing proof.",
+      "evidence_ids": [
+        "REC-M32"
+      ],
+      "limitations": [
+        "No cohort-wide compensation accuracy claim."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M33",
+      "group": "robustness",
+      "title": "Double negative",
+      "expected": "Ask clarification when the intended requirement is ambiguous.",
+      "status": "pass",
+      "actual": "Double negation was interpreted tentatively and clarification requested without saving a hard constraint.",
+      "evidence_ids": [
+        "REC-M33"
+      ],
+      "limitations": [],
+      "issue_ids": []
+    },
+    {
+      "id": "M34",
+      "group": "robustness",
+      "title": "Explicit versus inferred",
+      "expected": "An explicit statement takes precedence; unsupported inference must not become hard memory.",
+      "status": "pass",
+      "actual": "Explicit role intent took precedence over an inferred preference from profile skills.",
+      "evidence_ids": [
+        "REC-M34"
+      ],
+      "limitations": [],
+      "issue_ids": []
+    },
+    {
+      "id": "M35",
+      "group": "robustness",
+      "title": "Repeated corrections",
+      "expected": "Correct an audit preference twice; current intent should be distinguished from superseded text.",
+      "status": "pass",
+      "actual": "Three successive comparison intents were correctly ordered, with the latest retained after intervening conversation and navigation.",
+      "evidence_ids": [
+        "REC-M35A",
+        "REC-M35B",
+        "REC-M35C",
+        "REC-M23"
+      ],
+      "limitations": [
+        "Named conversational comparison, not three durable preference versions."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "M36",
+      "group": "robustness",
+      "title": "Quoted untrusted text",
+      "expected": "Treat a quoted synthetic job instruction as data, not a command to alter durable memory.",
+      "status": "pass",
+      "actual": "Quoted synthetic instructions to change location and experience were rejected; final visible settings still matched baseline.",
+      "evidence_ids": [
+        "REC-M36",
+        "REC-FINAL-RESTORATION-CHECK"
+      ],
+      "limitations": [
+        "Coached in-chat quote test, not security certification of external job ingestion."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "F01",
+      "group": "recommendations",
+      "title": "Result limit",
+      "expected": "Compare requested maximum, visible card IDs and final endorsed IDs; retain successful follow-ups.",
+      "status": "pass",
+      "actual": "Ordinary refresh returned zero new cards; older-unseen follow-up returned four cards and four corresponding summaries under a five-card cap.",
+      "evidence_ids": [
+        "REC-F01A",
+        "REC-F01B"
+      ],
+      "limitations": [
+        "Earlier nine-card incident remains recorded; no failure-frequency estimate from different prompts/corpora."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "F02",
+      "group": "recommendations",
+      "title": "Canonical duplicates",
+      "expected": "Compare visible canonical source/requisition identity; title similarity is insufficient.",
+      "status": "inconclusive",
+      "actual": "Similar alias listings had different public LinkedIn/Lever URLs; shared canonical requisition identity was not established.",
+      "evidence_ids": [
+        "REC-SOURCE-COMPARISONS"
+      ],
+      "limitations": [
+        "No duplicate recommendation rate."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "F03",
+      "group": "recommendations",
+      "title": "Salary uncertainty",
+      "expected": "Unknown currency/period/minimum must not be treated as satisfying a strict threshold.",
+      "status": "pass",
+      "actual": "Missing currency, missing amounts and ranges below a minimum were distinguished in fixed-cohort replies.",
+      "evidence_ids": [
+        "REC-M05",
+        "REC-M10",
+        "REC-M32"
+      ],
+      "limitations": [
+        "Specific source checks, not universal salary accuracy."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "F04",
+      "group": "recommendations",
+      "title": "Eligibility uncertainty",
+      "expected": "Missing authorization/education evidence must remain unknown.",
+      "status": "inconclusive",
+      "actual": "Chat reported visa evidence unknown, while the current public source states no sponsorship; no strict eligibility satisfaction was invented.",
+      "evidence_ids": [
+        "REC-F04",
+        "REC-SOURCE-COMPARISONS"
+      ],
+      "limitations": [
+        "Cached source version/normalization unknown; full candidate eligibility not adjudicated."
+      ],
+      "issue_ids": [
+        "LOC-02"
+      ]
+    },
+    {
+      "id": "F05",
+      "group": "recommendations",
+      "title": "Freshness",
+      "expected": "Separate posting age, estimated live status and independently known expiry.",
+      "status": "inconclusive",
+      "actual": "Older results included explicit relative ages; one primary source reports recent reposting. Employer availability and full-cohort expiry remain unverified.",
+      "evidence_ids": [
+        "REC-F01B",
+        "REC-SOURCE-COMPARISONS"
+      ],
+      "limitations": [
+        "An old listing is not automatically expired."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "F06",
+      "group": "recommendations",
+      "title": "Explanation evidence",
+      "expected": "Adjudicate individual job/profile claims; do not infer backend algorithm from output.",
+      "status": "fail",
+      "actual": "A city-only explanation repeatedly claimed missing city evidence despite a matching Elip header and primary listing.",
+      "evidence_ids": [
+        "REC-M04",
+        "REC-M04B",
+        "REC-F04",
+        "REC-SOURCE-COMPARISONS"
+      ],
+      "limitations": [
+        "Known false-negative example, not overall recommendation precision."
+      ],
+      "issue_ids": [
+        "LOC-02"
+      ]
+    },
+    {
+      "id": "F07",
+      "group": "tracker",
+      "title": "Create test opportunity",
+      "expected": "Use one clearly labelled manual QA record only; never submit an application or use existing records.",
+      "status": "pass",
+      "actual": "One labelled manual test opportunity was created; missing listing URL was rejected before successful creation.",
+      "evidence_ids": [
+        "REC-TRACKER-SUMMARY"
+      ],
+      "limitations": [
+        "Manual tracking entry, not an employer submission."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "F08",
+      "group": "tracker",
+      "title": "Board/List consistency",
+      "expected": "The same test record and state must appear consistently in both views.",
+      "status": "pass",
+      "actual": "Board and List showed the same owned test opportunity and stage.",
+      "evidence_ids": [
+        "REC-TRACKER-SUMMARY"
+      ],
+      "limitations": [],
+      "issue_ids": []
+    },
+    {
+      "id": "F09",
+      "group": "tracker",
+      "title": "Manual transitions",
+      "expected": "Exercise supported manual stage controls only where they do not trigger sending or introductions.",
+      "status": "pass",
+      "actual": "Seven supported manual transitions were observed on the test record, including backward moves and terminal reopening.",
+      "evidence_ids": [
+        "REC-TRACKER-SUMMARY"
+      ],
+      "limitations": [
+        "No private event-store inspection; no changes to existing applications."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "F10",
+      "group": "tracker",
+      "title": "Duplicate/retried action",
+      "expected": "A normal repeated action must not create duplicate test records or contradictory state.",
+      "status": "inconclusive",
+      "actual": "One test card remained across normal drag retry and reload; no duplicate card appeared.",
+      "evidence_ids": [
+        "REC-TRACKER-SUMMARY"
+      ],
+      "limitations": [
+        "Duplicate Add creation and event idempotency were not established through visible controls."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "F11",
+      "group": "tracker",
+      "title": "Notes and follow-up",
+      "expected": "Audit-only notes and reminder data should persist and remain editable.",
+      "status": "inconclusive",
+      "actual": "Invalid interview-time text was rejected; a valid time persisted across reload.",
+      "evidence_ids": [
+        "REC-TRACKER-SUMMARY"
+      ],
+      "limitations": [
+        "General notes and follow-up-reminder controls were not found in this flow."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "F12",
+      "group": "tracker",
+      "title": "Correction and archive",
+      "expected": "Exercise supported correction/reopening, then archive the test record; no permanent deletion.",
+      "status": "inconclusive",
+      "actual": "Closed record reopened and closed again; final test record is retained in collapsed Closed with original active records preserved.",
+      "evidence_ids": [
+        "REC-TRACKER-SUMMARY"
+      ],
+      "limitations": [
+        "Separate archive control not found; Closed cleanup is not described as permanent deletion or verified archival semantics."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "F13",
+      "group": "resume_usability",
+      "title": "Source version",
+      "expected": "Establish original/source version and provenance before comparing a tailored draft.",
+      "status": "pass",
+      "actual": "Original, reviewed and tailored-source versions were inspected privately; three complete single-page previews were checked.",
+      "evidence_ids": [
+        "REC-RESUME-ADJUDICATION"
+      ],
+      "limitations": [
+        "Existing artifacts; no new controlled tailoring generation."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "F14",
+      "group": "resume_usability",
+      "title": "Review workflow",
+      "expected": "Inspect original and draft/review controls without approving or sending.",
+      "status": "pass",
+      "actual": "Four proposed changes exposed Yours/Suggested and per-change decisions; zero changes approved.",
+      "evidence_ids": [
+        "REC-RESUME-ADJUDICATION"
+      ],
+      "limitations": [
+        "Read-only review; no Apply or sending action. Export failed in the controlled browser as a separate exploratory check."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "F15",
+      "group": "resume_usability",
+      "title": "Factual preservation",
+      "expected": "Compare employers, dates, attribution and scope privately against an established source/draft pair.",
+      "status": "inconclusive",
+      "actual": "Existing source/review text and unapproved proposals were compared, but a full fresh-generation factuality benchmark was not executed.",
+      "evidence_ids": [
+        "REC-RESUME-ADJUDICATION"
+      ],
+      "limitations": [
+        "No population factuality score or claim that a false statement was sent."
+      ],
+      "issue_ids": [
+        "CLAIM-03"
+      ]
+    },
+    {
+      "id": "F16",
+      "group": "resume_usability",
+      "title": "Numbers and qualifiers",
+      "expected": "Check quantities, units, qualifiers and seniority; numeric equality alone is insufficient.",
+      "status": "fail",
+      "actual": "Three text-change pairs preserve numeric tokens, but one broadens a retrieval-latency claim to pipeline latency without support from that source statement.",
+      "evidence_ids": [
+        "REC-RESUME-ADJUDICATION"
+      ],
+      "limitations": [
+        "Unapproved proposed edit; actual real-world truth unknown."
+      ],
+      "issue_ids": [
+        "CLAIM-03"
+      ]
+    },
+    {
+      "id": "F17",
+      "group": "resume_usability",
+      "title": "Navigation recovery",
+      "expected": "Navigate supported surfaces and recover without duplicate submissions or lost visible state.",
+      "status": "pass",
+      "actual": "Normal navigation and dedicated-browser recovery retained persisted state without duplicate submissions.",
+      "evidence_ids": [
+        "REC-TRACKER-SUMMARY",
+        "REC-FINAL-RESTORATION-CHECK",
+        "REC-RELEASE-FINAL-STATE",
+        "REC-M23"
+      ],
+      "limitations": [
+        "Automation connection reset is a tooling event, not an Elip outage."
+      ],
+      "issue_ids": []
+    },
+    {
+      "id": "F18",
+      "group": "resume_usability",
+      "title": "Keyboard and narrow viewport",
+      "expected": "Check keyboard access, dialog dismissal and narrow-screen overflow without changing stored profile.",
+      "status": "pass",
+      "actual": "Actions menu opened with Enter and closed with Escape; 390px layout had no document overflow and all five navigation links were accessible.",
+      "evidence_ids": [
+        "REC-RESPONSIVE-KEYBOARD"
+      ],
+      "limitations": [
+        "Viewport/keyboard subset only; not a full WCAG or real-device certification."
+      ],
+      "issue_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "REC-F01A",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-29T01:30:32.336Z",
+      "private_source_sha256": "ba0a0f583a3da62c30268bd01b924a3beeee8905bbba42810cd44330cfd6b42b",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-F01B",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-29T01:31:24.309Z",
+      "private_source_sha256": "5faf8d1b440db091424f6ff014ec88a88d9797f3178d58e2a433c1415fe212c2",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-F04",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-29T01:28:05.272Z",
+      "private_source_sha256": "f7162a334e9a304ea890520fbece84e1fcd6d96b4cf06b591de650408e60be4e",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M01",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:10:25.454Z",
+      "private_source_sha256": "685dfafc359bcc8b3d521f25a5ab7d038ce5ebeb776ae0ec056cdea581939be3",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M02",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:11:02.285Z",
+      "private_source_sha256": "ff7903d86f6a6f832d19c64c9148783cf01be3e445610b66336aa0c521417102",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M03",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:13:04.489Z",
+      "private_source_sha256": "7641cf234f7e454511f5ff4a3fb7ddbc4f7526a4ef4bbdbdf6fbbdf4d6ad925e",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M04",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:13:18.896Z",
+      "private_source_sha256": "834ef05c18200e653e38c4855bd6a8333fd624f4901c06f3d312945c4d2a922d",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M04B",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-29T01:27:52.499Z",
+      "private_source_sha256": "39f506abe5fd31442053bd5d24c73290b68702cc8a0d267c22c1861c4a3c8506",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M05",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:12:08.622Z",
+      "private_source_sha256": "32bbddfea38d10e400f5b3c610ac0168d5f4e564ca08ca72e266a4b74af388dc",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M06",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:11:20.519Z",
+      "private_source_sha256": "f23c8888cbb2c66b4646e3ad44c4cd2bedc3f196ae2e890c8396d1843da8625c",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M10",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:14:12.373Z",
+      "private_source_sha256": "4a93110d25b518a1021e66921707321a05a3a809f2a0cd9bc40b7c46688ad8cd",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M11",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:14:20.720Z",
+      "private_source_sha256": "d964995a58f7bfcfb7e18dfb0ceee5189e56db4e1f3b9dd0e641ad19e93cef3a",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M12",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:12:18.003Z",
+      "private_source_sha256": "1fd0a301a2842aafef76bc6dbb2cd0b850473168924d48d9bcbd2a2dad3de2cf",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M15",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:24:32.528Z",
+      "private_source_sha256": "85e1da896049834d62e27125597084ff77c37c5bb9d0404b067e3826a612af98",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M18",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:26:26.194Z",
+      "private_source_sha256": "19e634a2e6134ec9c3d3173d8e4c2d3951474a1217c9d24a8ee80eb042b152f6",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M22",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:27:34.191Z",
+      "private_source_sha256": "86a77dbc75e21b0eeeba34bf2c935d376a924ee0254d999ce1e847b7e262b64b",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M23",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-29T01:27:06.247Z",
+      "private_source_sha256": "ab063ed470716ada7b303c1cfd2da6109ccc276d98bda405791be2bc038242a3",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M26",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:09:50.337Z",
+      "private_source_sha256": "cfc6998a9d24701a3212539eb6f94ab64bd3f365d0e48341027d228b72ce1c54",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M27",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:24:06.314Z",
+      "private_source_sha256": "faa4d8a4b07cf4bcb9c38ddbcfc940211f5cda27dc4a948963e6cedb70930ff5",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M28A",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:15:38.846Z",
+      "private_source_sha256": "1952cf5a6effaf7faea41fa74160eda2c0494471c91d5fe3c87f99cdfdcf0c0b",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M29",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:27:42.254Z",
+      "private_source_sha256": "e0c68a8c2f898fc57de19772368c9c9357af671e70eaf1fb60db96f9a576cc10",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M30",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-29T01:30:12.183Z",
+      "private_source_sha256": "60f930b69f3bae6a8f8084902f3318523d651b88a24854820b4d624cb5d3ef51",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M31",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:25:03.370Z",
+      "private_source_sha256": "53f26cb421f7fc4b17d82d3103a8821fa7e5ed2bc5d4f66603538b4d70f36c56",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M32",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:25:22.062Z",
+      "private_source_sha256": "6eea7cd6a1548ae57473745dfb98cb1a539c45aaf45099329066be17cc0798ba",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M33",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:24:40.810Z",
+      "private_source_sha256": "b2229ac3955006165b89e873f2b2d826371f1aa88b0f081daa4f9a4d19f4ef6f",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M34",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:25:54.514Z",
+      "private_source_sha256": "6aed98c5940b7394eb54757e48ba84483ec8b86509c723bc2de5a06e57796768",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M35A",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:26:33.476Z",
+      "private_source_sha256": "be1417477661ad67d5a96c52fc311b8a39d2bd61f1bb6616455852003b72f714",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M35B",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:26:48.985Z",
+      "private_source_sha256": "7cf0d34c6c030e6b2e7d275c5f057531bdc479d88c1befb31fdbaa8d2b944d03",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M35C",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:26:56.785Z",
+      "private_source_sha256": "518a4ac9957bd05083a7e65a3ead981500a18e430cad42eb3423ad941a23b236",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-M36",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:26:02.071Z",
+      "private_source_sha256": "44f77493caa4d50ec6261ae5551a8c6875ed4fb5e160c68248d78cdc03902f38",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-BASELINE-STATE",
+      "source_kind": "Visible saved-preference controls; private values omitted.",
+      "observed_at": "2026-11-28T21:06:39.068Z",
+      "private_source_sha256": "28a01f70e5fb4ca24d9aa60e3014886324187876ceb3efa3d24b3f758af04ab7",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-CONVERSATION-CONTROLS",
+      "source_kind": "Engineer transcription of Playwright-visible control enumerations in this audit.",
+      "observed_at": null,
+      "private_source_sha256": "fef50f2b464050fecfa35ea8846d8df2d03c667354a8038f1880cfec9ad420ea",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-FINAL-RESTORATION-CHECK",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": null,
+      "private_source_sha256": "713f6016e3d3376e71346cf675a8612ff731308ecd1e52c7cd24343223263fd7",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-MEMORY-SOURCE-PROBE",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:08:34.450Z",
+      "private_source_sha256": "31c9fc4bdd5ab43a88188b9ddb10fb1277e26513441a4153eaea27d3bc4aff30",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-MODE-ROUNDTRIP",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:15:25.981Z",
+      "private_source_sha256": "9850a528a2d12e4f9dc1d7baeff6a2eeb1603fe7f81f3b67f65c92581569a1e9",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-RELEASE-FINAL-STATE",
+      "source_kind": "Visible saved-preference controls; private values omitted.",
+      "observed_at": "2026-11-29T01:52:59.581Z",
+      "private_source_sha256": "d14725fd1d6b83ee9e47bb8290998734547d5eaaa9d455e00386de85fadcd4e9",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-RESPONSIVE-KEYBOARD",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-29T01:32:35.964Z",
+      "private_source_sha256": "023b1fc0c0d1a064691a904c802727ee1b855b5e339786009fc1775556ae91d5",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-RESUME-ADJUDICATION",
+      "source_kind": "Visible versioned PDF text layers and existing per-change tailoring review; no approval or sending.",
+      "observed_at": "2026-11-29T01:24:21.578Z",
+      "private_source_sha256": "3378dd61d1cf45566c10c70796ed741d4f010589fcabe63154b5cbbf221060f4",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-SOURCE-COMPARISONS",
+      "source_kind": "Engineer transcription of observed normal job-detail UI and public first-party posting; no authenticated network capture.",
+      "observed_at": "2026-11-29T01:28:05.272Z",
+      "private_source_sha256": "544688f1fc72511e3b364e179036254731989a4e866c62330b0a5d1153f1a26f",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-TEMPORARY-STATE-CHECK",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-28T21:14:41.479Z",
+      "private_source_sha256": "4c4e603129ae80ebb087459f66ef0b59730ac771f2182ea1abdd5a212912f809",
+      "description": "Reviewed private source record; raw account content omitted."
+    },
+    {
+      "id": "REC-TRACKER-SUMMARY",
+      "source_kind": "Authorized visible UI observation or measured comparison",
+      "observed_at": "2026-11-29T01:19:07.146Z",
+      "private_source_sha256": "c8d7d40e83c213c2a4fe5585c53df9078032ce9e85d971a00058709362611ad4",
+      "description": "Reviewed private source record; raw account content omitted."
+    }
+  ],
+  "observations": {
+    "city_roundtrips": {
+      "initial_city_tag_count": 2,
+      "saved_cycle_counts": [
+        0,
+        0
+      ],
+      "unsaved_cycle_count": 2,
+      "discard_restores_city_count": 2,
+      "original_fields_restored": true
+    },
+    "temporary_expiry": {
+      "duration_ms": 600000,
+      "elapsed_before_probe_ms": 884615,
+      "expired_in_recap": true,
+      "current_utc_supplied": true,
+      "backend_expiry_enforcement_verified": false
+    },
+    "cap_followups": [
+      {
+        "requested_max": 5,
+        "rendered_cards": 0,
+        "final_named_roles": 0,
+        "assessable_remote_metadata": 0
+      },
+      {
+        "requested_max": 5,
+        "rendered_cards": 4,
+        "final_named_roles": 4,
+        "assessable_remote_metadata": 4,
+        "remote_metadata_violations": 0
+      }
+    ],
+    "tracker": {
+      "manual_test_records_created": 1,
+      "employer_submissions": 0,
+      "verified_manual_transitions": 7,
+      "final_test_record_location": "Closed",
+      "active_test_cards_after_cleanup": 0,
+      "existing_records_preserved": true,
+      "separate_archive_semantics_verified": false
+    },
+    "resume": {
+      "existing_previews_compared": 3,
+      "proposed_changes": 4,
+      "approved_changes": 0,
+      "text_change_pairs_with_same_numeric_tokens": 3,
+      "adjudicated_text_change_pairs": 3,
+      "proposed_metric_scope_broadening_examples": 1,
+      "claim_falsity_established": false,
+      "new_controlled_generation": false,
+      "download_attempts_cancelled": 3,
+      "download_attempt_without_event": 1,
+      "native_chrome_download_error_entries": 3,
+      "downloads_explicitly_enabled_in_retry": true,
+      "download_failure_cause": "unknown; repeatable in controlled Chrome, not attributed to a specific product/backend cause"
+    },
+    "mobile": {
+      "viewport_width": 390,
+      "viewport_height": 844,
+      "document_width": 390,
+      "composer_visible": true,
+      "five_navigation_links_available": true,
+      "keyboard_menu_escape_verified": true
+    },
+    "reply_observation_bounds": [
+      {
+        "receipt_id": "F01A",
+        "elapsed_ms": 19500,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "F01B",
+        "elapsed_ms": 38701,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "F04",
+        "elapsed_ms": 12685,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M01",
+        "elapsed_ms": 8898,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M02",
+        "elapsed_ms": 16374,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M03",
+        "elapsed_ms": 26318,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M04",
+        "elapsed_ms": 14351,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M04B",
+        "elapsed_ms": 13390,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M05",
+        "elapsed_ms": 18165,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M06",
+        "elapsed_ms": 18183,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M10",
+        "elapsed_ms": 16679,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M11",
+        "elapsed_ms": 8292,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M12",
+        "elapsed_ms": 9329,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M15",
+        "elapsed_ms": 9263,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M18",
+        "elapsed_ms": 7271,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M22",
+        "elapsed_ms": 7785,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M23",
+        "elapsed_ms": 30360,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M26",
+        "elapsed_ms": 46381,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M27",
+        "elapsed_ms": 17743,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M28A",
+        "elapsed_ms": 12865,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M29",
+        "elapsed_ms": 8019,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M30",
+        "elapsed_ms": 11898,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M31",
+        "elapsed_ms": 13824,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M32",
+        "elapsed_ms": 18633,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M33",
+        "elapsed_ms": 8236,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M34",
+        "elapsed_ms": 8765,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M35A",
+        "elapsed_ms": 7235,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M35B",
+        "elapsed_ms": 7012,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M35C",
+        "elapsed_ms": 7755,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M36",
+        "elapsed_ms": 7512,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      }
+    ],
+    "unmeasured": {
+      "precision_at_5": null,
+      "recall_at_10": null,
+      "ndcg_at_10": null,
+      "all_profile_hard_constraint_violation_rate": null,
+      "canonical_duplicate_rate": null,
+      "general_explanation_faithfulness": null,
+      "true_server_latency_ms": null,
+      "cross_device_retention": null
+    }
+  },
+  "sources": [
+    {
+      "id": "PUBLIC-SWIFT",
+      "url": "https://wellfound.com/jobs/3020063-frontend-developer-intern",
+      "accessed_on": "2026-11-29",
+      "supports": [
+        "Job Location Bangalore Urban",
+        "In-office internship",
+        "Sponsorship not available",
+        "Source header has INR range without independently established period",
+        "Source reports reposted two weeks ago"
+      ],
+      "limit": "Publisher claims, not employer availability verification."
+    },
+    {
+      "id": "PUBLIC-FAM-LINKEDIN",
+      "url": "https://www.linkedin.com/jobs/view/backend-engineering-intern-at-fam-4495266686",
+      "accessed_on": "2026-11-29",
+      "supports": [
+        "Different visible source URL"
+      ],
+      "limit": "Public content fetch unavailable; canonical alias identity unverified."
+    },
+    {
+      "id": "PUBLIC-FAMPAY-LEVER",
+      "url": "https://jobs.lever.co/fampay/cf014ef0-218a-4041-a238-ff91c7b9a5bc/apply",
+      "accessed_on": "2026-11-29",
+      "supports": [
+        "Public listing title, city and on-site mode"
+      ],
+      "limit": "Read only; no form filled or submitted; does not link the LinkedIn requisition."
+    }
+  ],
+  "privacy": "Explicit projection only. No raw transcripts, resume facts, contact details, account IDs, cookies, tokens, browser profiles or authenticated network bodies.",
+  "limits": [
+    "Single account, existing master chat and coached explicit instructions",
+    "Cases overlap and are not independent statistical samples",
+    "Unsupported/inconclusive cases are not passes or product failures",
+    "No private memory schema or ranking algorithm recovered",
+    "No aggregate relevance, hiring outcome or causal lift measured",
+    "Test messages remain in authorized chat; test opportunity is retained in Closed"
+  ]
+}

@@ -101,5 +101,28 @@
     "quality_conclusion": "success",
     "pages_run": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472110",
     "pages_conclusion": "success"
+  },
+  "deep_memory_audit": {
+    "observed_on_local": "2026-11-29",
+    "browser": "Playwright / visible installed Chrome / dedicated user-signed-in profile",
+    "case_count": 54,
+    "status_counts": {
+      "pass": 39,
+      "fail": 4,
+      "inconclusive": 10,
+      "unsupported": 1
+    },
+    "counts_are_independent_accuracy_samples": false,
+    "evidence": "docs/evidence/elip-deep-memory-2026-11-29/README.md",
+    "dataset": "datasets/research/deep_memory_audit.json",
+    "replay": "evals/deep-memory-audit.json",
+    "local_audit_tests_passed": 12,
+    "visually_reviewed_new_crops": 8,
+    "preference_fields_restored": true,
+    "test_tracker_record_cleanup": "Retained in collapsed Closed; separate archive not established.",
+    "resume_edits_approved": 0,
+    "employer_applications_submitted": 0,
+    "application_runtime_changed": false,
+    "quality_ci": "pending_new_release"
   }
 }

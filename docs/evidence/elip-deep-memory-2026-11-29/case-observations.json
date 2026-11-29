@@ -1,0 +1,12 @@
+{
+  "dataset": "../../../datasets/research/deep_memory_audit.json",
+  "case_count": 54,
+  "status_counts": {
+    "pass": 39,
+    "fail": 4,
+    "inconclusive": 10,
+    "unsupported": 1
+  },
+  "raw_sources_published": false,
+  "screenshot_manifest": "screenshot-manifest.json"
+}

@@ -1,43 +1,28 @@
 # Implementation and investigation roadmap
 
-Updated **2026-11-29**. This extends a working original prototype. Proposed priorities are not claims about Elip's internal roadmap.
+Updated **2026-11-29**, following the executed memory-focused audit. [Ledger](datasets/research/deep_memory_audit.json) · [Issue register](ISSUE_REGISTER.md).
 
-| Workstream | Status | Evidence / remaining limit |
-|---|---|---|
-| Scope / REA readiness | Completed | Written boundary; REA 6.10.1 actual scoped MCP calls; no global registration, native debugger or account-token transfer. |
-| Public research | Completed within scope | Official sources, public CDP metadata and first-party capability distinctions; private server technology unknown. |
-| Authorized app baseline | Executed | Native Chrome account UI observed; original visible state restored and reloaded. Earlier access restriction retained historically. |
-| Work mode / temporary scope / explicit negative strength | Executed with limited scope | Nine-card incident plus one-card passing follow-up, fixed-three remote filter, fixed-nine soft/hard comparison; not general ranking quality. |
-| Compensation uncertainty | Partially executed | Strict threshold response and one corroborated survivor; excluded sources not fully adjudicated. |
-| Role / skills / stage / seniority / aspiration ranking | Unexecuted | Preserve trial ledger; need isolated contexts and meaningful source labels. |
-| Persistence / historical memory | Partial | Same-session reload observed; fresh login/device and historical reconstruction untested. |
-| Duplicates / freshness / resume facts | Partial surface review only | Canonical cohort audit, availability verification and controlled original/draft comparison still unexecuted. |
-| Tracker | Read-only observation | Board/List and six stages visible; transition and outcome-learning experiments not performed on real records. |
-| Temporal memory / previews / tracker feedback | Implemented independently | Persisted history, CAS, fair preview snapshots, application events, consent-backed feedback and synthetic end-to-end checks. |
-| Search context / hard-soft negatives | Implemented independently | Request-scoped UI/API context, bounded reversible penalties, hard intersection and audit snapshots. |
-| Recorded-observation replay | Executed | Anonymous fixture, count audit, null unknown metrics, eight image hashes and six audit tests. |
-| CI / public app | Published | Both database suites, browser checks, Compose and Pages passed for the unchanged deployed implementation. [Receipt](docs/research-verification.json). |
+## 1. Preserve demonstrated strengths
 
-## 1. Reproduce the highest-evidence issue
+Keep explicit saved settings, request-only scope, confirmation separation and per-change resume review. Current versus superseded intent and expiry recaps worked in bounded tests. Preserve these behaviors in regression fixtures before changing orchestration. Do not infer a need to replace Elip's unknown ranking or memory implementation.
 
-The more explicit follow-up respected the cap; retain that counterevidence. Repeat UI-COUNT-01 with the original cap wording and work mode in a clean permitted conversation, then a second supported intent. Capture requested count, candidate cards, verification completion and final endorsed IDs separately. Do not submit applications. Establish frequency before estimating impact. The original incident is sufficient to propose a contract improvement, not to diagnose a private tool pipeline.
+## 2. Address evidence-backed failures
 
-Acceptance: explicit, independently reviewed observations establish whether counts/IDs disagree and whether exploratory candidates are labelled. A nine-candidate/four-eligible fixture should produce four endorsed cards under a five-result cap. Measure validated-result latency so correctness improvements do not conceal a responsiveness regression.
+- **CITY-01:** retain dormant city selections when a work mode makes them inactive, or clearly explain/confirm reset. Acceptance: two saved round trips preserve the previous set, while inactive cities do not broaden active hard constraints.
+- **LOC-02:** reconcile job header/structured metadata with conversational filtering. Acceptance: the known in-office listing is included in a city-only fixture; source references and unknowns remain distinct; missing-field rate and false negatives measured separately from unsafe inclusions.
+- **CLAIM-03:** preserve measurement scope and qualifiers, not only numbers. Acceptance: a retrieval benchmark cannot become a whole-pipeline claim without source evidence and explicit review. The original structured synthetic regression executes this invariant; prose extraction needs separate evaluation.
+- **EXPORT-04:** reproduce the native download errors in an ordinary supported browser and inspect developer-owned delivery diagnostics. Acceptance: a complete readable file saves after preview readiness, with useful errors on failure. Do not bypass security controls or assume the cause from this audit.
 
-## 2. Finish source adjudication before ranking claims
+The earlier card-count issue remains a historical incident with successful later counterexamples. Keep card IDs, final endorsed IDs and limits consistent; estimate prevalence only through controlled repeated scenarios.
 
-Prioritize the remaining salary/eligibility evidence and canonical requisition identities over additional unlabelled searches. Record source/checked-at values; preserve unknowns. Test the saved-city suspicion only with a verified saved baseline; the unsaved control already retained tags. Compare a controlled original/tailored resume pair privately, checking attribution, scope, dates, numbers and qualifiers without sending it.
+## 3. Integrate the original proof of concept narrowly
 
-Then execute the five remaining ranking-variable experiments with profile facts unchanged, independent relevance labels, one changed preference and restoration. If fresh-thread isolation is unavailable, state the limitation rather than treating conversation carryover as durable-memory failure. Test fresh-login/device retention only through normal authorized access.
+The lab already implements temporal versions, provenance, revision-checked commits, shared ranking previews, event-based application tracking and confirmed feedback. Integrate either vertical behind a platform's own identity/corpus adapters. Add source-field normalization and supplied claim-scope checks through these boundaries. The live Pages runtime remains a synthetic, private-to-device review edition rather than a production multi-user backend.
 
-## 3. Integrate original improvements through narrow contracts
+Prefer progressive preference provenance and a before/after match preview over adding more onboarding questions. Keep request context separate from lasting writes and retain original recommendation context on applications. Clarify actor/reason before turning an ambiguous outcome into lasting memory. Do not add mass applications or sending authority.
 
-The lab can provide memory/preview or application/feedback independently behind a host platform's own identity and corpus adapters. Use one shared ranking engine and one typed eligible/verification/excluded result contract; distinguish retrieval candidates from endorsed recommendations. Pass temporary context separately from durable writes. Preserve original recommendation context when saving applications.
+## 4. Close the remaining evidence gaps
 
-History, provenance, corrections and outcome suggestions should be exposed progressively. Existing positive scope/strength behavior should be retained, not replaced merely because internal implementation is unknown. No mass applications, recruiter messaging or hidden fact rewriting belong in this integration.
+The 54-case assessment has 39 passes, four failures, ten inconclusive cases and one unsupported case. Finish canonical requisition resolution, independent relevance/eligibility labels, fresh general-thread isolation, cross-device retention, a new controlled resume-generation pair, full notes/reminder/archive coverage and an ordinary-browser download comparison. No destructive privacy deletion or other-user access belongs in this account audit.
 
-## 4. Scale evidence before model complexity
-
-Expand beyond one synthetic profile, one live account and engineer-authored labels. Use consented profiles, licensed corpus snapshots, independent judges and repeated time windows. Track constraint breaches, unknown coverage, card/text consistency, correction rate, explanation support and suggestion acceptance/dismissal. Interviews/offers are observational outcomes with strong selection bias; do not claim causation.
-
-Defer queues, cross-encoders and learned feedback weights until retrieval relevance and latency evidence justify them. Production identity, retention, deletion, hosting access control and audit permissions must be supplied and verified by the integrating platform. The live Pages edition remains a private-to-device synthetic demo, not a multi-user production backend.
+Expand to consented profiles and independently reviewed corpus snapshots before tuning learned weights. Track field retention, false unknowns, constraint compliance, candidate corrections, claim support, preview comprehension and outcome-suggestion acceptance. Interview/offer changes remain observational and confounded. Add model complexity, queues or cross-encoders only after relevance/latency measurements justify them.

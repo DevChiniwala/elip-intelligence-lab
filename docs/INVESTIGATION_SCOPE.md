@@ -7,7 +7,7 @@ Established 2026-11-28 from the user's instruction, before browser interaction. 
 - Public resources: `tryelip.ai`, its documented dashboard/app entry, `tsenta.com`, `help.tsenta.com`, and the public `morluto/rea` repository/docs.
 - Account interaction: only the user's authorized Elip account, through visible normal UI, after a usable signed-in session is available. An authenticated Tsenta session has not been provided.
 - Permitted operations: reading public documentation, observing UI/DOM/accessibility and bounded performance metadata, normal job searches, reversible preference experiments with baseline/restoration, and sanitized screenshots.
-- Excluded: authentication or bot-protection bypass, challenges solved automatically, stealth flags/proxy rotation, other tenants, guessed endpoints, replayed private requests, source-map recovery/decompilation, secrets/cookies/storage inspection, request/response body captures, packet capture, applications, recruiter messages, introductions, purchases and destructive account actions.
+- Excluded: authentication or bot-protection bypass, challenges solved automatically, stealth flags/proxy rotation, other tenants, guessed endpoints, replayed private requests, source-map recovery/decompilation, secrets/cookies/storage inspection, request/response body captures, packet capture, employer application submissions, recruiter messages, introductions, purchases and destructive account actions.
 - Resume testing: compare a reviewed draft with its source; never submit it. Use synthetic facts only in local fixtures unless a separate disposable product account is explicitly supplied. Do not replace a real account's resume with fabricated claims.
 - Limit experiments to one ordinary UI request at a time. Stop on rate limits, access controls or service errors. No load tests.
 
@@ -33,3 +33,10 @@ Every claim must be labelled **documented**, **observed**, **inference**, **oppo
 6. Execute local regression checks and publish sanitized reports only after reviewing the staged files.
 
 Initial Nov 28 access result: both entry paths returned Cloudflare HTTP 403 in an isolated browser and native permission initially failed. On Nov 29 local time, user-approved native Chrome access succeeded and a baseline was observed. The user left the window idle for normal reversible tests. REA/CDP remained public-only; no debugging port was enabled on the signed-in browser, no cookies transferred and no access boundary bypassed. Original visible settings were restored and reloaded; tracker/resume records were read only. [Authenticated supplement](evidence/elip-2026-11-29/README.md).
+
+
+## Approved deep-audit supplement
+
+The user approved the 54-case plan, chose the existing account and explicitly selected one clearly labelled manual tracker test opportunity. Normal stage/date/correction/reopening tests were allowed on that record only, with cleanup through supported UI. Existing applications and resume facts were preserved; no resume changes, employer applications or messages were approved/sent. The test record remains in collapsed Closed because a separate archive control was not established; no permanent deletion was attempted.
+
+Product observations used Playwright in dedicated visible Chrome with normal user sign-in. No cookies were copied or read. Native Computer Use only closed the orphaned owned audit window after a tool reset; the same profile was reopened under Playwright. The other Chrome window was untouched. PDF downloads were retried with downloads enabled; native failure was observed without a security exception. Raw resume previews/text remain private. [Latest evidence](evidence/elip-deep-memory-2026-11-29/README.md).

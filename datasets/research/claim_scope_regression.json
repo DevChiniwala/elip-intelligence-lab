@@ -1,0 +1,13 @@
+{
+  "subject": "synthetic_scope_fixture_not_candidate_resume",
+  "method": "Engineer-authored structured facts; tests metric-scope validation, not automatic prose understanding.",
+  "original": [
+    {"id": "retrieval-benchmark", "employer": "Synthetic Lab", "role": "contributor", "metric": "retrieval_latency", "value": 35, "unit": "ms", "qualifier": "warm synthetic benchmark"}
+  ],
+  "faithful": [
+    {"source_id": "retrieval-benchmark", "employer": "Synthetic Lab", "role": "contributor", "metric": "retrieval_latency", "value": 35, "unit": "ms", "qualifier": "warm synthetic benchmark"}
+  ],
+  "broadened": [
+    {"source_id": "retrieval-benchmark", "employer": "Synthetic Lab", "role": "contributor", "metric": "end_to_end_pipeline_latency", "value": 35, "unit": "ms", "qualifier": "production workflow"}
+  ]
+}

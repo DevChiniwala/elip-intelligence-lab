@@ -29,6 +29,15 @@ The observed UI-COUNT-01 case returned nine visible cards for a five-result requ
 
 The lab already separates unknown evidence from eligible matches and applies structured constraints. This is an integration contract proposal, not a claimed Elip fix. An offline nine-card observation fixture detects the historical mismatch without contacting Elip. A host integration should test ID equality, limit adherence and delayed-verification behavior in its own UI/API path. Additional validation may increase time to first endorsed result; measure both consistency and latency.
 
+## New evidence-backed integration guards
+
+- Preserve dormant dependent location values when changing work mode; make active versus retained state explicit. CITY-01 demonstrates why a scope update must not silently erase unrelated selections.
+- Normalize job metadata and description fields into one provenance-backed evidence model. LOC-02 shows that safe unknown handling still loses useful recall if known metadata is omitted. Measure false unknowns as well as unsafe inclusions.
+- Preserve metric scope and conditions with values/units in resume claims. The executed synthetic fixture reuses the existing structured checker and catches an unchanged number with a changed metric/qualifier. It does not solve automatic prose understanding.
+- Treat export readiness and delivery failure as explicit states; investigate EXPORT-04 without weakening browser or authentication controls.
+
+These are original integration proposals, not patches to proprietary Elip code. The application runtime is unchanged by this research update. [Deep-audit results](EVALUATION_REPORT.md).
+
 ## State and authority
 
 Preference values have separate valid and transaction times. Clear updates append versions; restores append another version. Current constraints come from structured records, not nearest-neighbor transcript retrieval. An expected revision plus transactional compare-and-swap prevents lost updates. Privacy deletion erases source/version data and conservatively redacts copied recommendation and application snapshots.

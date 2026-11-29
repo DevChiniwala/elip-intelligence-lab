@@ -1,0 +1,288 @@
+{
+  "subject": "elip_authorized_live_product_deep_audit",
+  "assessed_cases": 54,
+  "status_counts": {
+    "pass": 39,
+    "fail": 4,
+    "inconclusive": 10,
+    "unsupported": 1
+  },
+  "distinct_failing_issue_clusters": {
+    "LOC-02": [
+      "M04",
+      "F06"
+    ],
+    "CITY-01": [
+      "M13"
+    ],
+    "CLAIM-03": [
+      "F16"
+    ]
+  },
+  "account_count": 1,
+  "interpretation": "Overlapping case-level observations from one account; status counts are not independent accuracy samples or an exhaustive product guarantee.",
+  "observed_controls": {
+    "city_roundtrips": {
+      "initial_city_tag_count": 2,
+      "saved_cycle_counts": [
+        0,
+        0
+      ],
+      "unsaved_cycle_count": 2,
+      "discard_restores_city_count": 2,
+      "original_fields_restored": true
+    },
+    "temporary_expiry": {
+      "duration_ms": 600000,
+      "elapsed_before_probe_ms": 884615,
+      "expired_in_recap": true,
+      "current_utc_supplied": true,
+      "backend_expiry_enforcement_verified": false
+    },
+    "cap_followups": [
+      {
+        "requested_max": 5,
+        "rendered_cards": 0,
+        "final_named_roles": 0,
+        "assessable_remote_metadata": 0
+      },
+      {
+        "requested_max": 5,
+        "rendered_cards": 4,
+        "final_named_roles": 4,
+        "assessable_remote_metadata": 4,
+        "remote_metadata_violations": 0
+      }
+    ],
+    "tracker": {
+      "manual_test_records_created": 1,
+      "employer_submissions": 0,
+      "verified_manual_transitions": 7,
+      "final_test_record_location": "Closed",
+      "active_test_cards_after_cleanup": 0,
+      "existing_records_preserved": true,
+      "separate_archive_semantics_verified": false
+    },
+    "resume": {
+      "existing_previews_compared": 3,
+      "proposed_changes": 4,
+      "approved_changes": 0,
+      "text_change_pairs_with_same_numeric_tokens": 3,
+      "adjudicated_text_change_pairs": 3,
+      "proposed_metric_scope_broadening_examples": 1,
+      "claim_falsity_established": false,
+      "new_controlled_generation": false,
+      "download_attempts_cancelled": 3,
+      "download_attempt_without_event": 1,
+      "native_chrome_download_error_entries": 3,
+      "downloads_explicitly_enabled_in_retry": true,
+      "download_failure_cause": "unknown; repeatable in controlled Chrome, not attributed to a specific product/backend cause"
+    },
+    "mobile": {
+      "viewport_width": 390,
+      "viewport_height": 844,
+      "document_width": 390,
+      "composer_visible": true,
+      "five_navigation_links_available": true,
+      "keyboard_menu_escape_verified": true
+    },
+    "reply_observation_bounds": [
+      {
+        "receipt_id": "F01A",
+        "elapsed_ms": 19500,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "F01B",
+        "elapsed_ms": 38701,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "F04",
+        "elapsed_ms": 12685,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M01",
+        "elapsed_ms": 8898,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M02",
+        "elapsed_ms": 16374,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M03",
+        "elapsed_ms": 26318,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M04",
+        "elapsed_ms": 14351,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M04B",
+        "elapsed_ms": 13390,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M05",
+        "elapsed_ms": 18165,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M06",
+        "elapsed_ms": 18183,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M10",
+        "elapsed_ms": 16679,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M11",
+        "elapsed_ms": 8292,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M12",
+        "elapsed_ms": 9329,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M15",
+        "elapsed_ms": 9263,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M18",
+        "elapsed_ms": 7271,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M22",
+        "elapsed_ms": 7785,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M23",
+        "elapsed_ms": 30360,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M26",
+        "elapsed_ms": 46381,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M27",
+        "elapsed_ms": 17743,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M28A",
+        "elapsed_ms": 12865,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M29",
+        "elapsed_ms": 8019,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M30",
+        "elapsed_ms": 11898,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M31",
+        "elapsed_ms": 13824,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M32",
+        "elapsed_ms": 18633,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M33",
+        "elapsed_ms": 8236,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M34",
+        "elapsed_ms": 8765,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M35A",
+        "elapsed_ms": 7235,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M35B",
+        "elapsed_ms": 7012,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M35C",
+        "elapsed_ms": 7755,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      },
+      {
+        "receipt_id": "M36",
+        "elapsed_ms": 7512,
+        "method": "Controller-inclusive stable UI observation; not true server latency."
+      }
+    ],
+    "unmeasured": {
+      "precision_at_5": null,
+      "recall_at_10": null,
+      "ndcg_at_10": null,
+      "all_profile_hard_constraint_violation_rate": null,
+      "canonical_duplicate_rate": null,
+      "general_explanation_faithfulness": null,
+      "true_server_latency_ms": null,
+      "cross_device_retention": null
+    }
+  },
+  "unmeasured_quality": {
+    "precision_at_5": null,
+    "recall_at_10": null,
+    "ndcg_at_10": null,
+    "all_profile_hard_constraint_violation_rate": null,
+    "canonical_duplicate_rate": null,
+    "general_explanation_faithfulness": null,
+    "true_server_latency_ms": null,
+    "cross_device_retention": null
+  },
+  "dataset_sha256_lf": "51abc6520c61bf8e7e178f052d293e8064077eefc0ae9d47cbc30d23cb2248aa",
+  "synthetic_scope_regression": {
+    "subject": "synthetic_scope_fixture_not_candidate_resume",
+    "same_numeric_value": true,
+    "faithful": {
+      "claims_checked": 1,
+      "factual_changes": [],
+      "passed": true
+    },
+    "broadened": {
+      "claims_checked": 1,
+      "factual_changes": [
+        {
+          "source_id": "retrieval-benchmark",
+          "field": "metric"
+        },
+        {
+          "source_id": "retrieval-benchmark",
+          "field": "qualifier"
+        }
+      ],
+      "passed": false
+    },
+    "limit": "Engineer-authored structured facts; tests metric-scope validation, not automatic prose understanding."
+  },
+  "synthetic_scope_fixture_sha256_lf": "c90c3b0e1d65adac8c3562e79de767b2212010cf7feb95923fc754fef209d452"
+}

@@ -65,3 +65,8 @@ The first research-update CI attempt caught a Windows CRLF versus Git LF dataset
 
 
 Final research-release verification on `07aafd2520df79b4bf0e89b263b171a9ae1f8c8d`: [Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472117) passed all jobs: 85 SQLite tests (94.61%, 13.29s), 85 PostgreSQL tests (94.37%, 8.85s), six offline audit tests per matrix job, two frontend unit tests, six browser tests (26.0s), lint/types/build and Compose smoke. [Pages](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46188472110) built, browser-tested and deployed successfully. The public document subsequently returned HTTP 200. Application runtime was unchanged; the final receipt-only commit is separate from this tested source. [Full receipt](account-research-verification.json).
+
+
+## Deep memory audit: local checks
+
+2026-11-29. Authorized Playwright observations are recorded in the [54-case ledger](../datasets/research/deep_memory_audit.json), with 39 pass, four overlapping fail, ten inconclusive and one unsupported. Eight exact/redacted crops were visually reviewed. Twelve offline audit tests passed locally, both replay checks passed, and the new scripts passed Ruff. The synthetic scope fixture reuses the existing structured claim validator. These are evidence/fixture checks, not twelve additional vendor experiments or a live semantic model benchmark. The deployed application runtime has not changed. Final CI/deployment receipts are recorded after successful execution.

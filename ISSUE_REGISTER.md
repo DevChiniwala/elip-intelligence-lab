@@ -1,42 +1,72 @@
 # Issue register
 
-Updated **2026-11-29**. One presentation inconsistency was observed in a traced live search. General personalization defects, duplicate listings and resume fabrication are not established. Priorities are proposed engineering triage, not Elip commitments. [Evidence](docs/evidence/elip-2026-11-29/README.md).
+Updated **2026-11-29**, after the authorized deep audit. [Ledger](datasets/research/deep_memory_audit.json) · [Evidence](docs/evidence/elip-deep-memory-2026-11-29/README.md). Findings distinguish observed behavior, source support and unknown root causes. No private backend algorithm is claimed.
 
-## UI-COUNT-01 — displayed cards exceed the request and differ from the final shortlist
+## CITY-01 — saved work-mode round trip resets dependent city selections
 
-- **Classification / priority:** confirmed single-session observation; a modified-prompt follow-up respected the cap; independent exact reproduction and prevalence unknown. Proposed **P2**.
-- **Preconditions:** authorized account, existing master chat with paid-internship context, saved remote-only work mode. Pending role draft left unconfirmed.
-- **Reproduction recipe:** save remote-only normally; reload to verify; request up to five verified remote frontend opportunities, preserve other settings and explicitly forbid broadening or applying; record the new card batch and completed assistant answer. Restore the original settings. This recipe produced one incident. A more explicit temporary-scope follow-up returned one card and one final named role, so the count mismatch did not recur; it is not an exact frozen-corpus repeat. The offline replay is not a live reproduction.
-- **Expected:** at most five endorsed recommendations; exploratory candidates clearly separated from the final verified set.
-- **Actual:** nine visible cards, followed by an assistant acknowledgement of the excess and a four-job shortlist. Nine of nine cards were labelled remote: this is not a demonstrated remote-constraint failure.
-- **Evidence:** [request](docs/evidence/elip-2026-11-29/requested-limit.png), [nine-card caption](docs/evidence/elip-2026-11-29/nine-card-count.png), [correction](docs/evidence/elip-2026-11-29/shortlist-correction.png), OBS-SEARCH-01 in the [dataset](datasets/research/account_observations.json).
-- **User impact:** extra review work and uncertainty about which cards the assistant endorses. No measured task-time or hiring effect.
-- **Business impact:** potential trust loss in selective matching; revenue/retention impact unmeasured.
-- **Possible root cause:** early candidate rendering before final verification or inconsistent output caps are hypotheses. The private retrieval/tool/UI implementation is unknown.
-- **Proposed solution:** a shared typed result contract for eligible, needs-verification and excluded candidates; apply the requested limit to the endorsed collection; render the final answer from those same IDs. If exploratory results are streamed, label and reconcile them explicitly.
-- **Trade-offs:** waiting for validation increases time to first endorsed result; separate exploratory cards preserve responsiveness but add UI complexity.
-- **Regression:** feed a nine-candidate fixture with four verified eligible IDs and a limit of five; the endorsed cards and final text must contain exactly those four IDs, never all nine. Also test insufficient results, unknown pay and delayed verification. Offline evidence replay currently detects the observed count mismatch, not an Elip fix.
-- **Success metric:** zero card/text/limit inconsistencies across a repeated, independently reviewed scenario set; report sample size and time to first validated result.
+- **Classification / priority:** reproduced UI behavior from a verified saved baseline; proposed P2. Supersedes the earlier inconclusive SUS-CITY-02 investigation.
+- **Reproduction:** establish/reload a saved baseline with two city tags and all modes; deselect hybrid/on-site, Save, reload, then re-enable those modes. Inspect before saving restoration. Repeat after restoring and reloading the baseline.
+- **Expected:** retain inactive city selections for reactivation, or explain/confirm their reset.
+- **Actual:** zero city tags after both saved round trips. An unsaved off/on cycle retained both; Discard restored an audit-created edit correctly.
+- **Evidence:** [before](docs/evidence/elip-deep-memory-2026-11-29/city-baseline-redacted.png), [after](docs/evidence/elip-deep-memory-2026-11-29/cities-after-saved-roundtrip.png), M13/M14/M16. Original values were re-entered, saved, reloaded and field-compared successfully.
+- **User impact:** re-entry work and unexpected preference loss when exploring work modes. **Business impact:** potential trust/correction burden; unmeasured.
+- **Possible root cause:** client reset, serialization or rehydration policy; all hypotheses. Intentional reset is also possible but was not explained in the observed flow.
+- **Proposal:** distinguish inactive dependent values from deleted values; retain provenance and confirm any irreversible reset.
+- **Trade-offs:** retained inactive preferences need clear active-state semantics and must not silently broaden matching constraints.
+- **Regression / success:** A→remote-only→A keeps the original city set across save/reload; unsaved/discard controls stay correct; zero unexplained dependent-field differences in repeated fixtures.
 
-## SUS-CITY-02 — dependent city selection after a saved work-mode round trip
+## LOC-02 — available job-city evidence becomes unknown during chat filtering
 
-- **Classification / priority:** suspected behavior, **not a confirmed data-loss defect**. Proposed P2 investigation.
-- **Recipe:** establish and reload a saved city baseline; save remote-only with city-dependent controls hidden; reload; re-enable city-dependent modes; inspect tags without saving a destructive change; restore the original state.
-- **Expected:** retained dependent values or an explicit reset explanation. **Actual:** tags were absent after the first saved round trip, but their initial saved persistence had not been independently verified. A later verified **unsaved** toggle control retained both tags.
-- **Evidence:** OBS-CITY-01 and private restoration receipt, with source hashes in the [sanitized dataset](datasets/research/account_observations.json). No private city values published. Original visible values were re-entered, saved and verified by reload; diagnostic draft discarded.
-- **User / business impact:** possible re-entry burden and loss of confidence if durable loss is reproduced; no established loss rate.
-- **Possible root cause:** dependent-field reset policy or an initially unsaved baseline; neither established.
-- **Proposal / trade-off:** first repeat with a verified saved baseline; if reset is intentional, disclose it or retain dormant selections. Retention avoids re-entry but needs clear inactive-state semantics.
-- **Regression / success metric:** saved A → remote-only → saved A preserves the exact city set, or presents explicit reset consent; zero unexplained differences in the controlled repeated fixture.
+- **Classification / priority:** reproduced source-supported false-negative example; proposed P1.
+- **Reproduction:** assess the same existing three-role cohort for an explicitly stated Bengaluru/Bangalore office only; remove earlier request-only filters; compare the answer with Swift's displayed detail and source. Repeat the city-only question, then request its field evidence.
+- **Expected:** use the stated city with its source, rather than exclude a known city match as unknown.
+- **Actual:** two comparisons excluded Swift and another fact probe called the city unknown. The Elip header already states Bengaluru; the [primary listing](https://wellfound.com/jobs/3020063-frontend-developer-intern), accessed Nov 29, states Bangalore Urban with in-office work.
+- **Evidence:** [header](docs/evidence/elip-deep-memory-2026-11-29/swift-job-location.png), [answer](docs/evidence/elip-deep-memory-2026-11-29/city-filter-false-unknown.png), M04/M04B/F04/F06.
+- **User impact:** an eligible city match is lost despite available evidence. **Business impact:** potentially lower useful recall and trust; population effect unmeasured.
+- **Possible root cause:** incomplete normalization, omitted metadata in tool/model context, stale cached evidence or source precedence. None is established.
+- **Proposal:** merge structured header and description evidence with field-level provenance; expose contradictions; audit false unknowns alongside unsafe inclusions.
+- **Trade-offs:** source disagreement and stale values require checked-at metadata and a tri-state result, not blind acceptance of either source.
+- **Regression / success:** a city-only fixture includes the known in-office match; missing city stays unknown; no known header field is silently dropped. Report source-field retention and false negatives separately from hard-inclusion violations.
 
-## ACCESS-01 — historical investigation access restriction, native access resolved
+## CLAIM-03 — an unapproved rewrite broadens a measurement's scope
 
-- **Classification / priority:** investigation limitation, not an Elip outage. Resolved for native UI on Nov 29; isolated-browser access remains separate.
-- **Recipe / expected / actual:** normal isolated chat/dashboard navigation received 403; native tools initially rejected browser permission. After user approval, authorized native Chrome access succeeded.
-- **Evidence:** [historical receipt](docs/evidence/elip-2026-11-28/access-observations.json), [resolution](docs/evidence/elip-2026-11-29/account-observations.json).
-- **Impact / root cause:** earlier coverage was blocked; tool permissions and Cloudflare response do not diagnose application authentication or ranking.
-- **Resolution / trade-off:** use the approved normal UI; do not transfer cookies, enable debugging on the account browser or bypass protection. Native observation has less precise timing and DOM instrumentation.
-- **Regression / success:** a permitted account baseline was actually recorded with no scope expansion. No product fix proposed.
+- **Classification / priority:** observed source-support gap in a proposed edit; actual claim falsity unknown. Proposed P1 quality guard.
+- **Reproduction:** inspect the existing tailoring task's second proposed text edit against its “Yours” statement; compare metric scope as well as numeric tokens. Do not Apply or send.
+- **Expected:** a subcomponent latency statement keeps its scope unless broader evidence exists.
+- **Actual:** a retrieval-latency claim becomes a pipeline-latency claim with its number retained. Three text-edit pairs retained numeric tokens; numeric preservation alone missed this change.
+- **Evidence:** private before/after records are hashed in the ledger; candidate resume content is not public. The original [synthetic regression](datasets/research/claim_scope_regression.json) reproduces the general failure pattern without candidate facts. Four proposals remained unreviewed.
+- **User impact:** a plausible rewrite may overstate what was measured. **Business impact:** review burden and possible trust risk if accepted; no misleading application was sent in this audit.
+- **Possible root cause:** optimizing job-language alignment without preserving measurement qualifiers; hypothesis only.
+- **Proposal:** source-claim ledger including subject, metric, scope, conditions, value/unit and qualifier; highlight changed scope for review.
+- **Trade-offs:** deterministic checks need correct structured annotations; semantic extraction can itself err. Retain candidate judgment and the observed per-change controls.
+- **Regression / success:** identical numbers with a changed metric/qualifier are flagged; unchanged faithful claims pass. Evaluate extraction and human claim support separately before claiming general factuality.
+
+## EXPORT-04 — PDF download fails in the controlled Chrome session
+
+- **Classification / priority:** repeatable session-level browser failure; product causality and wider prevalence inconclusive. Proposed P1 investigation.
+- **Reproduction:** open a fully rendered original PDF preview and Save PDF; separately use Download PDF in the tailoring review; retry in the same dedicated supported Chrome profile with downloads explicitly enabled; inspect normal browser Downloads status.
+- **Expected:** a complete readable file downloads, or an actionable error appears.
+- **Actual:** three downloads report “Failed - Download error”; another attempt produced no download event. Previews and text layers remained readable.
+- **Evidence:** [native status](docs/evidence/elip-deep-memory-2026-11-29/browser-download-error.png); filenames, source URLs and resume content excluded. No security exception was clicked.
+- **User / business impact:** file export unavailable in this environment; candidate completion and support impact unmeasured outside this session.
+- **Possible root cause:** client download lifecycle, delivery/auth, browser policy or automation environment. No authenticated headers/bodies were inspected; no cause established.
+- **Proposal:** reproduce in an ordinary supported browser and use developer-owned delivery diagnostics; keep the download button readiness/error state explicit.
+- **Trade-offs:** signed links, file lifetime and browser compatibility must preserve access controls; do not weaken security to make a test pass.
+- **Regression / success:** valid export saves nonempty readable content matching reviewed state; expired/unready delivery yields useful errors; test supported ordinary and automated browsers independently.
+
+## UI-COUNT-01 — historical card/shortlist inconsistency, successful later controls
+
+- **Classification / priority:** one observed nine-card batch under a five-result request; proposed P2. Prevalence unknown.
+- **Reproduction / expected:** request up to five verified matches; compare visible cards and final endorsed IDs. Expected count/ID consistency.
+- **Actual:** original batch nine, final shortlist four, with assistant acknowledgement. Later follow-ups returned one, zero and four cards under the cap; the latest four had four corresponding summaries. These differing prompts/pools are not a controlled prevalence estimate.
+- **Evidence:** [original request/correction](docs/evidence/elip-2026-11-29/README.md), latest F01A/F01B.
+- **Impact / hypothesis:** extra review and unclear endorsement; early rendering or inconsistent caps are possible, not diagnosed internals.
+- **Proposal / trade-off:** shared eligible/verification/excluded contract and consistent IDs/limit; balance early exploratory output against time to validated results.
+- **Regression / success:** a nine-candidate/four-eligible fixture under cap five displays the four endorsed IDs consistently; zero unexplained card/text mismatch in repeated reviewed scenarios.
+
+## Access and interpretation notes
+
+The earlier isolated-browser 403 remains historical. Normal user sign-in in a dedicated visible Chrome profile enabled Playwright testing. A tool reset required reopening that owned profile, not an auth bypass. Similar Fam/Fampay titles with different source URLs remain unconfirmed canonical duplicates. Historical opportunity notes below remain proposals; the latest observations supersede any older “untested” statements where the new ledger explicitly records coverage.
 
 ## OPP-MEM-01 — inspectable temporal memory and consequential-change previews
 
@@ -79,7 +109,7 @@ Updated **2026-11-29**. One presentation inconsistency was observed in a traced 
 
 - **Classification / priority:** evaluation opportunity, P1; no factual mutation established.
 - **Validation / expected:** compare a controlled original/draft pair for employers, dates, attribution, numbers and qualifiers; never send.
-- **Actual / evidence:** version and preview surfaces observed, but artifact provenance did not establish a controlled pair. Fact audit remains unexecuted. OBS-RES-01. Elip documents candidate review; Tsenta documents review/diff and warns about freer rewriting. [Elip](https://tryelip.ai/questions), [Tsenta](https://help.tsenta.com/resume-tailoring-and-cover-letters), accessed Nov 28.
+- **Actual / evidence:** three existing versioned previews and four pending proposals were compared. A proposed metric-scope broadening is recorded in CLAIM-03; fresh controlled generation remains unexecuted. OBS-RES-01. Elip documents candidate review; Tsenta documents review/diff and warns about freer rewriting. [Elip](https://tryelip.ai/questions), [Tsenta](https://help.tsenta.com/resume-tailoring-and-cover-letters), accessed Nov 28.
 - **Impact / possible root cause:** unsupported claims could burden users and mislead employers; unconstrained generation is a hypothesis, not an Elip diagnosis.
 - **Proposal / trade-offs:** source-claim ledger, numeric/entity/qualifier checks, reviewable diff and explicit approval. Numeric equality alone misses semantic inflation.
 - **Regression / success:** protected facts preserved in supplied fixtures and independently adjudicated unsupported-claim rate measured. The lab's structured synthetic checks do not constitute a live resume-tailoring benchmark.

@@ -1,0 +1,180 @@
+[
+  {
+    "id": "DEEP-S01",
+    "file": "city-baseline-redacted.png",
+    "source_sha256": "b791dc6b00f2d96cbbf73d8f3829a87488c2d30f9a5025903992fb8c34ba8608",
+    "published_sha256": "f4c84d05a5ae7731fe1a7bf7d9aeef8cb08eafac90c928e48aad06e74667c74e",
+    "source_dimensions": [
+      1280,
+      800
+    ],
+    "crop_box_xyxy": [
+      632,
+      440,
+      1244,
+      644
+    ],
+    "opaque_masks_relative_xyxy": [
+      [
+        157,
+        74,
+        202,
+        105
+      ],
+      [
+        162,
+        169,
+        226,
+        193
+      ],
+      [
+        260,
+        169,
+        310,
+        193
+      ]
+    ],
+    "method": "Exact pixels from Playwright screenshot; only listed opaque masks; no generative editing.",
+    "privacy": "Identity, resume content, compensation preferences, browser chrome and unrelated records excluded."
+  },
+  {
+    "id": "DEEP-S02",
+    "file": "cities-after-saved-roundtrip.png",
+    "source_sha256": "cf9a38c3bb526c65ef8872c742e7f121af253f7b9a3fdb97231d1398f1520eb8",
+    "published_sha256": "e0c2ada928a914aa427d51aaac54027f90fcf283025f8c6d0225e933daac0ddf",
+    "source_dimensions": [
+      1280,
+      800
+    ],
+    "crop_box_xyxy": [
+      632,
+      98,
+      1244,
+      230
+    ],
+    "opaque_masks_relative_xyxy": [
+      [
+        157,
+        45,
+        202,
+        75
+      ]
+    ],
+    "method": "Exact pixels from Playwright screenshot; only listed opaque masks; no generative editing.",
+    "privacy": "Identity, resume content, compensation preferences, browser chrome and unrelated records excluded."
+  },
+  {
+    "id": "DEEP-S03",
+    "file": "restored-modes.png",
+    "source_sha256": "447a911898d7506ff1cca17d3c8a75779fba0f907a4f2f1a95ff7886e8573ed3",
+    "published_sha256": "8283ac000c9ebd4c274bb6a3f571200e9fd32dc99c0878f9105d625fbcaba7d3",
+    "source_dimensions": [
+      448,
+      28
+    ],
+    "crop_box_xyxy": [
+      0,
+      0,
+      448,
+      28
+    ],
+    "opaque_masks_relative_xyxy": [],
+    "method": "Exact pixels from Playwright screenshot; only listed opaque masks; no generative editing.",
+    "privacy": "Identity, resume content, compensation preferences, browser chrome and unrelated records excluded."
+  },
+  {
+    "id": "DEEP-S04",
+    "file": "swift-job-location.png",
+    "source_sha256": "84d3be747e887f99ee838cbc370af68a3d9fb96e7626955466040671f81efb1d",
+    "published_sha256": "42773fd395feff2f52392a8047887d814bdf11163c77bd857446d8f48ad24e73",
+    "source_dimensions": [
+      654,
+      113
+    ],
+    "crop_box_xyxy": [
+      0,
+      0,
+      425,
+      113
+    ],
+    "opaque_masks_relative_xyxy": [],
+    "method": "Exact pixels from Playwright screenshot; only listed opaque masks; no generative editing.",
+    "privacy": "Identity, resume content, compensation preferences, browser chrome and unrelated records excluded."
+  },
+  {
+    "id": "DEEP-S05",
+    "file": "city-filter-false-unknown.png",
+    "source_sha256": "beebc710f41e02eba516db83019b8f0f5deff91e877f9cfc2028dc7e074dd62d",
+    "published_sha256": "979eb187cefef2a1646c1fe2b8209c7873e7a1ebfb50d00e4cf0ad7f46fb4124",
+    "source_dimensions": [
+      1280,
+      800
+    ],
+    "crop_box_xyxy": [
+      102,
+      385,
+      548,
+      462
+    ],
+    "opaque_masks_relative_xyxy": [],
+    "method": "Exact pixels from Playwright screenshot; only listed opaque masks; no generative editing.",
+    "privacy": "Identity, resume content, compensation preferences, browser chrome and unrelated records excluded."
+  },
+  {
+    "id": "DEEP-S06",
+    "file": "per-change-review-controls.png",
+    "source_sha256": "58c6f20d24f647eaf6e56e0a19c266584ddd0ff61c9f5801b8b09698f07c2074",
+    "published_sha256": "cb03ff02913490c8fec8d1ecb6ddc38c365f7c370e8b17c4b6c8c4f695a2fc5e",
+    "source_dimensions": [
+      1280,
+      800
+    ],
+    "crop_box_xyxy": [
+      88,
+      555,
+      480,
+      596
+    ],
+    "opaque_masks_relative_xyxy": [],
+    "method": "Exact pixels from Playwright screenshot; only listed opaque masks; no generative editing.",
+    "privacy": "Identity, resume content, compensation preferences, browser chrome and unrelated records excluded."
+  },
+  {
+    "id": "DEEP-S07",
+    "file": "four-changes-unreviewed.png",
+    "source_sha256": "58c6f20d24f647eaf6e56e0a19c266584ddd0ff61c9f5801b8b09698f07c2074",
+    "published_sha256": "b3661aacc99b70f8b1f2aff050c76d0edd0570d5bb93dc3c6d794ba9ae8f6589",
+    "source_dimensions": [
+      1280,
+      800
+    ],
+    "crop_box_xyxy": [
+      636,
+      92,
+      846,
+      121
+    ],
+    "opaque_masks_relative_xyxy": [],
+    "method": "Exact pixels from Playwright screenshot; only listed opaque masks; no generative editing.",
+    "privacy": "Identity, resume content, compensation preferences, browser chrome and unrelated records excluded."
+  },
+  {
+    "id": "DEEP-S08",
+    "file": "browser-download-error.png",
+    "source_sha256": "d577292a81f8a6085f7eb9c6b35e09b21f0539b74ca9f5e8945839a367d54642",
+    "published_sha256": "c86b4d8e348643c0d1799c26d9fed911037fcf6c1c6c221fe61be7ad5136e2d3",
+    "source_dimensions": [
+      141,
+      21
+    ],
+    "crop_box_xyxy": [
+      0,
+      0,
+      141,
+      21
+    ],
+    "opaque_masks_relative_xyxy": [],
+    "method": "Exact pixels from Playwright screenshot; only listed opaque masks; no generative editing.",
+    "privacy": "Identity, resume content, compensation preferences, browser chrome and unrelated records excluded."
+  }
+]
