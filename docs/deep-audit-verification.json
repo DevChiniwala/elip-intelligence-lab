@@ -1,0 +1,141 @@
+{
+  "verified_at": "2026-11-29T01:58:00.171726+00:00",
+  "repository": "DevChiniwala/elip-intelligence-lab",
+  "tested_and_deployed_source_commit": "d7f5914fe42ff58a037b2068f90235314075300a",
+  "application_runtime_changed": false,
+  "quality": {
+    "conclusion": "success",
+    "headSha": "d7f5914fe42ff58a037b2068f90235314075300a",
+    "jobs": [
+      {
+        "name": "web",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291931/job/141191577935"
+      },
+      {
+        "name": "api (postgres)",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291931/job/141191578115"
+      },
+      {
+        "name": "compose",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291931/job/141191578174"
+      },
+      {
+        "name": "api (sqlite)",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291931/job/141191578183"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291931",
+    "log_summaries": [
+      {
+        "job": "web",
+        "lines": [
+          "      Tests  2 passed (2)",
+          "6 passed (26.4s)"
+        ]
+      },
+      {
+        "job": "api (postgres)",
+        "lines": [
+          "Verified 2 recorded cohorts and 8 cropped evidence hashes; no live requests.",
+          "Verified 54 assessed cases, 8 image hashes and the synthetic scope regression; no vendor requests.",
+          "Ran 12 tests in 0.072s",
+          "Required test coverage of 80% reached. Total coverage: 94.37%",
+          "======================== 85 passed, 1 warning in 8.81s ========================="
+        ]
+      },
+      {
+        "job": "compose",
+        "lines": [
+          "{\"smoke\": \"passed\", \"corpus_size\": 240, \"newly_eligible\": 31, \"evaluation_id\": \"6c2e3b47-e794-425b-9875-ad4e353351d8\", \"retrieval_backend\": \"postgresql_fts_pgvector\"}"
+        ]
+      },
+      {
+        "job": "api (sqlite)",
+        "lines": [
+          "Verified 2 recorded cohorts and 8 cropped evidence hashes; no live requests.",
+          "Verified 54 assessed cases, 8 image hashes and the synthetic scope regression; no vendor requests.",
+          "Ran 12 tests in 0.117s",
+          "Required test coverage of 80% reached. Total coverage: 94.61%",
+          "======================== 85 passed, 1 warning in 16.28s ========================"
+        ]
+      }
+    ]
+  },
+  "pages": {
+    "conclusion": "success",
+    "headSha": "d7f5914fe42ff58a037b2068f90235314075300a",
+    "jobs": [
+      {
+        "name": "build",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291849/job/141191578015"
+      },
+      {
+        "name": "deploy",
+        "conclusion": "success",
+        "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291849/job/141191984174"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291849",
+    "log_summaries": [
+      {
+        "job": "build",
+        "lines": [
+          "      Tests  2 passed (2)",
+          "1 passed (27.8s)"
+        ]
+      },
+      {
+        "job": "deploy",
+        "lines": []
+      }
+    ]
+  },
+  "public_http_check": {
+    "url": "https://devchiniwala.github.io/elip-intelligence-lab/",
+    "status": 200,
+    "expected_app_document": true,
+    "scope": "HTTP document after browser-tested Pages build/deploy; not another live full workflow."
+  },
+  "vendor_case_assessment": {
+    "case_count": 54,
+    "status_counts": {
+      "pass": 39,
+      "fail": 4,
+      "inconclusive": 10,
+      "unsupported": 1
+    },
+    "independent_statistical_samples": false,
+    "new_deep_evidence_crops": 8,
+    "raw_private_content_published": false
+  },
+  "audit_checks": {
+    "offline_tests_per_database_job": 12,
+    "deep_ledger_and_image_hash_check": "passed",
+    "earlier_observation_replay": "passed",
+    "synthetic_scope_regression": "passed",
+    "new_scripts_ruff": "passed",
+    "private_contact_and_credential_scan": "passed",
+    "local_markdown_links": "passed"
+  },
+  "account_cleanup": {
+    "compared_preference_fields_restored": true,
+    "qa_opportunity_retained_in": "Closed",
+    "active_qa_cards": 0,
+    "existing_application_records_not_operated": true,
+    "resume_edits_approved": 0,
+    "employer_submissions": 0
+  },
+  "limits": [
+    "Private memory schema/ranking algorithm unknown",
+    "No independent relevance labels or hiring-lift estimate",
+    "Export failures confirmed only in controlled Chrome; cause unknown",
+    "Fresh controlled resume generation and cross-device retention unmeasured"
+  ]
+}

@@ -123,6 +123,11 @@
     "resume_edits_approved": 0,
     "employer_applications_submitted": 0,
     "application_runtime_changed": false,
-    "quality_ci": "pending_new_release"
+    "quality_ci": "success",
+    "quality_run": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291931",
+    "pages_run": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291849",
+    "pages_conclusion": "success",
+    "release_receipt": "docs/deep-audit-verification.json",
+    "tested_source_commit": "d7f5914fe42ff58a037b2068f90235314075300a"
   }
 }
