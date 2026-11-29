@@ -73,3 +73,10 @@ Final research-release verification on `07aafd2520df79b4bf0e89b263b171a9ae1f8c8d
 
 
 Final deep-audit release on `d7f5914fe42ff58a037b2068f90235314075300a`: [Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291931) passed both 85-test database suites (94.61% SQLite / 94.37% PostgreSQL), twelve offline audit tests per matrix job, both observation replays, new-script Ruff, two frontend unit tests, six browser tests and Compose smoke. [Pages](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291849) built, browser-tested and deployed successfully. The public app document returned HTTP 200 afterward. This verification covers the unchanged independent prototype and offline fixtures, not additional vendor tests. [Exact receipt and log summaries](deep-audit-verification.json). The receipt-only documentation commit is separate from the tested source.
+
+
+## Memory-centered conversation and review release
+
+The conversation/review release passed **101 backend tests on both databases** (**95.29% SQLite / 95.43% PostgreSQL coverage**), **nine server browser tests**, **two frontend unit tests** and **two Pages browser workflows**. [Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46219245841) and [Pages deployment](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46219245799) passed on `386f596`. The two full workflows then passed against the public URL in 1.1m. [Exact execution receipt](product-v2-verification.json).
+
+The release also passed OpenAPI regeneration/diff checks, both offline audit replays and 12 audit tests per database job. Browser checks cover nine accessible routes, persisted scoped conversations, stale-draft protection, fact-preserving synthetic reviews and actual Markdown download. A CI import-order failure in the first source was fixed before final verification. Earlier failed/cancelled jobs are not counted as passes.

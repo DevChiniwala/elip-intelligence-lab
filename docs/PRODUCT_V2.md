@@ -62,10 +62,15 @@ without HTTP API requests; both asserted no failed app-path static requests.
 QA found two local verification problems: concurrent browser configurations cleaned
 the same artifact directory, and exported segment payloads did not match client
 navigation URLs. Both were fixed: isolated output subfolders and exact-content
-static aliases. Neither failure is reported as a passing test. Final CI receipts
-will identify the published source and its results separately from this local run.
+static aliases. Neither failure is reported as a passing test. Final CI and live verification results are recorded below, separately from this local run.
 
 Resume review is deliberately a finite synthetic fixture. Additional source
 benchmark facts are labelled synthetic; it is not a CV parser, general assistant,
 semantic factuality model or employer submission system. Pages remains local to a
 browser, not a hosted multi-user PostgreSQL service.
+
+## Published verification
+
+The conversation/review release passed **101 backend tests on both databases** (**95.29% SQLite / 95.43% PostgreSQL coverage**), **nine server browser tests**, **two frontend unit tests** and **two Pages browser workflows**. [Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46219245841) and [Pages deployment](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46219245799) passed on `386f596`. The two full workflows then passed against the public URL in 1.1m. [Exact execution receipt](product-v2-verification.json).
+
+The tested/deployed source is `386f59652cdebb1bb10d7ba82609ce85fb99e4ad`. A subsequent documentation-only commit records these receipts; it does not change the runtime.
