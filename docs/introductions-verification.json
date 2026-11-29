@@ -1,0 +1,144 @@
+{
+  "source_commit": "2b9ade254da763ab9baef241ef068d862e78ce69",
+  "feature_commit": "57b284088490c8db7dfb36699ef16d10419e63df",
+  "verified_at_utc": "2026-11-29T16:34:04.839270+00:00",
+  "repository": "https://github.com/DevChiniwala/elip-intelligence-lab",
+  "quality": {
+    "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46283682237",
+    "status": "success",
+    "profiles": {
+      "sqlite": {
+        "tests_passed": 169,
+        "statement_coverage_percent": 93.67,
+        "offline_audit_tests": 16,
+        "job_id": 141411342167,
+        "follow_up_fixture": {
+          "fixture_version": "follow-up-v1",
+          "probes": {
+            "past_time_requires_confirmation": true,
+            "follow_up_after_one_interview": true,
+            "three_retries_one_request": true,
+            "queued_notification_not_in_inbox": true,
+            "delivery_retry_preserves_request": true,
+            "acceptance_creates_separate_meeting": true,
+            "previous_interview_preserved": true,
+            "memory_and_dislike_unchanged": true
+          },
+          "passed": 8,
+          "cases": 8,
+          "duration_ms": 27.94,
+          "evidence_class": "executed_synthetic_fixture",
+          "limitation": "Domain commands in a rolled-back savepoint; no real employer, notification delivery provider or Elip account is tested.",
+          "database": "sqlite"
+        }
+      },
+      "postgres": {
+        "tests_passed": 169,
+        "statement_coverage_percent": 94.12,
+        "offline_audit_tests": 16,
+        "job_id": 141411342316,
+        "follow_up_fixture": {
+          "fixture_version": "follow-up-v1",
+          "probes": {
+            "past_time_requires_confirmation": true,
+            "follow_up_after_one_interview": true,
+            "three_retries_one_request": true,
+            "queued_notification_not_in_inbox": true,
+            "delivery_retry_preserves_request": true,
+            "acceptance_creates_separate_meeting": true,
+            "previous_interview_preserved": true,
+            "memory_and_dislike_unchanged": true
+          },
+          "passed": 8,
+          "cases": 8,
+          "duration_ms": 66.56,
+          "evidence_class": "executed_synthetic_fixture",
+          "limitation": "Domain commands in a rolled-back savepoint; no real employer, notification delivery provider or Elip account is tested.",
+          "database": "postgresql"
+        }
+      }
+    },
+    "server_browser_tests": 15,
+    "frontend_unit_tests": 8,
+    "compose": "passed",
+    "lint_types_openapi_build": "passed"
+  },
+  "pages": {
+    "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46283682480",
+    "status": "success",
+    "browser_workflows": 4,
+    "live_workflows_passed": 4,
+    "public_url": "https://devchiniwala.github.io/elip-intelligence-lab/",
+    "deployment": {
+      "source_commit": "2b9ade254da763ab9baef241ef068d862e78ce69",
+      "runtime": "browser-python",
+      "storage": "SQLite persisted in IndexedDB",
+      "transport": "in-browser ASGI"
+    },
+    "live_runs": [
+      {
+        "scope": "all four workflows",
+        "passed": 3,
+        "failed": 1,
+        "failure": "The memory route did not initialize after two public JavaScript requests emitted net::ERR_CONNECTION_RESET and a ChunkLoadError. The network fault origin is unknown; this happened before Python initialization."
+      },
+      {
+        "scope": "targeted memory workflow on the unchanged deployment",
+        "passed": 1,
+        "failed": 0
+      }
+    ],
+    "completed_workflows_assertions": {
+      "no_http_api_requests": true,
+      "no_http_error_responses_for_application_static_requests": true
+    },
+    "initial_failed_run_sanitized_evidence": {
+      "errors": [
+        "net::ERR_CONNECTION_RESET",
+        "ChunkLoadError"
+      ],
+      "affected_paths": [
+        "/elip-intelligence-lab/_next/static/chunks/app/memory/page-7603200570d11be8.js",
+        "/elip-intelligence-lab/_next/static/chunks/272-67c384b7c6054b7f.js"
+      ],
+      "initial_log_sha256": "1ddbe05dbfc2e3c29cb8ef98a21910443be5c3066d8325a5b9d7c0adacc10087",
+      "retry_log_sha256": "06889d834210ec0b978429e52979390086fa6ca85f9fd43fd5dd8a18476dd53c",
+      "raw_trace_published": false
+    }
+  },
+  "first_attempt": {
+    "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46267678397",
+    "status": "failure",
+    "cause": "Import ordering in scripts/evaluate-follow-ups.py from the CI working directory. SQLite lint failed; PostgreSQL was cancelled by matrix fail-fast. Web and Compose passed. Fixed before final verification."
+  },
+  "local": {
+    "backend_tests": 169,
+    "sqlite_statement_coverage_percent": 93.67,
+    "server_browser_tests": 15,
+    "pages_workflows": 4,
+    "frontend_unit_tests": 8,
+    "offline_audit_tests": 16,
+    "follow_up_evaluation_sha256": "ed2d070c125faac1988b2f6b54c41d497504a6611d29196a5b4785901e07929c"
+  },
+  "privacy": {
+    "changed_text_private_contact_scan": "passed",
+    "credential_pattern_scan": "passed",
+    "frozen_pdf_sha256": "320b918f59387a3b9096315dcdd9d123b2f3bf2731c146c81f7de2fe95ecfca5",
+    "real_employers_contacted": false
+  },
+  "audit": {
+    "issue_id": "INTRO-05",
+    "evidence_class": "user_reported",
+    "reported_attempts": 3,
+    "independently_verified": false,
+    "prior_firsthand_cases": 54,
+    "prior_case_counts_changed": false
+  },
+  "limitations": [
+    "The hiring-team inbox and delivery adapter are an explicitly labelled synthetic simulation; no employer messages or calendar invitations are sent.",
+    "Eight engineer-authored domain probes establish prototype invariants, not vendor reliability, external delivery guarantees or a population benchmark.",
+    "GitHub Pages runs device-local Python/SQLite. PostgreSQL was exercised in CI, not publicly hosted here.",
+    "Elapsed interview time requires an explicit outcome. This is not a full calendar/availability or timezone disambiguation engine.",
+    "Delivery runs through explicit API operations; no background delivery worker or external provider SLA is claimed."
+  ]
+}

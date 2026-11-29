@@ -12,6 +12,8 @@ Optional Demo delivery controls can simulate a temporary failure. The request st
 
 The hiring-team inbox is an in-app simulation for synthetic demo opportunities. No email, employer message, calendar invitation or actual introduction is sent. Manual opportunities retain the existing reminder/date/note controls. No meeting response automatically changes career memory, preference strength or application stage.
 
+![Actual synthetic app: completed first interview, saved follow-up and delivery recovery](screenshots/follow-up.png)
+
 ## State and transaction design
 
 ```mermaid
@@ -70,3 +72,10 @@ Export includes every owned meeting/request/event and delivery state. Tenant del
 The backend tests cover the first interview, subsequent rounds, unknown outcomes, duplicate/uncertain saves, payload-key conflicts, concurrent submissions, failed delivery, stale versions, acceptance, rollback, ownership, privacy and offset handling. Frontend tests exercise the real backend and device-local Python/SQLite edition, including delivery recovery and response loss after a successful commit. Evaluation Lab executes eight synthetic domain probes in a rolled-back savepoint. These are prototype regressions, not Elip quality measurements.
 
 Existing installations run `alembic upgrade head`; Pages applies migration `0004` on initialization. The migration adds tables without rewriting prior application, memory or research data. Reload the canonical scenario to obtain its new synthetic interview fixture; ordinary startup does not invent past meetings for existing applications. The demo inbox is capped at its latest 100 delivered requests, application events show the latest 100 interview events, and full export retains the complete history. There is no background delivery service or external provider SLA.
+
+
+## Publication verification
+
+Source `2b9ade254da763ab9baef241ef068d862e78ce69` passed 169 backend tests per database (93.67% SQLite / 94.12% PostgreSQL statement coverage), 15 server browser tests, eight frontend unit tests, 16 offline audit checks per database job and all eight follow-up probes on both profiles. Lint, types, OpenAPI regeneration, production build, migrations and Docker smoke passed in [Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46283682237). [Pages](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46283682480) passed all four workflows and deployed. Three public workflows passed initially, including follow-up acceptance and reload persistence; the memory workflow hit JavaScript connection resets before initialization, then passed on a targeted rerun of the unchanged deployment. [Exact receipt](introductions-verification.json).
+
+The first CI attempt caught script import ordering and cancelled the second database job; it is recorded as failed, then fixed and fully rerun. No external employer, calendar or vendor-account test was performed. The earlier audit totals and frozen PDF are unchanged.

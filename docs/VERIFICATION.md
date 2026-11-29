@@ -93,3 +93,17 @@ The release also passed OpenAPI regeneration/diff checks, both offline audit rep
 - New memory screenshots came from the running synthetic app. Changed text passed credential/private-contact scans; original authenticated captures were not published. The prior PDF remains unchanged (SHA-256 `320b918f59387a3b9096315dcdd9d123b2f3bf2731c146c81f7de2fe95ecfca5`).
 
 The 22 extraction and five cited recall cases are authored regression fixtures, not general-language accuracy or real-world hiring-quality estimates. Four expanded relevance fixtures are reported separately, including weak scores. Default extraction and vectors remain deterministic; no paid-provider benchmark was run. The follow-up receipt commit changes documentation only.
+
+
+## Follow-up introductions after the first interview
+
+Verified 2026-11-29T16:34:04.839270+00:00; published source `2b9ade254da763ab9baef241ef068d862e78ce69`.
+
+- [Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46283682237): 169 backend tests per database; 93.67% SQLite / 94.12% PostgreSQL statement coverage; 16 offline audit tests per profile; eight frontend unit tests; 15 server browser tests; lint, strict types, OpenAPI regeneration, production build, migration tests and Docker Compose smoke passed.
+- Both database profiles executed all eight follow-up probes: a passed time needs outcome confirmation, exactly one confirmed interview is sufficient, three retries retain one request, queued delivery stays out of the inbox, delivery retries preserve the request, acceptance creates a separate meeting, the previous interview survives, and career memory/dislike signals stay unchanged.
+- [Pages workflow](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46283682480) passed four Python/SQLite browser workflows and deployed successfully. Public metadata identifies this source. The public run passed three workflows, including follow-ups; its memory case failed before initialization with two JavaScript connection resets and a ChunkLoadError. That case passed on a targeted rerun of the unchanged deployment. The four completed workflows asserted no HTTP API-server calls or HTTP error responses for application static requests. The initial failed attempt is retained in the receipt, with network-fault origin unknown.
+- Local validation: 169 tests / 93.67% SQLite coverage, 15 server browser tests, eight frontend unit tests, four Pages workflows and 16 offline audit tests. A separate focused run checked recording a first meeting and confirming its outcome. The screenshot in the feature guide shows the actual synthetic app.
+- The initial CI failed an import-order check in the new evaluation script; the other database job was cancelled by matrix fail-fast. The corrected source was fully rerun. Failed/cancelled jobs are not counted as passes.
+- Changed public text passed credential/private-contact scans. Original authenticated artifacts remain private. The frozen PDF is unchanged (SHA-256 `320b918f59387a3b9096315dcdd9d123b2f3bf2731c146c81f7de2fe95ecfca5`).
+
+[Machine-readable receipt](introductions-verification.json). INTRO-05 remains a user report of three attempts, separate from the frozen 54-case firsthand audit. The hiring-team inbox, notifications and meetings are synthetic; no employer is contacted, and no external delivery guarantee or Elip root-cause claim is made. This final receipt update changes documentation only.
