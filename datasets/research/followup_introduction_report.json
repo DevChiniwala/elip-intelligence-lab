@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "issue_id": "INTRO-05",
+  "title": "Follow-up introduction request repeatedly fails after an earlier interview time has passed",
+  "evidence_class": "user_reported",
+  "reported_on": "2026-11-29",
+  "observed_at": null,
+  "independently_verified": false,
+  "proposed_priority": "P1",
+  "feature": "Interview scheduling and employer introductions",
+  "reported_attempts": 3,
+  "initial_state": "The previous interview's scheduled time had passed; its actual outcome was not independently established.",
+  "intent": "Request a follow-up meeting",
+  "expected": "Save a separate follow-up request, or explain the reason and recovery action if it cannot be saved.",
+  "reported_actual": "Three consecutive attempts produced a generic saving error; the candidate could not progress through this workflow.",
+  "verbatim_error": null,
+  "evidence_refs": [],
+  "verified_backend_root_cause": null,
+  "hypotheses": [
+    "A completed or expired prior introduction blocks a new state transition.",
+    "A lifetime candidate-role uniqueness constraint blocks subsequent requests.",
+    "The action still references the earlier introduction.",
+    "A backend failure is not mapped to an actionable client error.",
+    "Initial introductions and subsequent meeting requests are not distinguished."
+  ],
+  "product_failure_rate": null,
+  "audit_case_count_delta": 0,
+  "limitations": [
+    "Supplied by the user; no authenticated reproduction, screenshot, exact occurrence time or verbatim error was supplied for this report.",
+    "A failed UI response does not establish whether the backend saved a request.",
+    "The existing 54-case firsthand audit and its metrics remain unchanged.",
+    "Independent synthetic tests do not establish Elip's internal architecture or verify this vendor failure."
+  ]
+}

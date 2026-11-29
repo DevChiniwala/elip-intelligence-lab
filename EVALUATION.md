@@ -39,3 +39,8 @@ Evidence support verifies both reference identity and claim content against prof
 [Execution record](docs/VERIFICATION.md) reports actual test counts and coverage. The tests cover the requested 30 scenarios across memory, matching, transitions, feedback, ownership, rollback, provider failure and the canonical workflow. Fixtures are reproducible Python/data cases rather than unverifiable external jobs. Playwright also verifies optimistic rollback, mobile overflow/navigation/keyboard focus and WCAG A/AA rules across main routes. Automated accessibility checks supplement, rather than replace, manual assistive-technology testing.
 
 Limitations: small authored fixtures, no external user study, exact small-corpus retrieval, fixed heuristic weights, finite demo grammar, one local hardware sample and no paid-provider benchmark. Improvements must be measured on independent scenarios before broader claims are made.
+
+
+## Interview continuity regression
+
+`python scripts/evaluate-follow-ups.py` runs eight original synthetic probes in an isolated database transaction and writes [evals/follow-up-results.json](evals/follow-up-results.json). Evaluation Lab runs the same domain commands in its rolled-back savepoint. It checks outcome confirmation, eligibility after one interview, three retries/one request, notification isolation, delivery retry, separate acceptance meeting, history preservation and unchanged memory/feedback. These are independent prototype invariants, not verification of the user-reported Elip failure. Non-demo mode reports this simulation suite as not executed. Browser tests separately exercise response loss after a real commit and reload recovery; database tests cover concurrent commands and rollback.

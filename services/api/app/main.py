@@ -21,6 +21,7 @@ from app import (
     career_memory,
     conversations,
     evaluations,
+    introductions,
     matching,
     memory,
     memory_search,
@@ -52,8 +53,14 @@ from app.schemas import (
     ApplicationPatch,
     ConfirmInput,
     ConversationTurnInput,
+    DeliveryInput,
     DismissInput,
     FeedbackInput,
+    FollowUpInput,
+    IntroductionResponseInput,
+    IntroductionVersionCommand,
+    MeetingInput,
+    MeetingOutcomeInput,
     MemoryChange,
     MessageInput,
     PreferenceInput,
@@ -138,7 +145,15 @@ async def observe(request: Request, call_next):
 async def domain_error(request, exc):
     return JSONResponse(
         status_code=exc.status,
-        content={"error": {"code": exc.code, "message": exc.message}, "request_id": request.state.request_id},
+        content={
+            "error": {
+                "code": exc.code,
+                "message": exc.message,
+                "retryable": exc.retryable,
+                "details": exc.details,
+            },
+            "request_id": request.state.request_id,
+        },
     )
 
 
@@ -686,6 +701,7 @@ def export_data(session: Session = DB, user_id: str = TENANT):
             applications.detail(session, user_id, a.id)
             for a in session.scalars(select(Application).where(Application.user_id == user_id))
         ],
+        "introductions": introductions.export(session, user_id),
         "suggestions": applications.suggestions(session, user_id),
         "resume_reviews": [
             resumes.detail(session, user_id, row.id)
@@ -748,6 +764,22 @@ def canonical(session: Session = DB, user_id: str = TENANT):
                 ),
             )
         saved.append(app_data["id"])
+        if stage == "interviewing":
+            from datetime import UTC, timedelta
+
+            from app.db import now
+
+            introductions.record_meeting(
+                session,
+                user_id,
+                app_data["id"],
+                MeetingInput(
+                    starts_at=(now() - timedelta(days=1)).replace(tzinfo=UTC),
+                    expected_application_version=app_data["version"],
+                    idempotency_key=str(uuid4()),
+                ),
+                source="synthetic_demo",
+            )
     for job_id in ["syn-001", "syn-031", "syn-061"]:
         app_data = applications.create(session, user_id, ApplicationInput(job_id=job_id))
         applications.transition(
@@ -770,3 +802,69 @@ def canonical(session: Session = DB, user_id: str = TENANT):
         "eligible_count": match["eligible_count"],
         "next_step": "Preview remote or Bengaluru, then inspect the feedback suggestion.",
     }
+
+
+@app.get(PREFIX + "/applications/{application_id}/follow-ups")
+def follow_up_list(
+    application_id: str,
+    before: str | None = None,
+    limit: int = Query(50, ge=1, le=100),
+    session: Session = DB,
+    user_id: str = TENANT,
+):
+    return introductions.collection(session, user_id, application_id, before, limit)
+
+
+@app.post(PREFIX + "/applications/{application_id}/meetings")
+def meeting_create(application_id: str, body: MeetingInput, session: Session = DB, user_id: str = TENANT):
+    return introductions.record_meeting(session, user_id, application_id, body)
+
+
+@app.patch(PREFIX + "/applications/{application_id}/meetings/{meeting_id}")
+def meeting_update(
+    application_id: str,
+    meeting_id: str,
+    body: MeetingOutcomeInput,
+    session: Session = DB,
+    user_id: str = TENANT,
+):
+    return introductions.meeting_outcome(session, user_id, application_id, meeting_id, body)
+
+
+@app.post(PREFIX + "/applications/{application_id}/follow-up-requests")
+def follow_up_create(application_id: str, body: FollowUpInput, session: Session = DB, user_id: str = TENANT):
+    return introductions.create(session, user_id, application_id, body)
+
+
+@app.get(PREFIX + "/applications/{application_id}/follow-up-requests/by-key/{operation_key}")
+def follow_up_lookup(application_id: str, operation_key: str, session: Session = DB, user_id: str = TENANT):
+    return introductions.by_key(session, user_id, application_id, operation_key)
+
+
+@app.get(PREFIX + "/follow-up-requests/{request_id}")
+def follow_up_detail(request_id: str, session: Session = DB, user_id: str = TENANT):
+    return introductions.detail(session, user_id, request_id)
+
+
+@app.post(PREFIX + "/follow-up-requests/{request_id}/cancel")
+def follow_up_cancel(
+    request_id: str, body: IntroductionVersionCommand, session: Session = DB, user_id: str = TENANT
+):
+    return introductions.cancel(session, user_id, request_id, body)
+
+
+@app.get(PREFIX + "/demo/follow-up-inbox")
+def follow_up_inbox(session: Session = DB, user_id: str = TENANT):
+    return introductions.inbox(session, user_id)
+
+
+@app.post(PREFIX + "/demo/follow-up-requests/{request_id}/delivery")
+def follow_up_delivery(request_id: str, body: DeliveryInput, session: Session = DB, user_id: str = TENANT):
+    return introductions.deliver(session, user_id, request_id, body)
+
+
+@app.post(PREFIX + "/demo/follow-up-requests/{request_id}/respond")
+def follow_up_response(
+    request_id: str, body: IntroductionResponseInput, session: Session = DB, user_id: str = TENANT
+):
+    return introductions.respond(session, user_id, request_id, body)

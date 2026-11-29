@@ -3815,3 +3815,23 @@ footer {
 .recall-result small, .source-reference { display: block; font-size: 10px; line-height: 1.65; overflow-wrap: anywhere; color: #746d60; }
 .preview-career-item { flex-wrap: wrap; }
 @media (max-width: 760px) { .memory-search-form, .knowledge-grid { grid-template-columns: 1fr; } .memory-search-box > .row-between { flex-wrap: wrap; gap: 10px; } .career-knowledge .section-heading { flex-wrap: wrap; gap: 12px; } }
+/* Interview continuity: explicit history, request state and delivery recovery. */
+.follow-up-panel { border-block: 1px solid #e4dfd4; padding: 24px 0; margin: 24px 0; }
+.follow-up-panel h3 { display: flex; align-items: center; gap: 8px; }
+.follow-up-panel .section-heading { align-items: start; flex-wrap: wrap; gap: 10px; }
+.follow-up-panel .section-heading p { font-size: 12px; color: #696357; line-height: 1.6; margin-top: 6px; }
+.follow-up-disclosure { background: #f4f1e8; border-radius: 6px; padding: 10px 12px; font-size: 12px; line-height: 1.6; color: #625c4e; }
+.interview-meeting, .follow-up-request, .demo-request-card, .follow-up-recovery { border: 1px solid #e4dfd4; border-radius: 8px; padding: 15px; margin: 12px 0; min-width: 0; }
+.interview-meeting p, .follow-up-request p, .demo-request-card p, .follow-up-recovery p { font-size: 13px; line-height: 1.65; margin: 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.interview-meeting small, .follow-up-request small, .demo-request-card small { display: block; color: #71695b; font-size: 11px; line-height: 1.6; }
+.follow-up-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.outcome-needed { color: #80611e; font-weight: 500; }
+.follow-up-eligibility { margin: 18px 0; font-size: 13px; line-height: 1.7; }
+.follow-up-form, .record-interview { margin: 18px 0; background: #faf8f2; border-radius: 8px; padding: 16px; }
+.follow-up-error { overflow-wrap: anywhere; line-height: 1.65; font-size: 12px; }
+.follow-up-request blockquote, .demo-request-card blockquote { border-left: 2px solid #c4ab70; padding-left: 10px; margin: 10px 0; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.follow-up-events > div { border-bottom: 1px solid #ece7dc; padding: 10px 0; display: grid; gap: 5px; font-size: 12px; }
+.follow-up-events small { color: #71695b; }
+.inline-demo-inbox { margin: 20px 0; }
+.demo-request-card label { display: grid; gap: 7px; font-size: 12px; }
+@media (max-width: 640px) { .follow-up-panel .form-columns { grid-template-columns: 1fr; } .page-header > .row { flex-wrap: wrap; } }

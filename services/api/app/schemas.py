@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
 Category = Literal[
     "preferred_roles",
@@ -268,3 +268,40 @@ class ConfirmInput(Input):
 
 class SettingsInput(Input):
     implicit_ranking: bool
+
+
+class IntroductionCommand(Input):
+    idempotency_key: str = Field(min_length=8, max_length=100)
+
+
+class MeetingInput(IntroductionCommand):
+    starts_at: AwareDatetime
+    duration_minutes: int = Field(default=30, ge=15, le=120, multiple_of=15)
+    status: Literal["scheduled", "completed", "cancelled", "no_show"] = "scheduled"
+    expected_application_version: int = Field(ge=1)
+
+
+class MeetingOutcomeInput(IntroductionCommand):
+    status: Literal["completed", "cancelled", "no_show"]
+    expected_version: int = Field(ge=1)
+
+
+class FollowUpInput(IntroductionCommand):
+    previous_meeting_id: str = Field(min_length=1, max_length=36)
+    proposed_start_at: AwareDatetime
+    duration_minutes: int = Field(default=30, ge=15, le=120, multiple_of=15)
+    message: str = Field(default="", max_length=1000)
+    expected_application_version: int = Field(ge=1)
+
+
+class IntroductionVersionCommand(IntroductionCommand):
+    expected_version: int = Field(ge=1)
+
+
+class IntroductionResponseInput(IntroductionVersionCommand):
+    decision: Literal["accepted", "declined"]
+    reason: str | None = Field(default=None, max_length=1000)
+
+
+class DeliveryInput(IntroductionVersionCommand):
+    outcome: Literal["success", "temporary_failure"] = "success"

@@ -61,3 +61,10 @@ An existing career platform could supply identity, a licensed/versioned corpus, 
 ## Trade-offs and deferred work
 
 Local feature hashing, lexical negatives and initial ranking weights are transparent heuristics. Request context currently exposes location and keyword exclusions; it is not a complete semantic intent language. Resume claim fixtures compare supplied synthetic structured facts, not unrestricted generated prose. The synthetic labels were authored by the coding agent, without independent human adjudication. Real-world relevance requires multiple consented profiles, repeated cohorts and independent judgments. Large corpora require snapshot retention and retrieval cutoffs. None of these limitations imply that Elip uses the same implementation or has the same limitations.
+
+
+## Interview continuity and follow-up introductions
+
+Separate introduction requests, interview meetings, append-only events and notification deliveries. Preserve earlier rounds; enforce one pending request per application without prohibiting later requests. Outcome confirmation follows elapsed meeting times. Each command has a scoped idempotency key and payload fingerprint; conditional versions protect concurrent changes.
+
+Persist the request/event/outbox together, then process delivery in a later transaction. The lab's adapter delivers only to its own clearly labelled demo hiring-team inbox. Accepting creates a separate meeting atomically; failed or uncertain responses trigger reconciliation, not a new request. Meeting/employer outcomes never automatically become career preferences. [Detailed state and API contracts](docs/INTRODUCTIONS.md).

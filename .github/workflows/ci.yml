@@ -26,10 +26,11 @@ jobs:
       - run: pip install -e '.[dev]' -c requirements.lock
       - run: python ../../scripts/research/audit_account_observations.py --check
       - run: python ../../scripts/research/audit_deep_memory.py --check
+      - run: python ../../scripts/research/audit_followup_report.py
       - run: ruff check ../../scripts/research/audit_deep_memory.py ../../scripts/research/test_deep_memory.py
       - run: python -m unittest discover -s ../../scripts/research -p 'test_*.py'
       - run: ruff check app tests migrations
-      - run: ruff check ../../scripts/export-openapi.py
+      - run: ruff check ../../scripts/export-openapi.py ../../scripts/evaluate-follow-ups.py ../../scripts/research/audit_followup_report.py ../../scripts/research/test_followup_report.py
       - run: python ../../scripts/export-openapi.py && git diff --exit-code ../../docs/openapi.json
       - run: alembic upgrade head && python -m app.seed
         env:
@@ -48,6 +49,13 @@ jobs:
         with:
           name: memory-v3-${{ matrix.database }}
           path: services/api/memory-v3-results.json
+      - run: python ../../scripts/evaluate-follow-ups.py --database "$EVALUATION_DATABASE_URL" --output follow-up-results.json
+        env:
+          EVALUATION_DATABASE_URL: ${{ matrix.database == 'postgres' && 'postgresql+psycopg://elip:ci-only-password@localhost:5432/elip' || 'sqlite:///:memory:' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: follow-ups-${{ matrix.database }}
+          path: services/api/follow-up-results.json
   web:
     runs-on: ubuntu-latest
     steps:

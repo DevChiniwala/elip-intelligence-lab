@@ -6,7 +6,7 @@ from time import perf_counter
 
 from sqlalchemy.orm import Session
 
-from app import applications, matching, memory, memory_evaluations, vocabulary
+from app import applications, introduction_evaluations, matching, memory, memory_evaluations, vocabulary
 from app.agents import CANONICAL, extract_demo
 from app.db import uid
 from app.models import EvaluationResult, EvaluationRun
@@ -171,6 +171,7 @@ def run(session: Session, user_id: str) -> dict:
         "application_transitions": app["status"] == "offer",
     }
     memory_v3 = memory_evaluations.run(session)
+    follow_ups = introduction_evaluations.run(session, audit_user, app["id"])
     sandbox.rollback()
     data = {
         "fixture_version": "synthetic-v1",
@@ -180,6 +181,7 @@ def run(session: Session, user_id: str) -> dict:
         "qrels_count": len(QRELS),
         "extraction": extraction,
         "memory_v3": memory_v3,
+        "follow_ups": follow_ups,
         "systems": systems,
         "reliability_probes": probes,
         "probe_success_rate": sum(probes.values()) / len(probes),

@@ -192,6 +192,29 @@ export function EvaluationPage() {
             </section>
           )}
           <div className="two-column">
+            {d.follow_ups && (
+              <section className="panel">
+                <div className="section-heading">
+                  <h2>Interview continuity</h2>
+                  <Tag>
+                    {d.follow_ups.cases
+                      ? `${d.follow_ups.passed} / ${d.follow_ups.cases} passed`
+                      : "Not executed"}
+                  </Tag>
+                </div>
+                <div className="probe-list">
+                  {Object.entries(d.follow_ups.probes).map(([key, passed]) => (
+                    <div key={key}>
+                      <span>{label(key)}</span>
+                      <Tag>{passed ? "Passed" : "Failed"}</Tag>
+                    </div>
+                  ))}
+                </div>
+                <p className="fine-print">
+                  {d.follow_ups.duration_ms} ms · {d.follow_ups.limitation}
+                </p>
+              </section>
+            )}
             <section className="panel">
               <h2>Executed reliability probes</h2>
               <div className="probe-list">

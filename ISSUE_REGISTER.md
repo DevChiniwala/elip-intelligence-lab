@@ -113,3 +113,17 @@ The earlier isolated-browser 403 remains historical. Normal user sign-in in a de
 - **Impact / possible root cause:** unsupported claims could burden users and mislead employers; unconstrained generation is a hypothesis, not an Elip diagnosis.
 - **Proposal / trade-offs:** source-claim ledger, numeric/entity/qualifier checks, reviewable diff and explicit approval. Numeric equality alone misses semantic inflation.
 - **Regression / success:** protected facts preserved in supplied fixtures and independently adjudicated unsupported-claim rate measured. The lab's structured synthetic checks do not constitute a live resume-tailoring benchmark.
+
+
+## INTRO-05 — Follow-up introduction request fails (user report)
+
+- **Classification / priority:** user-reported, not independently reproduced; proposed P1 high. Separate from the frozen 54-case firsthand audit.
+- **Reported reproduction:** use an opportunity with an earlier interview whose scheduled time has passed; request a follow-up meeting; confirm/save; repeat. The user reports three consecutive saving errors.
+- **Expected:** save a new follow-up request or provide an actionable reason and recovery path. Preserve the earlier meeting. Check for an existing request before retrying.
+- **Reported actual:** repeated generic saving error prevents progress through this workflow. Whether a request was persisted despite the UI error is unknown. The meeting's actual outcome, exact occurrence time and verbatim error were not supplied.
+- **Evidence:** [sanitized user-report record](datasets/research/followup_introduction_report.json). No screenshot or firsthand reproduction is claimed; this report does not add three assessed cases or alter audit failure rates.
+- **User impact:** the reported candidate cannot arrange the next meeting through the affected flow. **Business impact:** potential interruption of candidate–employer connections and support burden; prevalence and revenue effect unmeasured.
+- **Possible root causes:** invalid completed/expired-state transition; a lifetime candidate–role uniqueness rule; stale action targeting the old introduction; generic client error translation; missing distinction between initial and follow-up requests. All are hypotheses, not observed backend defects.
+- **Proposal:** separate meeting and request records, explicit outcomes and transitions, one pending request rather than lifetime uniqueness, idempotent commands and a transactional notification outbox. Reconcile uncertain saves before retrying. Notify only after successful persistence and delivery processing.
+- **Trade-offs:** extra states and reconciliation add engineering/UI complexity. Elapsed time does not prove completion; require outcome confirmation. The independent lab uses a synthetic hiring-team inbox and has no real email/calendar delivery guarantee.
+- **Regression / success:** after exactly one completed interview, save a distinct follow-up; three retries produce one request; delivery retry preserves its ID; acceptance creates one new meeting; previous records survive; every failed operation shows an actionable state. Measure these as synthetic prototype invariants, not Elip pass rates.

@@ -4,6 +4,7 @@ from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     JSON,
     Boolean,
+    CheckConstraint,
     DateTime,
     Float,
     ForeignKey,
@@ -12,6 +13,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -274,3 +276,104 @@ class EvaluationResult(Base):
     run_id: Mapped[str] = mapped_column(ForeignKey("evaluation_runs.id", ondelete="CASCADE"), index=True)
     suite: Mapped[str] = mapped_column(String(80))
     data: Mapped[dict] = mapped_column(JSON)
+
+
+class InterviewMeeting(Base):
+    __tablename__ = "interview_meetings"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('scheduled','completed','cancelled','no_show')", name="ck_meeting_status"
+        ),
+        CheckConstraint("ends_at > starts_at", name="ck_meeting_interval"),
+        Index(
+            "uq_open_meeting",
+            "user_id",
+            "application_id",
+            unique=True,
+            sqlite_where=text("status = 'scheduled'"),
+            postgresql_where=text("status = 'scheduled'"),
+        ),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    application_id: Mapped[str] = mapped_column(ForeignKey("applications.id", ondelete="CASCADE"), index=True)
+    previous_meeting_id: Mapped[str | None] = mapped_column(
+        ForeignKey("interview_meetings.id", ondelete="SET NULL")
+    )
+    starts_at: Mapped[datetime] = mapped_column(DateTime)
+    ends_at: Mapped[datetime] = mapped_column(DateTime)
+    status: Mapped[str] = mapped_column(String(16), default="scheduled")
+    source: Mapped[str] = mapped_column(String(30), default="user_recorded")
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class IntroductionRequest(Base):
+    __tablename__ = "introduction_requests"
+    __table_args__ = (
+        CheckConstraint("status IN ('pending','accepted','declined','cancelled')", name="ck_intro_status"),
+        CheckConstraint(
+            "duration_minutes >= 15 AND duration_minutes <= 120 AND duration_minutes % 15 = 0",
+            name="ck_intro_duration",
+        ),
+        Index(
+            "uq_pending_intro",
+            "user_id",
+            "application_id",
+            unique=True,
+            sqlite_where=text("status = 'pending'"),
+            postgresql_where=text("status = 'pending'"),
+        ),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    application_id: Mapped[str] = mapped_column(ForeignKey("applications.id", ondelete="CASCADE"), index=True)
+    previous_meeting_id: Mapped[str] = mapped_column(ForeignKey("interview_meetings.id", ondelete="CASCADE"))
+    accepted_meeting_id: Mapped[str | None] = mapped_column(
+        ForeignKey("interview_meetings.id", ondelete="SET NULL"), unique=True
+    )
+    proposed_start_at: Mapped[datetime] = mapped_column(DateTime)
+    duration_minutes: Mapped[int] = mapped_column(Integer)
+    message: Mapped[str] = mapped_column(Text, default="")
+    response_reason: Mapped[str | None] = mapped_column(String(1000))
+    status: Mapped[str] = mapped_column(String(16), default="pending")
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class NotificationDelivery(Base):
+    __tablename__ = "notification_deliveries"
+    __table_args__ = (
+        UniqueConstraint("request_id"),
+        CheckConstraint("status IN ('queued','delivered','failed','cancelled')", name="ck_delivery_status"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    request_id: Mapped[str] = mapped_column(ForeignKey("introduction_requests.id", ondelete="CASCADE"))
+    status: Mapped[str] = mapped_column(String(16), default="queued")
+    channel: Mapped[str] = mapped_column(String(20), default="demo_inbox")
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    last_error_code: Mapped[str | None] = mapped_column(String(60))
+    delivered_at: Mapped[datetime | None] = mapped_column(DateTime)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class IntroductionEvent(Base):
+    __tablename__ = "introduction_events"
+    __table_args__ = (UniqueConstraint("user_id", "idempotency_key"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    application_id: Mapped[str] = mapped_column(ForeignKey("applications.id", ondelete="CASCADE"), index=True)
+    request_id: Mapped[str | None] = mapped_column(
+        ForeignKey("introduction_requests.id", ondelete="CASCADE"), index=True
+    )
+    meeting_id: Mapped[str | None] = mapped_column(ForeignKey("interview_meetings.id", ondelete="CASCADE"))
+    event_type: Mapped[str] = mapped_column(String(30))
+    actor: Mapped[str] = mapped_column(String(30))
+    previous_status: Mapped[str | None] = mapped_column(String(16))
+    new_status: Mapped[str] = mapped_column(String(16))
+    version: Mapped[int] = mapped_column(Integer)
+    idempotency_key: Mapped[str] = mapped_column(String(100))
+    payload_hash: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)

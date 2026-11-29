@@ -128,6 +128,8 @@ def test_evaluation_real_metrics_and_no_mutation(client):
     result = response.json()
     assert result["corpus_size"] == 240 and result["extraction"]["cases"] == 12
     assert all(result["reliability_probes"].values())
+    assert result["follow_ups"]["passed"] == result["follow_ups"]["cases"] == 8
+    assert all(result["follow_ups"]["probes"].values())
     assert result["systems"][1]["hard_constraint_violation_rate"] == 0
     assert client.get("/api/v1/preferences").json() == before
     assert client.get(f"/api/v1/evaluations/{result['id']}").status_code == 200

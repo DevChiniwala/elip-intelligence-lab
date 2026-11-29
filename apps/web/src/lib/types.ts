@@ -282,6 +282,65 @@ export type AppDetail = AppRecord & {
   notes: { id: string; text: string; kind: string; created_at: string }[];
   current_assessment: Matches & { message?: string };
 };
+
+export type InterviewMeeting = {
+  id: string;
+  application_id: string;
+  previous_meeting_id: string | null;
+  originating_request_id: string | null;
+  starts_at: string;
+  ends_at: string;
+  status: "scheduled" | "completed" | "cancelled" | "no_show";
+  source: string;
+  version: number;
+  created_at: string;
+  outcome_confirmation_required: boolean;
+};
+export type FollowUpRequest = {
+  id: string;
+  application_id: string;
+  previous_meeting_id: string;
+  accepted_meeting_id: string | null;
+  proposed_start_at: string;
+  duration_minutes: number;
+  message: string;
+  status: "pending" | "accepted" | "declined" | "cancelled";
+  response_reason: string | null;
+  version: number;
+  created_at: string;
+  simulation: true;
+  delivery: {
+    id: string;
+    status: "queued" | "delivered" | "failed" | "cancelled";
+    channel: string;
+    attempts: number;
+    version: number;
+    last_error_code: string | null;
+    delivered_at: string | null;
+  };
+};
+export type FollowUpState = {
+  application_version: number;
+  eligibility: {
+    eligible: boolean;
+    code: string;
+    message: string;
+    previous_meeting_id?: string;
+    meeting_id?: string;
+    request_id?: string;
+  };
+  meetings: InterviewMeeting[];
+  requests: FollowUpRequest[];
+  next_cursor: string | null;
+  events: {
+    id: string;
+    event_type: string;
+    actor: string;
+    previous_status: string | null;
+    new_status: string;
+    created_at: string;
+  }[];
+};
 export type Suggestion = {
   id: string;
   status: string;
@@ -327,6 +386,14 @@ export type Insights = {
   limitation: string;
 };
 export type Evaluation = {
+  follow_ups?: {
+    fixture_version: string;
+    probes: Record<string, boolean>;
+    passed: number;
+    cases: number;
+    duration_ms: number;
+    limitation: string;
+  };
   memory_v3?: {
     catalog_size: number;
     extraction: {

@@ -58,3 +58,10 @@ all owned reviews, not only the recent-list limit. Regenerate the schema with
 New APIs: `GET /memory/items` (optional `valid_at`, `known_at`), `GET /memory/items/{id}/history`, `DELETE /memory/items/{id}?expected_revision=`, `GET /memory/vocabulary?q=&kind=&limit=`, `GET /memory/search?q=&scope=&limit=` and `POST /memory/reindex`. Search scopes are current/history/conversations/all, with at most 50 results. Vocabulary returns up to 500 concepts and a catalog hash. Updates/restorations use the existing preview flow. Export includes all item histories; deletion removes versions and the owned derived index.
 
 Conversation lists/detail accept an owned row ID as `before` and bounded `limit`, returning `next_cursor`. Thread pages use creation order; message pages are selected newest-first and returned chronologically. Ownership of cursor anchors is validated. See [memory design/examples](MEMORY_V3.md) and OpenAPI for complete schemas.
+
+
+## Interview continuity
+
+See [INTRODUCTIONS.md](INTRODUCTIONS.md) and generated OpenAPI for the ten new owned meeting/request/inbox/delivery routes. Requests accept `previous_meeting_id`, an offset-bearing `proposed_start_at`, a duration (15–120 minutes in 15-minute steps), optional message, `expected_application_version` and `idempotency_key`. An exact replay returns the saved entity; changing logical input for the same key returns `idempotency_conflict`. Resolve uncertain saves by operation key before retrying. The first completed interview is sufficient; a past scheduled time requires explicit outcome confirmation.
+
+Meeting updates, cancellation, demo delivery and responses use entity versions and scoped command keys. Request creation saves its event and queued delivery atomically; a subsequent operation delivers to the in-app demo inbox. Acceptance creates a separate meeting. Request delivery status and request decision are independent. Errors preserve `code`, `message`, `retryable`, safe `details` and `request_id` in both transports. All records are included in export and tenant deletion. Non-demo/manual opportunities cannot send simulated introductions.

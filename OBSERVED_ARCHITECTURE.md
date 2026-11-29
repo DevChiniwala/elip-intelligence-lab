@@ -44,3 +44,8 @@ Public assets previously used Next.js-style paths; that is evidence about public
 REA 6.10.1 MCP and CDP observations remain **public-only**. The isolated headless Playwright session received 403; a separate visible installed Chrome profile allowed normal user sign-in. No cookies were transferred, hidden endpoints called or auth controls bypassed. Native Computer Use was used only to close the orphaned owned browser after a tool connection reset, then Playwright reopened the same dedicated profile. Product test evidence came through Playwright. The user's other Chrome window was left untouched.
 
 The [public agent documentation](https://tryelip.ai/agents) and [server card](https://tryelip.ai/.well-known/mcp/server-card.json), accessed Nov 28, document OAuth/Streamable HTTP job, preference and resume capabilities, excluding company contact/application submission. No authenticated MCP protocol test was performed. The [candidate FAQ](https://tryelip.ai/questions) distinguishes partner introductions from public listings; that supports a functional consent boundary, not a microservice diagram.
+
+
+## User-reported follow-up failure: architecture remains unknown
+
+INTRO-05 describes a reported repeated saving error after an earlier interview time had passed. This investigation did not independently inspect that flow or establish whether any request was saved. Request uniqueness, stale client state, transition validation and notification processing remain hypotheses. The separate request/meeting/outbox design belongs to the original lab, not an observation of Elip's internals.

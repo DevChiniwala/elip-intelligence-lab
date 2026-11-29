@@ -26,3 +26,8 @@ Prefer progressive preference provenance and a before/after match preview over a
 The 54-case assessment has 39 passes, four failures, ten inconclusive cases and one unsupported case. Finish canonical requisition resolution, independent relevance/eligibility labels, fresh general-thread isolation, cross-device retention, a new controlled resume-generation pair, full notes/reminder/archive coverage and an ordinary-browser download comparison. No destructive privacy deletion or other-user access belongs in this account audit.
 
 Expand to consented profiles and independently reviewed corpus snapshots before tuning learned weights. Track field retention, false unknowns, constraint compliance, candidate corrections, claim support, preview comprehension and outcome-suggestion acceptance. Interview/offer changes remain observational and confounded. Add model complexity, queues or cross-encoders only after relevance/latency measurements justify them.
+
+
+## Follow-up introduction extension
+
+Add the user-reported INTRO-05 supplement without changing prior firsthand results. Implement independent request/meeting/event/outbox state, outcome confirmation after the first interview, idempotent retry reconciliation, demo delivery and hiring-team responses. Verify both database profiles, transaction rollback, privacy, time conversion, mobile accessibility and the device-local Pages workflow. Publish actual execution receipts; real employer messaging/calendar integrations remain future adapter work.

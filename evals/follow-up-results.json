@@ -1,0 +1,19 @@
+{
+  "fixture_version": "follow-up-v1",
+  "probes": {
+    "past_time_requires_confirmation": true,
+    "follow_up_after_one_interview": true,
+    "three_retries_one_request": true,
+    "queued_notification_not_in_inbox": true,
+    "delivery_retry_preserves_request": true,
+    "acceptance_creates_separate_meeting": true,
+    "previous_interview_preserved": true,
+    "memory_and_dislike_unchanged": true
+  },
+  "passed": 8,
+  "cases": 8,
+  "duration_ms": 68.03,
+  "evidence_class": "executed_synthetic_fixture",
+  "limitation": "Domain commands in a rolled-back savepoint; no real employer, notification delivery provider or Elip account is tested.",
+  "database": "sqlite"
+}

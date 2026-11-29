@@ -40,3 +40,10 @@ One labelled manual test opportunity exercised seven stage changes, valid/invali
 ## Engineering priorities
 
 **Proposals:** preserve inactive dependent preferences or explicitly explain resets; give chat filtering the same normalized field evidence as the job detail; validate measurement scope as well as numbers in resume rewrites; investigate browser export failures with an ordinary supported-browser comparison. Then expose preference provenance and a before/after match preview progressively. These recommendations extend already observed strengths rather than assuming Elip lacks memory, tracking or review controls. [Original implementation](PROPOSED_ARCHITECTURE.md).
+
+
+## Follow-up introductions: user-reported supplement
+
+The user supplied INTRO-05: three generic saving errors when requesting another meeting after a previous interview time had passed. It directly concerns candidate–employer continuity, but was not independently reproduced in this investigation. Exact error text, actual meeting outcome, occurrence time and backend save status remain unknown. The 54-case audit totals stay unchanged. [Issue details](ISSUE_REGISTER.md#intro-05--follow-up-introduction-request-fails-user-report).
+
+The independent lab demonstrates a follow-up after one confirmed interview, preserving meetings and separating saved requests from notification delivery. A passed time prompts outcome confirmation. Idempotency and status reconciliation address retries whose UI response may be misleading. [Implementation design](docs/INTRODUCTIONS.md). This does not diagnose Elip's private implementation.

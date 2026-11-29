@@ -7,6 +7,8 @@
 
 An open-source proof of concept for temporal career memory, match impact previews, application tracking and consent-based feedback learning. Every significant action uses a real FastAPI backend and persisted relational state. No paid API key is needed.
 
+**Follow-ups after the first interview:** confirm or record the earlier interview, save a separate follow-up request, recover an uncertain save, retry notification delivery, and accept/decline through a labelled demo hiring-team inbox. Acceptance creates another meeting while preserving history. No real employer is contacted. [Workflow, API and transaction design](docs/INTRODUCTIONS.md). The motivating `INTRO-05` audit entry is **user-reported**, with unverified backend hypotheses; the earlier firsthand audit totals stay unchanged.
+
 **Memory v3:** 467 curated concepts across 40 role families, 840 synthetic jobs, versioned projects/experience/learning/goals, explicit add/remove/replace updates, and targeted recall with source citations across conversations. Career items and preferences use one atomic Match Impact Preview. [Memory design, walkthrough and limits](docs/MEMORY_V3.md) · [Executed evaluation](evals/memory-v3-results.json).
 
 **New: a memory-centered conversation and review workspace.** [Career Chat](https://devchiniwala.github.io/elip-intelligence-lab/chat/) makes lasting drafts, one-search filters and structured recall explicit. [Resume Review](https://devchiniwala.github.io/elip-intelligence-lab/resume/) adds per-change decisions and reviewed Markdown export using clearly labelled synthetic facts. Job details expose the normalized evidence used by matching. These are original implementations informed by the audit, not a copy of Elip's private architecture. [Design and contracts](docs/PRODUCT_V2.md).
@@ -37,6 +39,7 @@ The lab connects two inspectable loops: **preference → preview → explicit up
 | Career Memory | Temporal preferences plus projects, experience, skills, education, achievements, goals, context and avoidances. Alias-aware vocabulary suggestions, targeted current/history/conversation recall, provenance, correction, retirement, deletion and restoration through preview. Learning never becomes an experienced qualification automatically. |
 | Match Impact Preview | Real before/after rankings, new eligibility, exclusions, rank/score changes and reasons. Both calculations share a corpus, clock, retrieval orders and configuration. Previewing leaves active state unchanged; stale commits fail. |
 | Matching | 840 reproducible jobs with 40 role titles; original 240 IDs preserved. Deterministic hard constraints, unknown-evidence separation, lexical/dense retrieval, RRF and documented personal reranking. Explanations cite actual profile, preference, career-item and job fields. |
+| Interview continuity | Follow-up requests after one confirmed interview; separate meeting/request/event/outbox records, idempotent saves, status reconciliation, delivery retry and synthetic hiring-team responses. |
 | Applications | Eight-stage Kanban and table, save/manual entry, notes, interview rounds, resume/deadline/follow-up metadata, archive, corrections and atomic event history. Optimistic changes roll back on server failure. |
 | Resume Review | Synthetic facts only: target-role framing, grouping existing skills and scope-preserving benchmark phrasing. Apply or keep each change, resume after reload and export reviewed Markdown. Guards do not claim general prose factuality. |
 | Outcome learning | Three distinct candidate frontend declines generate a traceable soft-preference suggestion. Review, edit, ignore, suppress or preview/confirm it. Employer rejection does not count. |
@@ -179,6 +182,10 @@ The historical v1 SQLite-profile evaluation over 240 jobs, **one query** and **1
 
 Scripted category extraction precision/recall were 1.0 over 12 cases. These small synthetic results do **not** establish general language reliability, real-world ranking improvement or hiring lift. The full measured artifact is [evals/latest.json](evals/latest.json); [EVALUATION.md](EVALUATION.md) defines methodology and limitations.
 
+## Follow-up walkthrough
+
+Load the canonical demo in Settings, open the Interviewing Applied AI application in the tracker, **Mark completed**, then **Request follow-up**. Optional Demo delivery controls exercise a saved request with a failed notification; **Retry delivery** preserves that request. The inline/global demo hiring-team inbox can accept the proposed time and create the next meeting. Reload preserves both rounds. [Actual running UI](docs/screenshots/follow-up.png) · [Executed synthetic probes](evals/follow-up-results.json).
+
 ## Validate and reproduce
 
 ```sh
@@ -186,6 +193,7 @@ cd services/api
 ruff check app tests migrations
 pytest --cov=app --cov-report=term-missing --cov-report=xml --cov-fail-under=80
 python ../../scripts/evaluate.py
+python ../../scripts/evaluate-follow-ups.py
 python ../../scripts/evaluate-memory.py --scale
 python ../../scripts/export-dataset.py
 cd ../../apps/web

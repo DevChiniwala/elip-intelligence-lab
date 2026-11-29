@@ -36,6 +36,7 @@ import {
   Evidence,
 } from "./common";
 import { stages, reasons } from "./constants";
+import { DemoHiringInbox, FollowUpPanel } from "./follow-ups";
 
 export function Tracker() {
   const client = useQueryClient(),
@@ -46,6 +47,7 @@ export function Tracker() {
     [archived, setArchived] = useState(false),
     [selected, setSelected] = useState<string | null>(null),
     [manual, setManual] = useState(false),
+    [inbox, setInbox] = useState(false),
     [rejection, setRejection] = useState<{
       app: AppRecord;
       status: string;
@@ -138,10 +140,15 @@ export function Tracker() {
           <h1>Your next move, in motion.</h1>
           <p>A thoughtful pipeline. A complete history. A learning loop.</p>
         </div>
-        <Button onClick={() => setManual(true)}>
-          <Plus size={15} />
-          Add opportunity
-        </Button>
+        <div className="row gap">
+          <Button variant="outline" onClick={() => setInbox(true)}>
+            Demo hiring-team inbox
+          </Button>
+          <Button onClick={() => setManual(true)}>
+            <Plus size={15} />
+            Add opportunity
+          </Button>
+        </div>
       </div>
       <div className="tracker-toolbar">
         <div className="input-search">
@@ -323,6 +330,15 @@ export function Tracker() {
             }
           />
         )}
+      </Modal>
+      <Modal
+        open={inbox}
+        onClose={() => setInbox(false)}
+        title="Demo hiring-team inbox"
+        description="A synthetic two-sided workflow. No real employer is contacted."
+        wide
+      >
+        <DemoHiringInbox />
       </Modal>
     </>
   );
@@ -614,6 +630,7 @@ export function ApplicationDrawer({
           </Button>
         </div>
       </details>
+      <FollowUpPanel key={id} applicationId={id} />
       <form
         className="form-stack detail-form"
         key={`${id}-${app.version}`}

@@ -1,4 +1,9 @@
-type Reply = { status: number; data: { error?: { message?: string } } };
+import {
+  type ApiFailure,
+  clearFollowUpDrafts,
+  responseError,
+} from "./api-error";
+type Reply = { status: number; data: ApiFailure };
 type Pending = {
   resolve: (value: Reply) => void;
   reject: (error: Error) => void;
@@ -87,9 +92,15 @@ export async function browserApi<T>(
     });
   });
   if (result.status >= 400)
-    throw new Error(
-      result.data?.error?.message ??
-        `Local operation returned ${result.status}.`,
+    throw responseError(
+      result.status,
+      result.data,
+      `Local operation returned ${result.status}.`,
     );
+  if (
+    (path === "/data" && method === "DELETE") ||
+    ["/demo/reset", "/demo/canonical"].includes(path)
+  )
+    clearFollowUpDrafts();
   return result.data as T;
 }
