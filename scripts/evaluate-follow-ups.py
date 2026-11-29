@@ -10,11 +10,12 @@ sys.path.insert(0, str(ROOT / "services/api"))
 
 
 def main():
+    from sqlalchemy.orm import Session
+
     from app import applications, introduction_evaluations
     from app.db import Base, make_engine, uid
     from app.schemas import ApplicationInput, TransitionInput
     from app.seed import seed
-    from sqlalchemy.orm import Session
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--database", default="sqlite:///:memory:")
