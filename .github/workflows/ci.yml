@@ -41,6 +41,13 @@ jobs:
         with:
           name: coverage-${{ matrix.database }}
           path: services/api/coverage.xml
+      - run: python ../../scripts/evaluate-memory.py --scale --database "$EVALUATION_DATABASE_URL" --output memory-v3-results.json
+        env:
+          EVALUATION_DATABASE_URL: ${{ matrix.database == 'postgres' && 'postgresql+psycopg://elip:ci-only-password@localhost:5432/elip' || 'sqlite:///:memory:' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: memory-v3-${{ matrix.database }}
+          path: services/api/memory-v3-results.json
   web:
     runs-on: ubuntu-latest
     steps:

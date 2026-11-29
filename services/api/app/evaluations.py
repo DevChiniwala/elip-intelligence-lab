@@ -6,7 +6,7 @@ from time import perf_counter
 
 from sqlalchemy.orm import Session
 
-from app import applications, matching, memory
+from app import applications, matching, memory, memory_evaluations, vocabulary
 from app.agents import CANONICAL, extract_demo
 from app.db import uid
 from app.models import EvaluationResult, EvaluationRun
@@ -52,8 +52,11 @@ def evidence_supported(evidence: dict, job: dict, prefs: list[dict], profile: di
         skill = reference.removeprefix("profile:skills:")
         return (
             skill in profile["skills"]
-            and skill in job["required_skills"]
-            and evidence["claim"] == f"Shared skill: {skill}"
+            and any(
+                vocabulary.equivalent_overlap(skill, required)
+                and evidence["claim"] == f"Shared skill: {required}"
+                for required in job["required_skills"]
+            )
             and evidence["job_reference"] == f"job:{job['id']}:required_skills"
         )
     pref = next((p for p in prefs if reference == f"preference:{p.get('id', p['category'])}"), None)
@@ -102,6 +105,9 @@ def run(session: Session, user_id: str) -> dict:
     preferences = memory.apply(session, audit_user, extract_demo(CANONICAL).preferences, 0)
     retrieval_start = perf_counter()
     jobs, _, retrieved = matching.inputs(session, audit_user, "Applied AI agent infrastructure python")
+    # Keep the original qrels denominator fixed when the interactive corpus grows.
+    jobs = [job for job in jobs if job["id"].startswith("syn-") and not job["id"].startswith("syn-v3-")]
+    retrieved = matching.native_retrieval(session, "Applied AI agent infrastructure python", jobs)
     retrieval_ms = (perf_counter() - retrieval_start) * 1000
     systems = []
     # Freshness must not drift when a reviewer repeats the fixture on a later date.
@@ -164,6 +170,7 @@ def run(session: Session, user_id: str) -> dict:
         "temporal_history": len(hist) == 2,
         "application_transitions": app["status"] == "offer",
     }
+    memory_v3 = memory_evaluations.run(session)
     sandbox.rollback()
     data = {
         "fixture_version": "synthetic-v1",
@@ -172,6 +179,7 @@ def run(session: Session, user_id: str) -> dict:
         "query_count": 1,
         "qrels_count": len(QRELS),
         "extraction": extraction,
+        "memory_v3": memory_v3,
         "systems": systems,
         "reliability_probes": probes,
         "probe_success_rate": sum(probes.values()) / len(probes),

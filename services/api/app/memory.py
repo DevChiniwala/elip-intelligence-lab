@@ -53,7 +53,13 @@ def active(
     valid, known = naive(valid_at) if valid_at else now(), naive(known_at) if known_at else now()
     records = session.scalars(
         select(PreferenceVersion)
-        .where(PreferenceVersion.user_id == user_id, PreferenceVersion.recorded_at <= known)
+        .where(
+            PreferenceVersion.user_id == user_id,
+            PreferenceVersion.recorded_at <= known,
+            (PreferenceVersion.superseded_at.is_(None) | (PreferenceVersion.superseded_at > known)),
+            PreferenceVersion.valid_from <= valid,
+            (PreferenceVersion.valid_to.is_(None) | (PreferenceVersion.valid_to > valid)),
+        )
         .order_by(PreferenceVersion.version.desc())
     ).all()
     # First select the transaction-time version; an expired replacement never revives its predecessor.
@@ -66,7 +72,7 @@ def active(
     return [
         serialize(session, v)
         for v in current.values()
-        if v.valid_from <= valid and (v.valid_to is None or v.valid_to > valid)
+        if v.value and v.valid_from <= valid and (v.valid_to is None or v.valid_to > valid)
     ]
 
 
@@ -82,6 +88,21 @@ def history(session: Session, user_id: str, preference_id: str) -> list[dict]:
     ]
 
 
+def materialize(old: dict | None, change: PreferenceInput) -> dict:
+    data = change.model_dump(mode="json")
+    if change.operation != "replace" and old:
+        data["valid_to"] = data["valid_to"] or old.get("valid_to")
+        data["value"] = (
+            list(dict.fromkeys([*old["value"], *change.value]))
+            if change.operation == "add"
+            else [v for v in old["value"] if v not in change.value]
+        )
+        data["constraint_type"] = old["constraint_type"]
+    elif change.operation == "remove":
+        data["value"] = []
+    return data
+
+
 def resolve(current: list[dict], changes: list[PreferenceInput]) -> list[dict]:
     result = {p["category"]: p for p in current}
     if len({p.category for p in changes}) != len(changes):
@@ -93,7 +114,7 @@ def resolve(current: list[dict], changes: list[PreferenceInput]) -> list[dict]:
                 409, "explicit_precedence", "An inferred preference cannot replace an explicit preference."
             )
         result[change.category] = {
-            **change.model_dump(mode="json"),
+            **materialize(old, change),
             "id": old["id"] if old else f"proposed:{change.category}",
             "version": old["version"] + 1 if old else 1,
         }
@@ -101,19 +122,24 @@ def resolve(current: list[dict], changes: list[PreferenceInput]) -> list[dict]:
     return [
         p
         for p in result.values()
-        if (not p.get("valid_from") or naive(datetime.fromisoformat(p["valid_from"])) <= clock)
+        if p["value"]
+        and (not p.get("valid_from") or naive(datetime.fromisoformat(p["valid_from"])) <= clock)
         and (not p.get("valid_to") or naive(datetime.fromisoformat(p["valid_to"])) > clock)
     ]
 
 
 def apply(session: Session, user_id: str, changes: list[PreferenceInput], expected: int) -> list[dict]:
-    resolve(active(session, user_id), changes)
+    current = active(session, user_id)
+    resolve(current, changes)
     guard(session, user_id, expected)
     latest = session.scalar(
         select(func.max(PreferenceVersion.recorded_at)).where(PreferenceVersion.user_id == user_id)
     )
     stamp = max(now(), latest + timedelta(microseconds=1)) if latest else now()
     for change in changes:
+        materialized = materialize(
+            next((p for p in current if p["category"] == change.category), None), change
+        )
         pref = session.scalar(
             select(Preference).where(Preference.user_id == user_id, Preference.category == change.category)
         )
@@ -137,15 +163,18 @@ def apply(session: Session, user_id: str, changes: list[PreferenceInput], expect
             preference_id=pref.id,
             user_id=user_id,
             category=change.category,
-            value=change.value,
-            constraint_type=change.constraint_type,
+            value=materialized["value"],
+            constraint_type=materialized["constraint_type"],
             confidence=change.confidence,
             source_type=change.source_type,
             valid_from=naive(change.valid_from) if change.valid_from else stamp,
-            valid_to=naive(change.valid_to) if change.valid_to else None,
+            valid_to=naive(datetime.fromisoformat(materialized["valid_to"]))
+            if materialized["valid_to"]
+            else None,
             recorded_at=stamp,
             version=old.version + 1 if old else 1,
             supersedes_id=old.id if old else None,
+            status="active" if materialized["value"] else "retracted",
         )
         if version.valid_to and version.valid_to <= version.valid_from:
             raise DomainError(422, "invalid_validity", "The expiration must follow the start time.")
@@ -165,7 +194,15 @@ def apply(session: Session, user_id: str, changes: list[PreferenceInput], expect
 
 def redact_derived(session: Session, user_id: str):
     """Erase copied personal values, not merely deactivate their authority."""
-    from app.models import Application, EvaluationRun, MatchRun, ResumeReview, Suggestion
+    from app.models import (
+        Application,
+        CareerItemVersion,
+        EvaluationRun,
+        MatchRun,
+        MemoryDocument,
+        ResumeReview,
+        Suggestion,
+    )
 
     for row in session.scalars(select(MatchRun).where(MatchRun.user_id == user_id)):
         row.metadata_json = {"privacy_redacted": True}
@@ -189,6 +226,9 @@ def redact_derived(session: Session, user_id: str):
         row.proposal, row.status = {}, "redacted"
     session.execute(delete(EvaluationRun).where(EvaluationRun.user_id == user_id))
     session.execute(delete(ResumeReview).where(ResumeReview.user_id == user_id))
+    session.execute(delete(MemoryDocument).where(MemoryDocument.user_id == user_id))
+    for row in session.scalars(select(CareerItemVersion).where(CareerItemVersion.user_id == user_id)):
+        row.data = {**row.data, "source_text": "[source removed by privacy request]", "provenance": []}
 
 
 def remove(session: Session, user_id: str, preference_id: str, expected: int):

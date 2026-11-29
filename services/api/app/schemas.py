@@ -33,10 +33,21 @@ class PreferenceInput(Input):
     source_reference: str | None = Field(default=None, max_length=100)
     valid_from: datetime | None = None
     valid_to: datetime | None = None
+    operation: Literal["replace", "add", "remove"] = "replace"
 
     @model_validator(mode="after")
     def validate_preference(self):
+        from app.vocabulary import normalize
+
         self.value = list(dict.fromkeys(v.strip().lower() for v in self.value))
+        kind = {
+            "work_location": "location",
+            "preferred_roles": "role",
+            "technical_interests": "skill",
+            "responsibilities": "responsibility",
+        }.get(self.category)
+        if kind:
+            self.value = list(dict.fromkeys(normalize(v, kind) for v in self.value))
         if any(not v or len(v) > 150 for v in self.value):
             raise ValueError("Preference values must contain 1–150 characters.")
         if self.source_type == "inferred" and self.constraint_type == "hard":
@@ -63,6 +74,8 @@ class Extraction(Input):
     preferences: list[PreferenceInput] = Field(default_factory=list, max_length=15)
     clarification: str | None = None
     mode: str = "deterministic_demo"
+    items: list["CareerItemInput"] = Field(default_factory=list, max_length=20)
+    issues: list[str] = Field(default_factory=list, max_length=20)
 
 
 class SearchExclusion(Input):
@@ -104,6 +117,7 @@ class ConversationTurnInput(Input):
     scope: Literal["remember", "search", "recall"]
     expected_revision: int | None = Field(default=None, ge=0)
     context: SearchContext = Field(default_factory=SearchContext)
+    recall_scope: Literal["current", "history", "conversations", "all"] = "current"
 
     @model_validator(mode="after")
     def scope_contract(self):
@@ -128,9 +142,61 @@ class ResumeDecisionInput(Input):
     expected_version: int = Field(ge=1)
 
 
-class PreviewInput(MemoryChange):
+class CareerItemInput(Input):
+    id: str | None = None
+    kind: Literal[
+        "skill", "project", "experience", "achievement", "education", "goal", "context", "avoidance"
+    ]
+    title: str = Field(min_length=1, max_length=150)
+    text: str = Field(min_length=1, max_length=4000)
+    terms: list[str] = Field(default_factory=list, max_length=30)
+    claim_type: Literal["experienced", "learning", "interest", "aspiration", "context"] = "context"
+    constraint_type: Literal["hard", "soft"] = "soft"
+    target: Literal["role", "skill", "industry", "keyword"] = "keyword"
+    source_type: Literal["explicit_statement", "inferred", "user_confirmed"] = "explicit_statement"
+    source_text: str = Field(min_length=1, max_length=4000)
+    source_reference: str | None = Field(default=None, max_length=100)
+    valid_from: datetime | None = None
+    valid_to: datetime | None = None
+    operation: Literal["create", "update", "retract"] = "create"
+
+    @model_validator(mode="after")
+    def item_rules(self):
+        if not self.title.strip() or not self.text.strip():
+            raise ValueError("A memory item needs meaningful text and title.")
+        if self.operation != "create" and not self.id:
+            raise ValueError("Updates and retractions require an item ID.")
+        if self.source_type == "inferred" and (
+            self.constraint_type == "hard" or self.claim_type == "experienced"
+        ):
+            raise ValueError("Inferences cannot create hard constraints or experienced skills.")
+        if self.kind != "avoidance" and self.constraint_type == "hard":
+            raise ValueError("Only explicit avoidances can be hard career items.")
+        if self.kind == "avoidance" and not self.terms:
+            raise ValueError("An avoidance needs at least one target term.")
+        if self.valid_from and self.valid_to and self.valid_to <= self.valid_from:
+            raise ValueError("Expiration must follow start time.")
+        self.terms = list(dict.fromkeys(t.strip().lower() for t in self.terms if t.strip()))
+        if any(len(t) > 150 for t in self.terms):
+            raise ValueError("Terms support at most 150 characters.")
+        return self
+
+
+class PreviewInput(Input):
+    changes: list[PreferenceInput] = Field(default_factory=list, max_length=15)
+    item_operations: list[CareerItemInput] = Field(default_factory=list, max_length=20)
+    expected_revision: int = Field(ge=0)
     query: str = Field(default="Applied AI agent infrastructure python", max_length=500)
     suggestion_id: str | None = None
+
+    @model_validator(mode="after")
+    def has_changes(self):
+        if not self.changes and not self.item_operations:
+            raise ValueError("Provide a preference or career item change.")
+        return self
+
+
+Extraction.model_rebuild()
 
 
 class RevisionInput(Input):

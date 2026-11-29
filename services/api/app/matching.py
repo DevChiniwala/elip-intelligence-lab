@@ -6,12 +6,12 @@ from time import perf_counter
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app import memory
+from app import career_memory, memory, vocabulary
 from app.config import settings
-from app.db import now, owned
+from app.db import naive, now, owned
 from app.errors import DomainError
 from app.models import Job, JobEmbedding, MatchExplanation, MatchResult, MatchRun, Profile, Suggestion
-from app.schemas import PreferenceInput, PreviewInput, SearchContext
+from app.schemas import CareerItemInput, PreferenceInput, PreviewInput, SearchContext
 from app.seed import MODEL_ID, embed, tokens
 
 WEIGHTS = {
@@ -22,13 +22,16 @@ WEIGHTS = {
     "job_freshness": 0.10,
 }
 CONFIG = {
-    "version": "heuristic-v1",
+    "version": "heuristic-v3",
     "weights": WEIGHTS,
     "rrf_k": 60,
     "rrf_weight": 0.15,
     "embedding_model": MODEL_ID,
     "negative_term_penalty": 0.05,
     "negative_term_penalty_cap": 0.15,
+    "career_context_intent_bonus": 0.2,
+    "durable_avoidance_penalty": 0.05,
+    "durable_avoidance_penalty_cap": 0.15,
 }
 
 
@@ -38,6 +41,20 @@ def fingerprint(value) -> str:
 
 def job_text(job: dict) -> str:
     return " ".join([job["title"], job["description"], *job["required_skills"], job.get("focus", "")])
+
+
+def negative_hit(term: str, text: str, kind: str = "keyword") -> bool:
+    if kind in {"role", "skill", "industry"}:
+        return vocabulary.equivalent_overlap(term, text, kind)
+    exact_concepts = {
+        c["id"]
+        for c in vocabulary.find(term, contextual=False)
+        if term.lower() in [alias.lower() for alias in c["aliases"]]
+    }
+    if exact_concepts:
+        return bool(exact_concepts & {c["id"] for c in vocabulary.find(text, contextual=False)})
+    required = vocabulary.query_terms(term)
+    return bool(required) and required <= vocabulary.terms(text)
 
 
 def constraints(job: dict, prefs: list[dict]) -> tuple[list[dict], list[str]]:
@@ -52,10 +69,9 @@ def constraints(job: dict, prefs: list[dict]) -> tuple[list[dict], list[str]]:
         if cat == "work_location":
             actual = {"work_mode": job.get("work_mode"), "location": job.get("location")}
             satisfied = (
-                job.get("work_mode") == "remote"
-                and "remote" in values
+                job.get("work_mode") in values
                 or job.get("location") is not None
-                and job["location"] in values
+                and vocabulary.normalize(job["location"], "location") in values
             )
             if not satisfied and (job.get("work_mode") is None or job.get("location") is None):
                 actual = None
@@ -67,7 +83,21 @@ def constraints(job: dict, prefs: list[dict]) -> tuple[list[dict], list[str]]:
             satisfied = actual is not None and job.get("currency") == "INR" and actual >= int(values[0])
         elif cat == "preferred_roles":
             actual = job["title"]
-            satisfied = any(v in actual.lower() for v in values)
+            satisfied = any(vocabulary.equivalent_overlap(v, actual, "role") for v in values)
+        elif cat == "technical_interests":
+            actual = job.get("required_skills")
+            satisfied = actual is not None and any(
+                vocabulary.equivalent_overlap(v, skill) for v in values for skill in actual
+            )
+        elif cat == "excluded_term":
+            field = {"role": "title", "skill": "required_skills", "industry": "industry"}.get(
+                pref.get("target")
+            )
+            actual = job.get(field) if field else job_text(job)
+            candidate = " ".join(actual) if isinstance(actual, list) else actual
+            satisfied = candidate is not None and not any(
+                negative_hit(v, candidate, pref.get("target", "keyword")) for v in values
+            )
         elif cat == "work_authorization" and "sponsorship" in values:
             actual = job.get("visa_sponsorship")
             satisfied = actual is True
@@ -105,16 +135,18 @@ def retrieval(jobs: list[dict], query: str) -> dict:
 
 
 def native_retrieval(session: Session, query: str, jobs: list[dict]) -> dict:
+    query = vocabulary.expand(query)
     if session.bind.dialect.name != "postgresql":
         return retrieval(jobs, query)
     expression = func.to_tsvector("english", Job.search_text)
     rank = func.ts_rank_cd(expression, func.plainto_tsquery("english", query))
-    lexical = list(session.scalars(select(Job.id).order_by(rank.desc(), Job.id)))
+    ids = [job["id"] for job in jobs]
+    lexical = list(session.scalars(select(Job.id).where(Job.id.in_(ids)).order_by(rank.desc(), Job.id)))
     dense = list(
         session.scalars(
-            select(JobEmbedding.job_id).order_by(
-                JobEmbedding.embedding.cosine_distance(embed(query)), JobEmbedding.job_id
-            )
+            select(JobEmbedding.job_id)
+            .where(JobEmbedding.job_id.in_(ids))
+            .order_by(JobEmbedding.embedding.cosine_distance(embed(query)), JobEmbedding.job_id)
         )
     )
     return {"lexical": lexical, "dense": dense, "backend": "postgresql_fts_pgvector"}
@@ -164,8 +196,14 @@ def rank(
                 else excluded
             ).append(item)
             continue
-        shared = sorted(set(profile["skills"]) & set(job["required_skills"]))
-        missing = sorted(set(job["required_skills"]) - set(profile["skills"]))
+        shared = sorted(
+            {
+                s
+                for s in job["required_skills"]
+                if any(vocabulary.equivalent_overlap(s, p) for p in profile["skills"])
+            }
+        )
+        missing = sorted(set(job["required_skills"]) - set(shared))
         skill = len(shared) / max(1, len(job["required_skills"]))
         intent_prefs = [
             p
@@ -175,6 +213,13 @@ def rank(
         intent = sum(any(v in job_text(job).lower() for v in p["value"]) for p in intent_prefs) / max(
             1, len(intent_prefs)
         )
+        memory_hits = [
+            term
+            for term in profile.get("_intent_sources", {})
+            if negative_hit(term, job_text(job), "keyword")
+        ]
+        if memory_hits:
+            intent = min(1, intent + config["career_context_intent_bonus"])
         soft = [p for p in prefs if p["constraint_type"] == "soft"]
         compatible = []
         for p in soft:
@@ -229,6 +274,24 @@ def rank(
         )
         if mode != "lexical":
             score = max(0, score - deduction)
+        durable_avoidances = [
+            item
+            for item in profile.get("_memory_items", [])
+            if item["kind"] == "avoidance"
+            and item["constraint_type"] == "soft"
+            and any(
+                negative_hit(term, job_text(job), item.get("target", "keyword")) for term in item["terms"]
+            )
+        ]
+        durable_penalty = (
+            min(
+                config["durable_avoidance_penalty_cap"],
+                config["durable_avoidance_penalty"] * len(durable_avoidances),
+            )
+            if mode == "proposed"
+            else 0
+        )
+        score = max(0, score - durable_penalty)
         uncertainties = [
             f"{label} is not published."
             for key, label in [
@@ -241,11 +304,13 @@ def rank(
         ]
         evidence = [
             {
-                "reference": f"profile:skills:{s}",
+                "reference": f"profile:skills:{source_skill}",
                 "job_reference": f"job:{job['id']}:required_skills",
                 "claim": f"Shared skill: {s}",
             }
             for s in shared
+            for source_skill in profile.get("_base_skills", profile["skills"])
+            if vocabulary.equivalent_overlap(source_skill, s)
         ]
         evidence += [
             {
@@ -256,6 +321,27 @@ def rank(
             for p in intent_prefs
             for v in p["value"]
             if v in job_text(job).lower()
+        ]
+        memory_evidence = [
+            {
+                "reference": f"memory:{source['id']}",
+                "job_reference": f"job:{job['id']}:required_skills",
+                "claim": f"Self-reported experience: {term}",
+                "source_text": source["source_text"],
+            }
+            for term, sources in profile.get("_skill_sources", {}).items()
+            if any(vocabulary.equivalent_overlap(term, s) for s in shared)
+            for source in sources[:1]
+        ]
+        memory_evidence += [
+            {
+                "reference": f"memory:{source['id']}",
+                "job_reference": f"job:{job['id']}:description",
+                "claim": f"Related career context: {term} (not a qualification claim)",
+                "source_text": source["source_text"],
+            }
+            for term in memory_hits
+            for source in profile["_intent_sources"][term][:1]
         ]
         eligible.append(
             {
@@ -270,6 +356,11 @@ def rank(
                     "uncertainties": uncertainties,
                     "method": "deterministic_grounded",
                     "score_label": "Heuristic compatibility; not hiring probability",
+                    "memory_evidence": memory_evidence[:10],
+                    "memory_adjustments": {
+                        "avoidance_ids": [item["id"] for item in durable_avoidances],
+                        "deduction_points": round(durable_penalty * 100, 2),
+                    },
                     "search_context_adjustments": {
                         "scope": "this_search_only",
                         "matched_negative_terms": soft_negatives,
@@ -295,7 +386,9 @@ def rank(
 
 def inputs(session: Session, user_id: str, query: str):
     jobs = [j.data for j in session.scalars(select(Job).order_by(Job.id))]
-    profile = session.get(Profile, user_id).data
+    profile = career_memory.profile_context(
+        session.get(Profile, user_id).data, career_memory.active(session, user_id)
+    )
     retrieved = native_retrieval(session, query, jobs)
     retrieved["embedding_hash"] = fingerprint(
         [
@@ -314,7 +407,14 @@ def search(
     retrieval_ms = (perf_counter() - started) * 1000
     prefs = memory.active(session, user_id)
     context = context or SearchContext()
-    result = rank(jobs, prefs, profile, query, retrieved, search_context=context)
+    result = rank(
+        jobs,
+        [*prefs, *career_memory.constraints(profile["_memory_items"])],
+        profile,
+        query,
+        retrieved,
+        search_context=context,
+    )
     run = MatchRun(
         user_id=user_id,
         kind="search",
@@ -323,6 +423,8 @@ def search(
             "config": CONFIG,
             "corpus_hash": fingerprint(jobs),
             "preferences": prefs,
+            "career_items": profile["_memory_items"],
+            "catalog_hash": vocabulary.identity(),
             "profile": profile,
             "query": query,
             "retrieval_ms": round(retrieval_ms, 2),
@@ -346,6 +448,7 @@ def search(
         "retrieval_ms": round(retrieval_ms, 2),
         "search_context": context.model_dump(mode="json"),
         "context_scope": "this_search_only",
+        "corpus_size": len(jobs),
     }
 
 
@@ -355,17 +458,34 @@ def preview(session: Session, user_id: str, request: PreviewInput) -> dict:
     jobs, profile, retrieved = inputs(session, user_id, request.query)
     current = memory.active(session, user_id)
     proposed = memory.resolve(current, request.changes)
+    current_items = career_memory.active(session, user_id)
+    proposed_items = career_memory.resolve(session, user_id, current_items, request.item_operations)
     if request.suggestion_id:
         suggestion = owned(session, Suggestion, request.suggestion_id, user_id)
         if suggestion.status != "pending":
             raise DomainError(409, "suggestion_closed", "This suggestion is no longer pending.")
-        if any(p.constraint_type == "hard" for p in request.changes):
+        if any(p.constraint_type == "hard" for p in request.changes) or request.item_operations:
             raise DomainError(
                 422, "feedback_soft_only", "Feedback suggestions may only create soft preferences."
             )
     stamp = now()
-    before = rank(jobs, current, profile, request.query, retrieved, clock=stamp)
-    after = rank(jobs, proposed, profile, request.query, retrieved, clock=stamp)
+    before = rank(
+        jobs,
+        [*current, *career_memory.constraints(current_items)],
+        profile,
+        request.query,
+        retrieved,
+        clock=stamp,
+    )
+    base_profile = session.get(Profile, user_id).data
+    after = rank(
+        jobs,
+        [*proposed, *career_memory.constraints(proposed_items)],
+        career_memory.profile_context(base_profile, proposed_items),
+        request.query,
+        retrieved,
+        clock=stamp,
+    )
     old = {i["job"]["id"]: i for i in before["results"]}
     new = {i["job"]["id"]: i for i in after["results"]}
     changes = [
@@ -401,6 +521,9 @@ def preview(session: Session, user_id: str, request: PreviewInput) -> dict:
         "retrieved": retrieved,
         "config": CONFIG,
         "current_preferences": current,
+        "catalog_hash": vocabulary.identity(),
+        "current_items": current_items,
+        "proposed_items": proposed_items,
         "proposed_preferences": proposed,
         "before": before,
         "after": after,
@@ -425,6 +548,9 @@ def preview_view(run: MatchRun) -> dict:
         "changes": data["changes"],
         "summary": data["summary"],
         "current_preferences": data["current_preferences"],
+        "current_items": data["current_items"],
+        "proposed_items": data["proposed_items"],
+        "catalog_hash": data["catalog_hash"],
         "proposed_preferences": data["proposed_preferences"],
         "config": data["config"],
         "corpus_hash": data["corpus_hash"],
@@ -437,6 +563,10 @@ def commit(session: Session, user_id: str, preview_id: str) -> dict:
     if run.kind != "preview" or run.status != "ready":
         raise DomainError(409, "preview_closed", "This preview cannot be committed.")
     data = run.metadata_json
+    if data.get("catalog_hash") != vocabulary.identity():
+        raise DomainError(
+            409, "stale_preview", "Vocabulary or memory format changed. Generate a fresh preview."
+        )
     jobs, profile, retrieved = inputs(session, user_id, data["request"]["query"])
     if (
         run.created_at + timedelta(seconds=settings().preview_ttl_seconds) < now()
@@ -445,6 +575,11 @@ def commit(session: Session, user_id: str, preview_id: str) -> dict:
         or retrieved["embedding_hash"] != data["retrieved"]["embedding_hash"]
         or data["config"] != CONFIG
         or memory.active(session, user_id) != data["current_preferences"]
+        or career_memory.active(session, user_id) != data.get("current_items", [])
+        or any(
+            p.get("valid_to") and naive(datetime.fromisoformat(p["valid_to"])) <= now()
+            for p in data.get("proposed_items", [])
+        )
     ):
         raise DomainError(
             409, "stale_preview", "Preview inputs changed or expired. Generate a fresh comparison."
@@ -455,6 +590,24 @@ def commit(session: Session, user_id: str, preview_id: str) -> dict:
         [PreferenceInput.model_validate(p) for p in data["request"]["changes"]],
         run.revision,
     )
+    career_memory.apply(
+        session,
+        user_id,
+        [CareerItemInput.model_validate(item) for item in data["request"].get("item_operations", [])],
+    )
+    actual_items = career_memory.active(session, user_id)
+    data = {
+        **data,
+        "after": rank(
+            data["corpus"],
+            [*preferences, *career_memory.constraints(actual_items)],
+            career_memory.profile_context(session.get(Profile, user_id).data, actual_items),
+            data["request"]["query"],
+            data["retrieved"],
+            clock=datetime.fromisoformat(data["clock"]),
+        ),
+    }
+    run.metadata_json = data
     run.status = "committed"
     if data["request"].get("suggestion_id"):
         owned(session, Suggestion, data["request"]["suggestion_id"], user_id).status = "confirmed"

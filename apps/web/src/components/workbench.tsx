@@ -4,7 +4,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
 import { RefreshCw } from "lucide-react";
 import { api } from "@/lib/api";
-import type { Change, Demo, Preference, Preview } from "@/lib/types";
+import type {
+  CareerItemInput,
+  Change,
+  Demo,
+  MemoryPreviewHandler,
+  Preference,
+  Preview,
+} from "@/lib/types";
 import { Modal } from "@/components/ui/dialog";
 import { useNotice } from "@/components/providers";
 import { Overview } from "@/features/overview";
@@ -39,12 +46,15 @@ export function Workbench({ section }: { section: string }) {
     mutationFn: ({
       changes,
       suggestionId,
+      items,
     }: {
       changes: Change[];
       suggestionId?: string;
+      items?: CareerItemInput[];
     }) =>
       api<Preview>("/matches/preview", "POST", {
         changes,
+        item_operations: items ?? [],
         expected_revision: preferences.data?.revision ?? 0,
         suggestion_id: suggestionId,
       }),
@@ -106,8 +116,8 @@ export function Workbench({ section }: { section: string }) {
     },
     onError: (e: Error) => notice(e.message, true),
   });
-  const openPreview = (changes: Change[], suggestionId?: string) =>
-    previewMutation.mutate({ changes, suggestionId });
+  const openPreview: MemoryPreviewHandler = (changes, suggestionId, items) =>
+    previewMutation.mutate({ changes, suggestionId, items });
   if (demo.isPending || preferences.isPending) return <Loading />;
   if (demo.error || preferences.error)
     return (

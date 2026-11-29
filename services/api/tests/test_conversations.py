@@ -139,7 +139,7 @@ def test_wrong_thread_message_and_provider_failure_roll_back(client, db, monkeyp
     assert client.post(f"/api/v1/conversations/{other}/messages/{draft['id']}/preview").status_code == 404
 
     class Unavailable:
-        async def extract(self, text):
+        async def extract(self, text, context=None):
             raise DomainError(503, "provider_unavailable", "Unavailable; no preferences changed.")
 
     monkeypatch.setattr(agents, "provider", lambda: Unavailable())

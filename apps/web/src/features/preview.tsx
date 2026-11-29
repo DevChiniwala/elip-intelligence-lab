@@ -57,6 +57,63 @@ export function PreviewPanel({
               <Tag hard={p.constraint_type === "hard"}>{p.constraint_type}</Tag>
             </div>
           ))}
+        {preview.current_preferences
+          .filter(
+            (old) =>
+              !preview.proposed_preferences.some(
+                (p) => p.category === old.category,
+              ),
+          )
+          .map((old) => (
+            <div key={`removed-${old.category}`}>
+              <strong>{label(old.category)}</strong>
+              <span>{old.value.join(" + ")}</span>
+              <ArrowRight size={14} />
+              <b>Retired from active memory</b>
+            </div>
+          ))}
+        {preview.proposed_items
+          ?.filter(
+            (item) =>
+              !preview.current_items.some(
+                (old) =>
+                  old.id === item.id &&
+                  old.text === item.text &&
+                  JSON.stringify(old.terms) === JSON.stringify(item.terms) &&
+                  old.claim_type === item.claim_type &&
+                  old.constraint_type === item.constraint_type &&
+                  old.valid_to === item.valid_to,
+              ),
+          )
+          .map((item) => (
+            <div className="preview-career-item" key={item.id}>
+              <strong>
+                {label(item.kind)} · {item.title}
+              </strong>
+              <span>
+                {preview.current_items.find((old) => old.id === item.id)
+                  ?.text ?? "Not saved"}
+              </span>
+              <ArrowRight size={14} />
+              <b>{item.text}</b>
+              <Tag hard={item.constraint_type === "hard"}>
+                {item.kind === "avoidance"
+                  ? item.constraint_type
+                  : item.claim_type}
+              </Tag>
+            </div>
+          ))}
+        {preview.current_items
+          ?.filter(
+            (old) => !preview.proposed_items.some((item) => old.id === item.id),
+          )
+          .map((old) => (
+            <div key={old.id}>
+              <strong>{old.title}</strong>
+              <ArrowRight size={14} />
+              <b>Retired · history preserved</b>
+            </div>
+          ))}
       </div>
       <div className="ranking-comparison">
         {[

@@ -42,6 +42,7 @@ class Conversation(Base):
 
 class Message(Base):
     __tablename__ = "conversation_messages"
+    __table_args__ = (Index("ix_messages_owner_cursor", "user_id", "conversation_id", "created_at", "id"),)
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     conversation_id: Mapped[str] = mapped_column(
         ForeignKey("conversations.id", ondelete="CASCADE"), index=True
@@ -67,6 +68,52 @@ class Preference(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     category: Mapped[str] = mapped_column(String(40))
+
+
+class CareerItem(Base):
+    __tablename__ = "career_items"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(20))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class CareerItemVersion(Base):
+    __tablename__ = "career_item_versions"
+    __table_args__ = (
+        UniqueConstraint("item_id", "version"),
+        Index("ix_career_temporal", "user_id", "recorded_at", "superseded_at"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    item_id: Mapped[str] = mapped_column(ForeignKey("career_items.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    data: Mapped[dict] = mapped_column(JSON)
+    version: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(16), default="active")
+    valid_from: Mapped[datetime] = mapped_column(DateTime)
+    valid_to: Mapped[datetime | None] = mapped_column(DateTime)
+    recorded_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    superseded_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class MemoryDocument(Base):
+    __tablename__ = "memory_documents"
+    __table_args__ = (Index("ix_memory_source", "user_id", "source_kind", "source_id"),)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    source_kind: Mapped[str] = mapped_column(String(20))
+    source_id: Mapped[str] = mapped_column(String(36))
+    title: Mapped[str] = mapped_column(String(200))
+    content: Mapped[str] = mapped_column(Text)
+    search_text: Mapped[str] = mapped_column(Text)
+    metadata_json: Mapped[dict] = mapped_column(JSON)
+    embedding: Mapped[list] = mapped_column(Vector(128).with_variant(JSON(), "sqlite"))
+    model_id: Mapped[str] = mapped_column(String(100))
+    valid_from: Mapped[datetime | None] = mapped_column(DateTime)
+    valid_to: Mapped[datetime | None] = mapped_column(DateTime)
+    recorded_at: Mapped[datetime] = mapped_column(DateTime)
+    superseded_at: Mapped[datetime | None] = mapped_column(DateTime)
+    retracted: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
 class PreferenceVersion(Base):

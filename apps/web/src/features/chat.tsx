@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import {
   ArrowRight,
   Check,
@@ -38,6 +43,7 @@ import {
   Tag,
 } from "./common";
 import { canonical } from "./constants";
+import { RecallResults } from "./memory-knowledge";
 
 type Scope = "remember" | "search" | "recall";
 const scopeNames = {
@@ -64,20 +70,36 @@ export function CareerChat({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [scope, setScope] = useState<Scope>("remember");
+  const [recallScope, setRecallScope] = useState("current");
   const [location, setLocation] = useState("");
   const [avoid, setAvoid] = useState("");
   const [strength, setStrength] = useState<"hard" | "soft">("soft");
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null);
   const turnsRef = useRef<HTMLDivElement>(null);
-  const threads = useQuery({
+  const threads = useInfiniteQuery({
     queryKey: ["conversations"],
-    queryFn: () =>
-      api<{ conversations: ConversationSummary[] }>("/conversations"),
+    initialPageParam: "",
+    queryFn: ({ pageParam }) =>
+      api<{ conversations: ConversationSummary[]; next_cursor: string | null }>(
+        `/conversations?limit=20${pageParam ? `&before=${pageParam}` : ""}`,
+      ),
+    getNextPageParam: (last) => last.next_cursor ?? undefined,
+    select: (data) => ({
+      conversations: data.pages.flatMap((page) => page.conversations),
+    }),
   });
   const conversationId = selectedId ?? threads.data?.conversations[0]?.id;
-  const thread = useQuery({
+  const thread = useInfiniteQuery({
     queryKey: ["conversation", conversationId],
-    queryFn: () => api<ConversationDetail>(`/conversations/${conversationId}`),
+    initialPageParam: "",
+    queryFn: ({ pageParam }) =>
+      api<ConversationDetail>(
+        `/conversations/${conversationId}?limit=30${pageParam ? `&before=${pageParam}` : ""}`,
+      ),
+    getNextPageParam: (last) => last.next_cursor ?? undefined,
+    select: (data) => ({
+      messages: [...data.pages].reverse().flatMap((page) => page.messages),
+    }),
     enabled: !!conversationId,
   });
   useEffect(() => {
@@ -109,8 +131,11 @@ export function CareerChat({
         "POST",
         {
           text:
-            scope === "recall" ? "Show my active saved career memory." : text,
+            scope === "recall" && !text.trim()
+              ? "Show my active saved career memory."
+              : text,
           scope,
+          recall_scope: recallScope,
           expected_revision: revision,
           ...(scope === "search"
             ? {
@@ -186,6 +211,16 @@ export function CareerChat({
                 </option>
               ))}
             </select>
+            {threads.hasNextPage && (
+              <button
+                type="button"
+                className="text-link"
+                disabled={threads.isFetchingNextPage}
+                onClick={() => threads.fetchNextPage()}
+              >
+                Load older conversations
+              </button>
+            )}
             <Button
               variant="ghost"
               size="sm"
@@ -241,6 +276,16 @@ export function CareerChat({
                   </div>
                 </div>
               )}
+              {thread.hasNextPage && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={thread.isFetchingNextPage}
+                  onClick={() => thread.fetchNextPage()}
+                >
+                  Load earlier messages
+                </Button>
+              )}
               {thread.data?.messages.map((message) => (
                 <article className="career-turn" key={message.id}>
                   <div className="turn-user">
@@ -263,7 +308,9 @@ export function CareerChat({
                         "Earlier extraction record. Inspect Career Memory for current saved preferences."}
                     </p>
                     {message.scope === "remember" &&
-                      !!message.preferences?.length &&
+                      !!(
+                        message.preferences?.length || message.items?.length
+                      ) &&
                       !message.clarification && (
                         <div className="conversation-draft">
                           <div className="row-between">
@@ -273,10 +320,11 @@ export function CareerChat({
                             </strong>
                             <Tag>{label(message.draft_status ?? "draft")}</Tag>
                           </div>
-                          {message.preferences.map((change) => (
+                          {message.preferences?.map((change) => (
                             <div className="draft-change" key={change.category}>
                               <span>
-                                {label(change.category)}{" "}
+                                {label(change.category)} ·{" "}
+                                {change.operation ?? "replace"}{" "}
                                 <small>
                                   {change.constraint_type === "hard"
                                     ? "Required"
@@ -297,6 +345,18 @@ export function CareerChat({
                                   {change.value.map(label).join(" + ")}
                                 </strong>
                               </div>
+                            </div>
+                          ))}
+                          {message.items?.map((item, index) => (
+                            <div
+                              className="draft-change"
+                              key={`${item.kind}-${index}`}
+                            >
+                              <span>
+                                {label(item.kind)} · {item.claim_type}
+                              </span>
+                              <strong>{item.title}</strong>
+                              <p>{item.text}</p>
                             </div>
                           ))}
                           {message.draft_status === "committed" ? (
@@ -323,6 +383,14 @@ export function CareerChat({
                           )}
                         </div>
                       )}
+                    {!!message.issues?.length && (
+                      <div className="inline-info">
+                        {message.issues.join(" ")}
+                      </div>
+                    )}
+                    {message.memory_results && (
+                      <RecallResults data={message.memory_results} />
+                    )}
                     {message.remembered_preferences && (
                       <div className="recall-snapshot">
                         {message.remembered_preferences.map((preference) => (
@@ -447,9 +515,9 @@ export function CareerChat({
                 ? "Propose a lasting change. Nothing is saved until you review and confirm its impact."
                 : scope === "search"
                   ? "Search now, without changing memory. Use the controls for strict filters; text expresses role and skill interests."
-                  : "Read active structured preferences. Drafts and earlier search filters are kept separate."}
+                  : "Ask about a project, skill or earlier conversation. Choose whether historical evidence belongs in the answer."}
             </p>
-            {scope !== "recall" && (
+            {
               <>
                 <label className="sr-only" htmlFor="conversation-message">
                   Career message
@@ -459,14 +527,30 @@ export function CareerChat({
                   value={text}
                   onChange={(event) => setText(event.target.value)}
                   maxLength={scope === "search" ? 500 : 4000}
-                  required
+                  required={scope !== "recall"}
                   placeholder={
                     scope === "remember"
                       ? "I am now open to remote or Bengaluru roles…"
-                      : "Applied AI, agents, backend infrastructure…"
+                      : scope === "recall"
+                        ? "What did I build with Kubernetes?"
+                        : "Applied AI, agents, backend infrastructure…"
                   }
                 />
               </>
+            }
+            {scope === "recall" && (
+              <label>
+                Recall scope
+                <select
+                  value={recallScope}
+                  onChange={(e) => setRecallScope(e.target.value)}
+                >
+                  <option value="current">Current confirmed memory</option>
+                  <option value="history">All memory versions</option>
+                  <option value="conversations">Conversations</option>
+                  <option value="all">Everything</option>
+                </select>
+              </label>
             )}
             {scope === "search" && (
               <div className="context-fields chat-context-fields">
@@ -511,7 +595,7 @@ export function CareerChat({
             <div className="composer-bottom">
               <small>
                 {scope === "remember"
-                  ? `${mode === "demo" ? "Finite demo extraction" : "Structured provider extraction"} · every change is reviewed`
+                  ? `${mode === "demo" ? "Deterministic vocabulary extraction" : "Structured provider extraction"} · every change is reviewed`
                   : scope === "search"
                     ? "Real ranking · filters remain until cleared in this composer"
                     : `Current memory: v${revision}`}

@@ -7,7 +7,7 @@ from datetime import datetime
 from time import monotonic, perf_counter
 from uuid import uuid4
 
-from fastapi import Depends, FastAPI, Header, Request
+from fastapi import Depends, FastAPI, Header, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -15,12 +15,24 @@ from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError, OperationalError
 from sqlalchemy.orm import Session
 
-from app import agents, applications, conversations, evaluations, matching, memory, resumes
+from app import (
+    agents,
+    applications,
+    career_memory,
+    conversations,
+    evaluations,
+    matching,
+    memory,
+    memory_search,
+    resumes,
+    vocabulary,
+)
 from app.config import settings
 from app.db import SessionLocal, engine, owned, session_dependency
 from app.errors import DomainError
 from app.models import (
     Application,
+    CareerItem,
     Conversation,
     EvaluationRun,
     FeedbackEvent,
@@ -244,7 +256,9 @@ async def message(body: MessageInput, session: Session = DB, user_id: str = TENA
         conversation = Conversation(user_id=user_id)
         session.add(conversation)
         session.flush()
-    extraction = await agents.provider().extract(body.text)
+    extraction = await agents.provider().extract(
+        body.text, memory_search.context(session, user_id, body.text)
+    )
     row = Message(
         conversation_id=conversation.id,
         user_id=user_id,
@@ -253,8 +267,12 @@ async def message(body: MessageInput, session: Session = DB, user_id: str = TENA
     )
     session.add(row)
     session.flush()
+    data = extraction.model_dump(mode="json")
+    for proposed in [*data["preferences"], *data["items"]]:
+        proposed["source_reference"] = f"message:{row.id}"
+    row.extraction = data
     return {
-        **extraction.model_dump(mode="json"),
+        **data,
         "message_id": row.id,
         "conversation_id": conversation.id,
         "revision": memory.revision(session, user_id),
@@ -265,8 +283,17 @@ async def message(body: MessageInput, session: Session = DB, user_id: str = TENA
 
 
 @app.get(PREFIX + "/conversations")
-def conversation_list(session: Session = DB, user_id: str = TENANT):
-    return {"conversations": conversations.recent(session, user_id)}
+def conversation_list(
+    before: str | None = None,
+    limit: int = Query(50, ge=1, le=100),
+    session: Session = DB,
+    user_id: str = TENANT,
+):
+    rows = conversations.recent(session, user_id, before, limit + 1)
+    return {
+        "conversations": rows[:limit],
+        "next_cursor": rows[limit - 1]["id"] if len(rows) > limit else None,
+    }
 
 
 @app.post(PREFIX + "/conversations")
@@ -275,8 +302,79 @@ def conversation_create(session: Session = DB, user_id: str = TENANT):
 
 
 @app.get(PREFIX + "/conversations/{conversation_id}")
-def conversation_detail(conversation_id: str, session: Session = DB, user_id: str = TENANT):
-    return conversations.detail(session, user_id, conversation_id)
+def conversation_detail(
+    conversation_id: str,
+    before: str | None = None,
+    limit: int = Query(100, ge=1, le=200),
+    session: Session = DB,
+    user_id: str = TENANT,
+):
+    return conversations.detail(session, user_id, conversation_id, before, limit)
+
+
+@app.get(PREFIX + "/memory/vocabulary")
+def memory_vocabulary(
+    q: str = Query("", max_length=150),
+    kind: str | None = None,
+    limit: int = Query(30, ge=1, le=500),
+    user_id: str = TENANT,
+):
+    concepts = [{**c, "label": c.get("title", c["value"])} for c in vocabulary.catalog()["concepts"]]
+    filtered = [
+        c
+        for c in concepts
+        if (not kind or c["kind"] == kind)
+        and (not q or any(q.lower() in term.lower() for term in [c["label"], c["value"], *c["aliases"]]))
+    ]
+    return {
+        "concepts": filtered[:limit],
+        "total": len(filtered),
+        "catalog_size": len(concepts),
+        "catalog_hash": vocabulary.identity(),
+        "method": "Curated equivalences; related technologies do not prove qualifications.",
+    }
+
+
+@app.get(PREFIX + "/memory/search")
+def memory_lookup(
+    q: str = Query(..., min_length=1, max_length=500),
+    scope: str = Query("current", pattern="^(current|history|conversations|all)$"),
+    limit: int = Query(10, ge=1, le=50),
+    session: Session = DB,
+    user_id: str = TENANT,
+):
+    return memory_search.search(session, user_id, q, scope, limit)
+
+
+@app.post(PREFIX + "/memory/reindex")
+def memory_reindex(session: Session = DB, user_id: str = TENANT):
+    return memory_search.rebuild(session, user_id, force=True)
+
+
+@app.get(PREFIX + "/memory/items")
+def memory_items(
+    valid_at: datetime | None = None,
+    known_at: datetime | None = None,
+    session: Session = DB,
+    user_id: str = TENANT,
+):
+    return {
+        "items": career_memory.active(session, user_id, valid_at, known_at),
+        "revision": memory.revision(session, user_id),
+    }
+
+
+@app.get(PREFIX + "/memory/items/{item_id}/history")
+def item_history(item_id: str, session: Session = DB, user_id: str = TENANT):
+    return {"history": career_memory.history(session, user_id, item_id)}
+
+
+@app.delete(PREFIX + "/memory/items/{item_id}")
+def item_delete(
+    item_id: str, expected_revision: int = Query(..., ge=0), session: Session = DB, user_id: str = TENANT
+):
+    career_memory.remove(session, user_id, item_id, expected_revision)
+    return {"deleted": True, "copied_snapshots_redacted": True}
 
 
 @app.post(PREFIX + "/conversations/{conversation_id}/turns")
@@ -364,8 +462,14 @@ def restore(preference_id: str, body: RestoreInput, session: Session = DB, user_
     old = next((v for v in versions if v["version_id"] == body.version_id), None)
     if old is None:
         raise DomainError(404, "not_found", "Historical version not found.")
+    current = next((p for p in memory.active(session, user_id) if p["id"] == preference_id), None)
+    values = old["value"] or (
+        current["value"] if current else next(v["value"] for v in versions if v["value"])
+    )
     change = PreferenceInput(
-        **{k: old[k] for k in ["category", "value", "constraint_type", "confidence"]},
+        **{k: old[k] for k in ["category", "constraint_type", "confidence"]},
+        value=values,
+        operation="replace" if old["value"] else "remove",
         source_type="user_confirmed",
         source_text=f"Restored version {old['version']} by user",
         source_reference=old["version_id"],
@@ -560,6 +664,10 @@ def export_data(session: Session = DB, user_id: str = TENANT):
             for row in session.scalars(select(EvaluationRun).where(EvaluationRun.user_id == user_id))
         ],
         "profile": session.get(Profile, user_id).data,
+        "career_items": [
+            career_memory.history(session, user_id, item.id)
+            for item in session.scalars(select(CareerItem).where(CareerItem.user_id == user_id))
+        ],
         "preferences": [
             memory.history(session, user_id, p.id)
             for p in session.scalars(select(Preference).where(Preference.user_id == user_id))

@@ -7,6 +7,8 @@
 
 An open-source proof of concept for temporal career memory, match impact previews, application tracking and consent-based feedback learning. Every significant action uses a real FastAPI backend and persisted relational state. No paid API key is needed.
 
+**Memory v3:** 467 curated concepts across 40 role families, 840 synthetic jobs, versioned projects/experience/learning/goals, explicit add/remove/replace updates, and targeted recall with source citations across conversations. Career items and preferences use one atomic Match Impact Preview. [Memory design, walkthrough and limits](docs/MEMORY_V3.md) · [Executed evaluation](evals/memory-v3-results.json).
+
 **New: a memory-centered conversation and review workspace.** [Career Chat](https://devchiniwala.github.io/elip-intelligence-lab/chat/) makes lasting drafts, one-search filters and structured recall explicit. [Resume Review](https://devchiniwala.github.io/elip-intelligence-lab/resume/) adds per-change decisions and reviewed Markdown export using clearly labelled synthetic facts. Job details expose the normalized evidence used by matching. These are original implementations informed by the audit, not a copy of Elip's private architecture. [Design and contracts](docs/PRODUCT_V2.md).
 
 **[Open the live demo →](https://devchiniwala.github.io/elip-intelligence-lab/)** No sign-in required. The GitHub Pages edition runs the same Python/FastAPI logic in a browser worker and persists SQLite in your device's IndexedDB. First load downloads Python and its dependencies; a banner reports progress. Your demo data is private to that browser. [How the Pages runtime works](docs/GITHUB_PAGES.md).
@@ -32,9 +34,9 @@ The lab connects two inspectable loops: **preference → preview → explicit up
 | Capability | Behavior |
 |---|---|
 | Career Chat | Persistent conversations with explicit scope, durable proposals, revision-checked previews, source-linked recall and real ranked jobs that can be saved to the tracker. Unconfirmed drafts stay separate from active preferences. |
-| Career Memory | Structured preferences with provenance, hard/soft classification, valid and transaction time, history, correction, expiry and restoration as a new version. |
+| Career Memory | Temporal preferences plus projects, experience, skills, education, achievements, goals, context and avoidances. Alias-aware vocabulary suggestions, targeted current/history/conversation recall, provenance, correction, retirement, deletion and restoration through preview. Learning never becomes an experienced qualification automatically. |
 | Match Impact Preview | Real before/after rankings, new eligibility, exclusions, rank/score changes and reasons. Both calculations share a corpus, clock, retrieval orders and configuration. Previewing leaves active state unchanged; stale commits fail. |
-| Matching | 240 reproducible jobs, deterministic hard constraints, unknown-evidence separation, lexical/dense retrieval, RRF and documented personal reranking. Explanations cite actual profile, preference and job fields. |
+| Matching | 840 reproducible jobs across 40 role families; original 240 IDs preserved. Deterministic hard constraints, unknown-evidence separation, lexical/dense retrieval, RRF and documented personal reranking. Explanations cite actual profile, preference, career-item and job fields. |
 | Applications | Eight-stage Kanban and table, save/manual entry, notes, interview rounds, resume/deadline/follow-up metadata, archive, corrections and atomic event history. Optimistic changes roll back on server failure. |
 | Resume Review | Synthetic facts only: target-role framing, grouping existing skills and scope-preserving benchmark phrasing. Apply or keep each change, resume after reload and export reviewed Markdown. Guards do not claim general prose factuality. |
 | Outcome learning | Three distinct candidate frontend declines generate a traceable soft-preference suggestion. Review, edit, ignore, suppress or preview/confirm it. Employer rejection does not count. |
@@ -95,7 +97,7 @@ To start from an empty workspace, reset in Settings and send `I want paid Applie
 
 ### Explore the conversation and review workflows
 
-Open **Career Chat**, choose **Remember this**, and propose `I am now open to remote or Bengaluru roles.` Reload to see the draft persisted while the current-memory rail stays unchanged. **Review match impact** opens the existing real preview; confirming updates the rail and records the source message. A draft based on an old revision asks for a new update. **This search only** runs real ranking with explicit location/negative-term filters; **Recall memory** reads active structured preferences. Demo mode uses finite extraction rules, not a general chatbot. Composer search filters remain visible until cleared and never become saved memory.
+Open **Career Chat**, choose **Remember this**, and propose `I am now open to remote or Bengaluru roles.` Reload to see the draft persisted while the current-memory rail stays unchanged. **Review match impact** opens the existing real preview; confirming updates the rail and records the source message. A draft based on an old revision asks for a new update. **This search only** runs real ranking with explicit location/negative-term filters. **Recall memory** accepts a question and lets you choose current memory, history, conversations or all sources. Returned quotations carry source references and state labels. Demo mode uses finite vocabulary/rule extraction, not a general chatbot. Composer search filters remain visible until cleared and never become saved memory.
 
 Open **Resume Review**, select a synthetic opportunity and create a review. Inspect missing requirements, compare each source/proposal, choose **Keep mine** or **Apply change**, and reload to verify progress. Download reviewed Markdown after all decisions. The additional 35 ms benchmark is an original synthetic fixture, not a claim about the user or their resume. No file parsing or unrestricted model tailoring is implied.
 
@@ -104,7 +106,7 @@ Open **Resume Review**, select a synthetic opportunity and create a review. Insp
 <details>
 <summary>More screenshots from the running application</summary>
 
-![Career memory](docs/screenshots/memory.png)
+![Career memory with source-cited recall](docs/screenshots/memory-v3.png)
 ![Job matches](docs/screenshots/matches.png)
 ![Application pipeline](docs/screenshots/tracker.png)
 ![Event-derived insights](docs/screenshots/insights.png)
@@ -157,13 +159,15 @@ The backend separates extraction, memory, matching, applications/feedback and ev
 
 ## Measured evidence
 
+Memory v3 adds a separate executed fixture: **22/22 exact preference extraction cases** (canonical values, operation and strength), **5/5 targeted recall queries**, and **5/5 supported source quotations**. A local scale run indexed all **6,000 sources** (1,000 career items + 5,000 messages), recalled a specific item and older message, and returned no invented result for an unknown query. Five sequential queries measured **1,407.31 ms median / 1,426.91 ms observed maximum**; initial indexing took **28,551.72 ms**. These small authored fixtures do not establish general language reliability. Full data, expanded-ranking results and limitations: [memory-v3-results.json](evals/memory-v3-results.json). The original ranking fixture below stays fixed at 240 jobs.
+
 The conversation/review release passed **101 backend tests on both databases** (**95.29% SQLite / 95.43% PostgreSQL coverage**), **nine server browser tests**, **two frontend unit tests** and **two Pages browser workflows**. [Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46219245841) and [Pages deployment](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46219245799) passed on `386f596`. The two full workflows then passed against the public URL in 1.1m. [Exact execution receipt](docs/product-v2-verification.json).
 
 The prior audit-release receipts below belong to their named source commits, including the PDF review's frozen source. Current conversation/review work and its verification are described in [PRODUCT_V2.md](docs/PRODUCT_V2.md); prototype tests and Elip observations remain separate.
 
 The updated backend suite has **85 passing tests on SQLite and PostgreSQL**, with **94.61% SQLite coverage** and **94.37% PostgreSQL coverage**. [Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291931) passed both database profiles, web checks and Docker Compose. Frontend validation includes lint, strict types, a production build, **2 unit tests** and **6 browser tests**, including WCAG A/AA checks on seven routes, mobile navigation, rollback and temporary search isolation. [Pages deployment](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291849) built and browser-tested the static export, then deployed successfully. The public app document returned HTTP 200 afterward; an earlier full public-URL workflow is retained in the dated verification history. See [VERIFICATION.md](docs/VERIFICATION.md) and [the research release receipt](docs/research-verification.json). Twelve offline audit tests validate the observation fixtures and metric-scope regression; eight new deep-audit crops were reviewed. [Current execution receipt](docs/deep-audit-verification.json). These are independent prototype/fixture checks, not Elip product quality scores.
 
-An executed SQLite-profile evaluation over 240 jobs, **one query** and **13 engineer-authored graded judgments** produced:
+The historical v1 SQLite-profile evaluation over 240 jobs, **one query** and **13 engineer-authored graded judgments** produced:
 
 | System | Precision@5 | Recall@10 | NDCG@10 | Top-ten constraint violations |
 |---|---:|---:|---:|---:|
@@ -180,6 +184,7 @@ cd services/api
 ruff check app tests migrations
 pytest --cov=app --cov-report=term-missing --cov-report=xml --cov-fail-under=80
 python ../../scripts/evaluate.py
+python ../../scripts/evaluate-memory.py --scale
 python ../../scripts/export-dataset.py
 cd ../../apps/web
 npm run lint

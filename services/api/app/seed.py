@@ -128,9 +128,85 @@ def corpus() -> list[dict]:
     return jobs
 
 
+def expanded_corpus() -> list[dict]:
+    from app.vocabulary import catalog
+
+    roles = [c for c in catalog()["concepts"] if c["kind"] == "role"][10:]
+    locations = [c["value"] for c in catalog()["concepts"] if c["kind"] == "location"]
+    skills = [
+        ["python", "kubernetes", "mlflow"],
+        ["go", "linux", "prometheus"],
+        ["terraform", "docker", "github actions"],
+        ["aws", "terraform", "linux"],
+        ["azure", "kubernetes", "cloudformation"],
+        ["python", "statistics", "pandas"],
+        ["sql", "dbt", "snowflake"],
+        ["typescript", "react", "node.js"],
+        ["flutter", "dart", "git"],
+        ["swift", "swiftui", "git"],
+        ["kotlin", "android sdk", "jetpack compose"],
+        ["pytest", "postman", "sql"],
+        ["playwright", "typescript", "selenium"],
+        ["c++", "c", "linux"],
+        ["rust", "linux", "ebpf"],
+        ["java", "spring boot", "postgresql"],
+        ["mentorship", "stakeholder management", "roadmapping"],
+        ["python", "api design", "mentorship"],
+        ["product discovery", "roadmapping", "amplitude"],
+        ["sql", "api design", "product discovery"],
+        ["user research", "usability testing", "figma"],
+        ["figma", "interaction design", "design systems"],
+        ["technical communication", "python", "openapi"],
+        ["markdown", "api documentation", "openapi"],
+        ["aws", "api design", "terraform"],
+        ["salesforce", "technical communication", "api documentation"],
+        ["agile", "stakeholder management", "roadmapping"],
+        ["sql", "power bi", "stakeholder management"],
+        ["technical communication", "stakeholder management", "hubspot"],
+        ["sql", "tableau", "python"],
+    ]
+    jobs = []
+    for family, role in enumerate(roles):
+        for variant in range(20):
+            index = family * 20 + variant
+            location = locations[(family * 7 + variant) % len(locations)]
+            mode = ["remote", "hybrid", "onsite", "remote", None][variant % 5]
+            salary = None if variant % 7 == 0 else 1800000 + family % 8 * 250000 + variant * 10000
+            jobs.append(
+                {
+                    "id": f"syn-v3-{index:03d}",
+                    "title": role["title"],
+                    "company": f"Fieldstone {family + 1}-{variant + 1} Labs",
+                    "description": f"Synthetic {role['title']} opportunity. Work with {', '.join(skills[family])} and own {role['value']} delivery with a collaborative team.",
+                    "required_skills": skills[family],
+                    "preferred_skills": ["communication", "evaluations"],
+                    "location": None if variant % 11 == 0 else location,
+                    "work_mode": mode,
+                    "salary_min": salary,
+                    "salary_max": salary + 500000 if salary else None,
+                    "currency": "INR",
+                    "seniority": "mid" if variant % 4 else "senior",
+                    "employment_type": "full_time",
+                    "company_stage": ["seed", "series_a", "growth", "established"][variant % 4],
+                    "industry": ["software", "healthcare", "fintech", "climate"][family % 4],
+                    "work_authorization": "india" if variant % 6 else None,
+                    "posted_date": (ANCHOR - timedelta(days=variant % 30)).isoformat(),
+                    "expired": variant == 19,
+                    "focus": role["value"],
+                    "role_family": role["value"],
+                    "synthetic": True,
+                    "source": {"type": "synthetic", "reference": f"dataset:v3:{index}", "url": None},
+                }
+            )
+    return jobs
+
+
 def seed(session: Session, user_id: str = "demo") -> User:
-    if not session.scalar(select(func.count()).select_from(Job)):
-        for job in corpus():
+    if session.get(Job, "syn-v3-599") is None or session.scalar(select(func.count()).select_from(Job)) < 840:
+        existing = set(session.scalars(select(Job.id)))
+        for job in [*corpus(), *expanded_corpus()]:
+            if job["id"] in existing:
+                continue
             text = " ".join([job["title"], job["description"], *job["required_skills"], job["focus"]])
             session.add(
                 Job(id=job["id"], title=job["title"], company=job["company"], data=job, search_text=text)
@@ -152,4 +228,4 @@ if __name__ == "__main__":
 
     with SessionLocal.begin() as session:
         seed(session)
-    print("Seeded 240 synthetic jobs and demo candidate.")
+    print("Seeded 840 synthetic jobs and demo candidate.")

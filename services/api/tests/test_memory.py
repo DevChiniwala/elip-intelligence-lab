@@ -55,10 +55,18 @@ def test_inferred_cannot_be_hard():
         location(source_type="inferred")
 
 
-@pytest.mark.parametrize("text", ["I don't want frontend roles", "No longer remote only", "Avoid fintech"])
+@pytest.mark.parametrize("text", ["No longer remote only", "I no longer want the previous location"])
 def test_unsupported_negation_requires_clarification(text):
     result = extract_demo(text)
     assert result.clarification and not result.preferences
+
+
+@pytest.mark.parametrize("text", ["I don't want frontend roles", "Avoid fintech"])
+def test_explicit_avoidance_is_a_reviewable_item(text):
+    result = extract_demo(text)
+    assert not result.preferences and not result.clarification
+    assert len(result.items) == 1 and result.items[0].kind == "avoidance"
+    assert result.items[0].constraint_type == "soft"
 
 
 def test_supported_unpaid_negation():

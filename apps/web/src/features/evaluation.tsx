@@ -126,6 +126,71 @@ export function EvaluationPage() {
               </tbody>
             </table>
           </section>
+          {d.memory_v3 && (
+            <section className="panel">
+              <div className="section-heading">
+                <div>
+                  <h2>Career memory · v3 regression fixtures</h2>
+                  <p>
+                    {d.memory_v3.catalog_size} concepts ·{" "}
+                    {d.memory_v3.extraction.cases} extraction statements ·{" "}
+                    {d.memory_v3.recall.cases} recall queries
+                  </p>
+                </div>
+                <Tag>Executed</Tag>
+              </div>
+              <div className="stat-grid">
+                <Stat
+                  title="Exact extraction"
+                  value={percent(d.memory_v3.extraction.exact_case_accuracy)}
+                  note="Values + operation + strength"
+                />
+                <Stat
+                  title="Targeted recall@5"
+                  value={percent(d.memory_v3.recall.recall_at_5)}
+                  note="Four source-labelled career items"
+                />
+                <Stat
+                  title="Citation support"
+                  value={percent(d.memory_v3.recall.citation_support)}
+                  note="Quote checked against source version"
+                />
+                <Stat
+                  title="Recall latency"
+                  value={`${d.memory_v3.recall.mean_retrieval_ms}ms`}
+                  note="Observed mean for five queries"
+                />
+              </div>
+              <h3>Expanded corpus · separate relevance fixture</h3>
+              <p>
+                {d.memory_v3.expanded_matching.corpus_size} synthetic jobs; the
+                original 240-job benchmark above stays frozen. Engineer-authored
+                family labels do not establish real-world relevance.
+              </p>
+              <div className="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Query</th>
+                      <th>Precision@5</th>
+                      <th>Recall@10</th>
+                      <th>NDCG@10</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {d.memory_v3.expanded_matching.results.map((row) => (
+                      <tr key={row.query}>
+                        <td>{row.query}</td>
+                        <td>{percent(row.precision_at_5)}</td>
+                        <td>{percent(row.recall_at_10)}</td>
+                        <td>{row.ndcg_at_10.toFixed(3)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
           <div className="two-column">
             <section className="panel">
               <h2>Executed reliability probes</h2>

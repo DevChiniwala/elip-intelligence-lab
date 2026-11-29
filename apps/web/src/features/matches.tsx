@@ -92,7 +92,7 @@ export function MatchPage({
           <h1>Good fits. Better context.</h1>
           <p>Grounded in your experience. Filtered by your non-negotiables.</p>
         </div>
-        <Tag>Synthetic corpus · 240 jobs</Tag>
+        <Tag>Synthetic corpus · {matches.data?.corpus_size ?? "…"} jobs</Tag>
       </div>
       <div className="match-layout">
         <div>

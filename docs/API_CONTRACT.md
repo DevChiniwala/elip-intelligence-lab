@@ -16,7 +16,7 @@ Endpoints follow the requested REST routes. Additional routes: GET `/health`, `/
 
 ## Scoped career conversations and synthetic resume reviews
 
-`GET/POST /conversations` lists the 50 most recently active owned threads or creates
+`GET/POST /conversations` lists the 50 newest-created owned threads or creates
 an empty thread. Titles derive from source messages and therefore follow privacy
 redaction. `GET /conversations/{id}` returns persisted turns. A new
 `POST /conversations/{id}/turns` accepts text and explicit `scope`:
@@ -27,8 +27,7 @@ redaction. `GET /conversations/{id}` returns persisted turns. A new
   characters. Returns up to five real ranked matches with recommendation IDs,
   eligible/verification/exclusion counts and a snapshot revision. It changes no
   preference. A later request without context does not reuse these filters.
-- `recall`: returns a point-in-time structured active-memory snapshot, excluding
-  unconfirmed drafts and previous search contexts.
+- `recall`: searches the actual question in `recall_scope: current | history | conversations | all`, returning source-cited results plus a structured active-memory snapshot. Conversation evidence never becomes a current constraint automatically.
 
 `POST /conversations/{id}/messages/{message_id}/preview` reuses the normal preview
 engine. A changed memory revision returns `409 stale_draft`; no silent rebasing.
@@ -51,3 +50,11 @@ annotations and closed templates do not constitute arbitrary-prose verification.
 time. Privacy redaction removes its derived snapshots. Full data export includes
 all owned reviews, not only the recent-list limit. Regenerate the schema with
 `python scripts/export-openapi.py`. See [product decisions](PRODUCT_V2.md).
+
+## Memory v3
+
+`PreferenceInput.operation` is replace (legacy default), add or remove. Add/remove preserve saved strength and temporary expiry; removing the last value appends a retraction. `PreviewInput` accepts `changes` and/or `item_operations` with one `expected_revision`. Career item operations carry kind, title, quoted text, terms, claim type, target, source, valid interval and create/update/retract. Only explicit avoidances may be hard; inferred experience is rejected. Commit guards both memory types in one transaction and regenerates saved citations using actual source identities.
+
+New APIs: `GET /memory/items` (optional `valid_at`, `known_at`), `GET /memory/items/{id}/history`, `DELETE /memory/items/{id}?expected_revision=`, `GET /memory/vocabulary?q=&kind=&limit=`, `GET /memory/search?q=&scope=&limit=` and `POST /memory/reindex`. Search scopes are current/history/conversations/all, with at most 50 results. Vocabulary returns up to 500 concepts and a catalog hash. Updates/restorations use the existing preview flow. Export includes all item histories; deletion removes versions and the owned derived index.
+
+Conversation lists/detail accept an owned row ID as `before` and bounded `limit`, returning `next_cursor`. Thread pages use creation order; message pages are selected newest-first and returned chronologically. Ownership of cursor anchors is validated. See [memory design/examples](MEMORY_V3.md) and OpenAPI for complete schemas.

@@ -3796,3 +3796,22 @@ footer {
     padding: 19px;
   }
 }
+/* Inspectable career context and source-cited recall. */
+.career-knowledge { margin: 34px 0 42px; }
+.memory-search-box { background: var(--surface, #fffdf8); border: 1px solid var(--border, #e5e1d8); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+.memory-search-form { display: grid; grid-template-columns: minmax(0, 1fr) 185px auto; gap: 12px; align-items: end; margin-bottom: 12px; }
+.memory-search-form label { display: grid; gap: 7px; font-size: 12px; color: #605b50; }
+.knowledge-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.knowledge-card { min-width: 0; background: #fffdf9; border: 1px solid #e5e1d8; border-radius: 10px; padding: 18px; }
+.knowledge-card h3 { margin: 12px 0 7px; font-size: 15px; }
+.knowledge-card p { color: #575349; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.knowledge-card > small { display: block; color: #726b5e; margin: 10px 0; }
+.knowledge-empty { margin: 18px 0; max-width: 750px; font-size: 13px; line-height: 1.7; color: #6b6558; }
+.memory-recall-results { margin-top: 18px; display: grid; gap: 12px; }
+.recall-result { padding: 16px; border: 1px solid #e5e1d8; border-radius: 8px; min-width: 0; }
+.recall-result .row-between { gap: 12px; align-items: start; }
+.recall-result strong { font-size: 13px; overflow-wrap: anywhere; }
+.recall-result blockquote { border-left: 2px solid #bc9a49; margin: 12px 0; padding-left: 12px; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.recall-result small, .source-reference { display: block; font-size: 10px; line-height: 1.65; overflow-wrap: anywhere; color: #746d60; }
+.preview-career-item { flex-wrap: wrap; }
+@media (max-width: 760px) { .memory-search-form, .knowledge-grid { grid-template-columns: 1fr; } .memory-search-box > .row-between { flex-wrap: wrap; gap: 10px; } .career-knowledge .section-heading { flex-wrap: wrap; gap: 12px; } }

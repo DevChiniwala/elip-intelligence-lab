@@ -208,6 +208,29 @@ export function Evidence({ explanation }: { explanation?: Explanation }) {
         </div>
       ))}
       <h3>Hard constraint decisions</h3>
+      {!!explanation.memory_evidence?.length && (
+        <section>
+          <h3>Career memory sources</h3>
+          {explanation.memory_evidence.map((item, i) => (
+            <div className="evidence-row" key={i}>
+              <div>
+                <strong>{item.claim}</strong>
+                <blockquote>{item.source_text}</blockquote>
+                <code>
+                  {item.reference} → {item.job_reference}
+                </code>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+      {!!explanation.memory_adjustments?.deduction_points && (
+        <p>
+          Confirmed avoidances reduced compatibility by{" "}
+          {explanation.memory_adjustments.deduction_points} points. Sources:{" "}
+          {explanation.memory_adjustments.avoidance_ids.join(", ")}
+        </p>
+      )}
       {explanation.constraint_evidence.map((e, i) => (
         <p key={i}>
           {e.satisfied ? "✓" : "?"} {label(e.category)}

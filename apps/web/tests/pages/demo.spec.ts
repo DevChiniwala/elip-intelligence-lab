@@ -155,6 +155,11 @@ test("Pages persists scoped chat and completes synthetic resume decisions and ex
     await expect(
       page.getByRole("button", { name: `Keep original ${changeId}` }),
     ).toBeDisabled();
+    // Disabled also means "saving"; wait for the durable worker acknowledgement.
+    const reviewed = ["summary", "skills", "benchmark"].indexOf(changeId) + 1;
+    await expect(page.locator(".resume-review-header")).toContainText(
+      `${reviewed} / 3 reviewed`,
+    );
   }
   await page.reload();
   await expect(

@@ -4,7 +4,7 @@ from datetime import datetime
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
-from app import matching, memory
+from app import career_memory, matching, memory
 from app.db import owned, uid
 from app.errors import DomainError
 from app.models import (
@@ -88,15 +88,23 @@ def create(session: Session, user_id: str, request: ApplicationInput) -> dict:
                 "score": match.score,
                 "explanation": explanation.data if explanation else {},
                 "preferences": run.metadata_json["preferences"],
+                "career_items": run.metadata_json.get("career_items", []),
                 "revision": run.revision,
                 "search_context": run.metadata_json.get("search_context", {}),
             }
         else:
             prefs = memory.active(session, user_id)
-            assessment = matching.rank([snapshot], prefs, session.get(Profile, user_id).data, "Applied AI")
+            items = career_memory.active(session, user_id)
+            assessment = matching.rank(
+                [snapshot],
+                [*prefs, *career_memory.constraints(items)],
+                career_memory.profile_context(session.get(Profile, user_id).data, items),
+                "Applied AI",
+            )
             original = {
                 "revision": memory.revision(session, user_id),
                 "preferences": prefs,
+                "career_items": items,
                 "assessment": assessment,
             }
     else:
@@ -255,10 +263,11 @@ def detail(session: Session, user_id: str, app_id: str) -> dict:
         )
     ]
     if app.job_id:
+        items = career_memory.active(session, user_id)
         result["current_assessment"] = matching.rank(
             [app.job_snapshot],
-            memory.active(session, user_id),
-            session.get(Profile, user_id).data,
+            [*memory.active(session, user_id), *career_memory.constraints(items)],
+            career_memory.profile_context(session.get(Profile, user_id).data, items),
             "Applied AI",
         )
     else:

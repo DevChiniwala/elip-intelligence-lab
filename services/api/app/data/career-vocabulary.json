@@ -1,0 +1,3965 @@
+{
+  "version": "career-vocabulary-v3.1",
+  "license": "Original curated concept names and aliases; MIT repository license",
+  "limitations": [
+    "English-first curated vocabulary; aliases are not proof of proficiency.",
+    "Related roles or technologies are not interchangeable hard qualifications.",
+    "Unknown terms remain available in quoted context and the structured editor."
+  ],
+  "concepts": [
+    {
+      "id": "role:applied ai",
+      "kind": "role",
+      "value": "applied ai",
+      "aliases": [
+        "applied ai",
+        "Applied AI Engineer",
+        "AI engineer",
+        "applied artificial intelligence engineer"
+      ],
+      "title": "Applied AI Engineer"
+    },
+    {
+      "id": "role:backend",
+      "kind": "role",
+      "value": "backend",
+      "aliases": [
+        "backend",
+        "Backend Engineer",
+        "back-end engineer",
+        "backend developer",
+        "server-side engineer"
+      ],
+      "title": "Backend Engineer"
+    },
+    {
+      "id": "role:frontend",
+      "kind": "role",
+      "value": "frontend",
+      "aliases": [
+        "frontend",
+        "Frontend Engineer",
+        "front-end engineer",
+        "frontend developer",
+        "UI engineer"
+      ],
+      "title": "Frontend Engineer"
+    },
+    {
+      "id": "role:machine learning",
+      "kind": "role",
+      "value": "machine learning",
+      "aliases": [
+        "machine learning",
+        "Machine Learning Engineer",
+        "ML engineer",
+        "MLE"
+      ],
+      "title": "Machine Learning Engineer"
+    },
+    {
+      "id": "role:research engineer",
+      "kind": "role",
+      "value": "research engineer",
+      "aliases": [
+        "research engineer",
+        "Research Engineer",
+        "ML research engineer",
+        "research scientist"
+      ],
+      "title": "Research Engineer"
+    },
+    {
+      "id": "role:data engineer",
+      "kind": "role",
+      "value": "data engineer",
+      "aliases": [
+        "data engineer",
+        "Data Engineer",
+        "data engineering",
+        "ETL engineer"
+      ],
+      "title": "Data Engineer"
+    },
+    {
+      "id": "role:platform engineer",
+      "kind": "role",
+      "value": "platform engineer",
+      "aliases": [
+        "platform engineer",
+        "Platform Engineer",
+        "platform engineering"
+      ],
+      "title": "Platform Engineer"
+    },
+    {
+      "id": "role:product designer",
+      "kind": "role",
+      "value": "product designer",
+      "aliases": [
+        "product designer",
+        "Product Designer",
+        "product design"
+      ],
+      "title": "Product Designer"
+    },
+    {
+      "id": "role:security engineer",
+      "kind": "role",
+      "value": "security engineer",
+      "aliases": [
+        "security engineer",
+        "Security Engineer",
+        "cybersecurity engineer",
+        "information security engineer"
+      ],
+      "title": "Security Engineer"
+    },
+    {
+      "id": "role:ai product engineer",
+      "kind": "role",
+      "value": "ai product engineer",
+      "aliases": [
+        "ai product engineer",
+        "AI Product Engineer",
+        "AI product engineering"
+      ],
+      "title": "AI Product Engineer"
+    },
+    {
+      "id": "role:mlops",
+      "kind": "role",
+      "value": "mlops",
+      "aliases": [
+        "mlops",
+        "MLOps Engineer",
+        "machine learning operations",
+        "MLOps engineer"
+      ],
+      "title": "MLOps Engineer"
+    },
+    {
+      "id": "role:sre",
+      "kind": "role",
+      "value": "sre",
+      "aliases": [
+        "sre",
+        "Site Reliability Engineer",
+        "site reliability engineering",
+        "site reliability engineer"
+      ],
+      "title": "Site Reliability Engineer"
+    },
+    {
+      "id": "role:devops",
+      "kind": "role",
+      "value": "devops",
+      "aliases": [
+        "devops",
+        "DevOps Engineer",
+        "DevOps engineer",
+        "development operations"
+      ],
+      "title": "DevOps Engineer"
+    },
+    {
+      "id": "role:cloud engineer",
+      "kind": "role",
+      "value": "cloud engineer",
+      "aliases": [
+        "cloud engineer",
+        "Cloud Engineer",
+        "cloud engineering"
+      ],
+      "title": "Cloud Engineer"
+    },
+    {
+      "id": "role:cloud architect",
+      "kind": "role",
+      "value": "cloud architect",
+      "aliases": [
+        "cloud architect",
+        "Cloud Architect",
+        "cloud architecture"
+      ],
+      "title": "Cloud Architect"
+    },
+    {
+      "id": "role:data scientist",
+      "kind": "role",
+      "value": "data scientist",
+      "aliases": [
+        "data scientist",
+        "Data Scientist",
+        "data science"
+      ],
+      "title": "Data Scientist"
+    },
+    {
+      "id": "role:analytics engineer",
+      "kind": "role",
+      "value": "analytics engineer",
+      "aliases": [
+        "analytics engineer",
+        "Analytics Engineer",
+        "analytics engineering"
+      ],
+      "title": "Analytics Engineer"
+    },
+    {
+      "id": "role:full stack",
+      "kind": "role",
+      "value": "full stack",
+      "aliases": [
+        "full stack",
+        "Full Stack Engineer",
+        "full-stack developer",
+        "fullstack engineer"
+      ],
+      "title": "Full Stack Engineer"
+    },
+    {
+      "id": "role:mobile engineer",
+      "kind": "role",
+      "value": "mobile engineer",
+      "aliases": [
+        "mobile engineer",
+        "Mobile Engineer",
+        "mobile developer",
+        "mobile engineering"
+      ],
+      "title": "Mobile Engineer"
+    },
+    {
+      "id": "role:ios engineer",
+      "kind": "role",
+      "value": "ios engineer",
+      "aliases": [
+        "ios engineer",
+        "iOS Engineer",
+        "iOS developer"
+      ],
+      "title": "iOS Engineer"
+    },
+    {
+      "id": "role:android engineer",
+      "kind": "role",
+      "value": "android engineer",
+      "aliases": [
+        "android engineer",
+        "Android Engineer",
+        "Android developer"
+      ],
+      "title": "Android Engineer"
+    },
+    {
+      "id": "role:qa engineer",
+      "kind": "role",
+      "value": "qa engineer",
+      "aliases": [
+        "qa engineer",
+        "QA Engineer",
+        "quality assurance engineer",
+        "QA analyst"
+      ],
+      "title": "QA Engineer"
+    },
+    {
+      "id": "role:test automation engineer",
+      "kind": "role",
+      "value": "test automation engineer",
+      "aliases": [
+        "test automation engineer",
+        "Test Automation Engineer",
+        "SDET",
+        "software development engineer in test"
+      ],
+      "title": "Test Automation Engineer"
+    },
+    {
+      "id": "role:embedded engineer",
+      "kind": "role",
+      "value": "embedded engineer",
+      "aliases": [
+        "embedded engineer",
+        "Embedded Engineer",
+        "embedded software engineer",
+        "firmware engineer"
+      ],
+      "title": "Embedded Engineer"
+    },
+    {
+      "id": "role:systems engineer",
+      "kind": "role",
+      "value": "systems engineer",
+      "aliases": [
+        "systems engineer",
+        "Systems Engineer",
+        "systems programming engineer"
+      ],
+      "title": "Systems Engineer"
+    },
+    {
+      "id": "role:software engineer",
+      "kind": "role",
+      "value": "software engineer",
+      "aliases": [
+        "software engineer",
+        "Software Engineer",
+        "SDE",
+        "software developer"
+      ],
+      "title": "Software Engineer"
+    },
+    {
+      "id": "role:engineering manager",
+      "kind": "role",
+      "value": "engineering manager",
+      "aliases": [
+        "engineering manager",
+        "Engineering Manager",
+        "engineering management"
+      ],
+      "title": "Engineering Manager"
+    },
+    {
+      "id": "role:technical lead",
+      "kind": "role",
+      "value": "technical lead",
+      "aliases": [
+        "technical lead",
+        "Technical Lead",
+        "tech lead",
+        "technical leadership"
+      ],
+      "title": "Technical Lead"
+    },
+    {
+      "id": "role:product manager",
+      "kind": "role",
+      "value": "product manager",
+      "aliases": [
+        "product manager",
+        "Product Manager",
+        "product management"
+      ],
+      "title": "Product Manager"
+    },
+    {
+      "id": "role:technical product manager",
+      "kind": "role",
+      "value": "technical product manager",
+      "aliases": [
+        "technical product manager",
+        "Technical Product Manager",
+        "technical product management"
+      ],
+      "title": "Technical Product Manager"
+    },
+    {
+      "id": "role:ux researcher",
+      "kind": "role",
+      "value": "ux researcher",
+      "aliases": [
+        "ux researcher",
+        "UX Researcher",
+        "user experience researcher",
+        "UX research"
+      ],
+      "title": "UX Researcher"
+    },
+    {
+      "id": "role:ux designer",
+      "kind": "role",
+      "value": "ux designer",
+      "aliases": [
+        "ux designer",
+        "UX Designer",
+        "user experience designer",
+        "UX design"
+      ],
+      "title": "UX Designer"
+    },
+    {
+      "id": "role:developer advocate",
+      "kind": "role",
+      "value": "developer advocate",
+      "aliases": [
+        "developer advocate",
+        "Developer Advocate",
+        "developer relations",
+        "DevRel"
+      ],
+      "title": "Developer Advocate"
+    },
+    {
+      "id": "role:technical writer",
+      "kind": "role",
+      "value": "technical writer",
+      "aliases": [
+        "technical writer",
+        "Technical Writer",
+        "technical writing",
+        "documentation engineer"
+      ],
+      "title": "Technical Writer"
+    },
+    {
+      "id": "role:solutions architect",
+      "kind": "role",
+      "value": "solutions architect",
+      "aliases": [
+        "solutions architect",
+        "Solutions Architect",
+        "solution architect"
+      ],
+      "title": "Solutions Architect"
+    },
+    {
+      "id": "role:sales engineer",
+      "kind": "role",
+      "value": "sales engineer",
+      "aliases": [
+        "sales engineer",
+        "Sales Engineer",
+        "sales engineering",
+        "presales engineer"
+      ],
+      "title": "Sales Engineer"
+    },
+    {
+      "id": "role:technical program manager",
+      "kind": "role",
+      "value": "technical program manager",
+      "aliases": [
+        "technical program manager",
+        "Technical Program Manager",
+        "technical programme manager"
+      ],
+      "title": "Technical Program Manager"
+    },
+    {
+      "id": "role:business analyst",
+      "kind": "role",
+      "value": "business analyst",
+      "aliases": [
+        "business analyst",
+        "Business Analyst",
+        "business analysis"
+      ],
+      "title": "Business Analyst"
+    },
+    {
+      "id": "role:technical recruiter",
+      "kind": "role",
+      "value": "technical recruiter",
+      "aliases": [
+        "technical recruiter",
+        "Technical Recruiter",
+        "technical recruiting"
+      ],
+      "title": "Technical Recruiter"
+    },
+    {
+      "id": "role:data analyst",
+      "kind": "role",
+      "value": "data analyst",
+      "aliases": [
+        "data analyst",
+        "Data Analyst",
+        "data analytics"
+      ],
+      "title": "Data Analyst"
+    },
+    {
+      "id": "skill:python",
+      "kind": "skill",
+      "value": "python",
+      "aliases": [
+        "python"
+      ]
+    },
+    {
+      "id": "skill:pytorch",
+      "kind": "skill",
+      "value": "pytorch",
+      "aliases": [
+        "pytorch",
+        "torch"
+      ]
+    },
+    {
+      "id": "skill:agents",
+      "kind": "skill",
+      "value": "agents",
+      "aliases": [
+        "agents"
+      ]
+    },
+    {
+      "id": "skill:postgresql",
+      "kind": "skill",
+      "value": "postgresql",
+      "aliases": [
+        "postgresql",
+        "postgres",
+        "psql"
+      ]
+    },
+    {
+      "id": "skill:fastapi",
+      "kind": "skill",
+      "value": "fastapi",
+      "aliases": [
+        "fastapi"
+      ]
+    },
+    {
+      "id": "skill:docker",
+      "kind": "skill",
+      "value": "docker",
+      "aliases": [
+        "docker"
+      ]
+    },
+    {
+      "id": "skill:kubernetes",
+      "kind": "skill",
+      "value": "kubernetes",
+      "aliases": [
+        "kubernetes",
+        "k8s"
+      ]
+    },
+    {
+      "id": "skill:terraform",
+      "kind": "skill",
+      "value": "terraform",
+      "aliases": [
+        "terraform"
+      ]
+    },
+    {
+      "id": "skill:aws",
+      "kind": "skill",
+      "value": "aws",
+      "aliases": [
+        "aws",
+        "amazon web services"
+      ]
+    },
+    {
+      "id": "skill:azure",
+      "kind": "skill",
+      "value": "azure",
+      "aliases": [
+        "azure",
+        "microsoft azure"
+      ]
+    },
+    {
+      "id": "skill:gcp",
+      "kind": "skill",
+      "value": "gcp",
+      "aliases": [
+        "gcp",
+        "google cloud",
+        "google cloud platform"
+      ]
+    },
+    {
+      "id": "skill:javascript",
+      "kind": "skill",
+      "value": "javascript",
+      "aliases": [
+        "javascript",
+        "JS",
+        "ECMAScript"
+      ]
+    },
+    {
+      "id": "skill:typescript",
+      "kind": "skill",
+      "value": "typescript",
+      "aliases": [
+        "typescript",
+        "TS"
+      ]
+    },
+    {
+      "id": "skill:java",
+      "kind": "skill",
+      "value": "java",
+      "aliases": [
+        "java"
+      ]
+    },
+    {
+      "id": "skill:go",
+      "kind": "skill",
+      "value": "go",
+      "aliases": [
+        "go",
+        "golang"
+      ]
+    },
+    {
+      "id": "skill:rust",
+      "kind": "skill",
+      "value": "rust",
+      "aliases": [
+        "rust"
+      ]
+    },
+    {
+      "id": "skill:c++",
+      "kind": "skill",
+      "value": "c++",
+      "aliases": [
+        "c++",
+        "cpp",
+        "C++17",
+        "C++20"
+      ]
+    },
+    {
+      "id": "skill:c#",
+      "kind": "skill",
+      "value": "c#",
+      "aliases": [
+        "c#",
+        "c sharp",
+        "csharp"
+      ]
+    },
+    {
+      "id": "skill:c",
+      "kind": "skill",
+      "value": "c",
+      "aliases": [
+        "c"
+      ]
+    },
+    {
+      "id": "skill:r",
+      "kind": "skill",
+      "value": "r",
+      "aliases": [
+        "r"
+      ]
+    },
+    {
+      "id": "skill:.net",
+      "kind": "skill",
+      "value": ".net",
+      "aliases": [
+        ".net",
+        "dotnet",
+        "ASP.NET"
+      ]
+    },
+    {
+      "id": "skill:node.js",
+      "kind": "skill",
+      "value": "node.js",
+      "aliases": [
+        "node.js",
+        "nodejs"
+      ]
+    },
+    {
+      "id": "skill:react",
+      "kind": "skill",
+      "value": "react",
+      "aliases": [
+        "react",
+        "React.js",
+        "reactjs"
+      ]
+    },
+    {
+      "id": "skill:react native",
+      "kind": "skill",
+      "value": "react native",
+      "aliases": [
+        "react native"
+      ]
+    },
+    {
+      "id": "skill:react agent pattern",
+      "kind": "skill",
+      "value": "react agent pattern",
+      "aliases": [
+        "react agent pattern",
+        "ReAct agents",
+        "reasoning and acting"
+      ]
+    },
+    {
+      "id": "skill:vue",
+      "kind": "skill",
+      "value": "vue",
+      "aliases": [
+        "vue"
+      ]
+    },
+    {
+      "id": "skill:angular",
+      "kind": "skill",
+      "value": "angular",
+      "aliases": [
+        "angular"
+      ]
+    },
+    {
+      "id": "skill:svelte",
+      "kind": "skill",
+      "value": "svelte",
+      "aliases": [
+        "svelte"
+      ]
+    },
+    {
+      "id": "skill:next.js",
+      "kind": "skill",
+      "value": "next.js",
+      "aliases": [
+        "next.js",
+        "nextjs"
+      ]
+    },
+    {
+      "id": "skill:nuxt",
+      "kind": "skill",
+      "value": "nuxt",
+      "aliases": [
+        "nuxt"
+      ]
+    },
+    {
+      "id": "skill:html",
+      "kind": "skill",
+      "value": "html",
+      "aliases": [
+        "html"
+      ]
+    },
+    {
+      "id": "skill:css",
+      "kind": "skill",
+      "value": "css",
+      "aliases": [
+        "css"
+      ]
+    },
+    {
+      "id": "skill:sass",
+      "kind": "skill",
+      "value": "sass",
+      "aliases": [
+        "sass"
+      ]
+    },
+    {
+      "id": "skill:tailwind css",
+      "kind": "skill",
+      "value": "tailwind css",
+      "aliases": [
+        "tailwind css",
+        "tailwind"
+      ]
+    },
+    {
+      "id": "skill:bootstrap",
+      "kind": "skill",
+      "value": "bootstrap",
+      "aliases": [
+        "bootstrap"
+      ]
+    },
+    {
+      "id": "skill:webpack",
+      "kind": "skill",
+      "value": "webpack",
+      "aliases": [
+        "webpack"
+      ]
+    },
+    {
+      "id": "skill:vite",
+      "kind": "skill",
+      "value": "vite",
+      "aliases": [
+        "vite"
+      ]
+    },
+    {
+      "id": "skill:babel",
+      "kind": "skill",
+      "value": "babel",
+      "aliases": [
+        "babel"
+      ]
+    },
+    {
+      "id": "skill:eslint",
+      "kind": "skill",
+      "value": "eslint",
+      "aliases": [
+        "eslint"
+      ]
+    },
+    {
+      "id": "skill:prettier",
+      "kind": "skill",
+      "value": "prettier",
+      "aliases": [
+        "prettier"
+      ]
+    },
+    {
+      "id": "skill:jest",
+      "kind": "skill",
+      "value": "jest",
+      "aliases": [
+        "jest"
+      ]
+    },
+    {
+      "id": "skill:vitest",
+      "kind": "skill",
+      "value": "vitest",
+      "aliases": [
+        "vitest"
+      ]
+    },
+    {
+      "id": "skill:playwright",
+      "kind": "skill",
+      "value": "playwright",
+      "aliases": [
+        "playwright"
+      ]
+    },
+    {
+      "id": "skill:cypress",
+      "kind": "skill",
+      "value": "cypress",
+      "aliases": [
+        "cypress"
+      ]
+    },
+    {
+      "id": "skill:selenium",
+      "kind": "skill",
+      "value": "selenium",
+      "aliases": [
+        "selenium"
+      ]
+    },
+    {
+      "id": "skill:puppeteer",
+      "kind": "skill",
+      "value": "puppeteer",
+      "aliases": [
+        "puppeteer"
+      ]
+    },
+    {
+      "id": "skill:storybook",
+      "kind": "skill",
+      "value": "storybook",
+      "aliases": [
+        "storybook"
+      ]
+    },
+    {
+      "id": "skill:figma",
+      "kind": "skill",
+      "value": "figma",
+      "aliases": [
+        "figma"
+      ]
+    },
+    {
+      "id": "skill:sketch",
+      "kind": "skill",
+      "value": "sketch",
+      "aliases": [
+        "sketch"
+      ]
+    },
+    {
+      "id": "skill:adobe xd",
+      "kind": "skill",
+      "value": "adobe xd",
+      "aliases": [
+        "adobe xd"
+      ]
+    },
+    {
+      "id": "skill:framer",
+      "kind": "skill",
+      "value": "framer",
+      "aliases": [
+        "framer"
+      ]
+    },
+    {
+      "id": "skill:swift",
+      "kind": "skill",
+      "value": "swift",
+      "aliases": [
+        "swift"
+      ]
+    },
+    {
+      "id": "skill:swiftui",
+      "kind": "skill",
+      "value": "swiftui",
+      "aliases": [
+        "swiftui"
+      ]
+    },
+    {
+      "id": "skill:objective-c",
+      "kind": "skill",
+      "value": "objective-c",
+      "aliases": [
+        "objective-c"
+      ]
+    },
+    {
+      "id": "skill:kotlin",
+      "kind": "skill",
+      "value": "kotlin",
+      "aliases": [
+        "kotlin"
+      ]
+    },
+    {
+      "id": "skill:android sdk",
+      "kind": "skill",
+      "value": "android sdk",
+      "aliases": [
+        "android sdk"
+      ]
+    },
+    {
+      "id": "skill:jetpack compose",
+      "kind": "skill",
+      "value": "jetpack compose",
+      "aliases": [
+        "jetpack compose"
+      ]
+    },
+    {
+      "id": "skill:flutter",
+      "kind": "skill",
+      "value": "flutter",
+      "aliases": [
+        "flutter"
+      ]
+    },
+    {
+      "id": "skill:dart",
+      "kind": "skill",
+      "value": "dart",
+      "aliases": [
+        "dart"
+      ]
+    },
+    {
+      "id": "skill:ionic",
+      "kind": "skill",
+      "value": "ionic",
+      "aliases": [
+        "ionic"
+      ]
+    },
+    {
+      "id": "skill:electron",
+      "kind": "skill",
+      "value": "electron",
+      "aliases": [
+        "electron"
+      ]
+    },
+    {
+      "id": "skill:tauri",
+      "kind": "skill",
+      "value": "tauri",
+      "aliases": [
+        "tauri"
+      ]
+    },
+    {
+      "id": "skill:qt",
+      "kind": "skill",
+      "value": "qt",
+      "aliases": [
+        "qt"
+      ]
+    },
+    {
+      "id": "skill:unity",
+      "kind": "skill",
+      "value": "unity",
+      "aliases": [
+        "unity"
+      ]
+    },
+    {
+      "id": "skill:unreal engine",
+      "kind": "skill",
+      "value": "unreal engine",
+      "aliases": [
+        "unreal engine"
+      ]
+    },
+    {
+      "id": "skill:opengl",
+      "kind": "skill",
+      "value": "opengl",
+      "aliases": [
+        "opengl"
+      ]
+    },
+    {
+      "id": "skill:vulkan",
+      "kind": "skill",
+      "value": "vulkan",
+      "aliases": [
+        "vulkan"
+      ]
+    },
+    {
+      "id": "skill:cuda",
+      "kind": "skill",
+      "value": "cuda",
+      "aliases": [
+        "cuda"
+      ]
+    },
+    {
+      "id": "skill:cudnn",
+      "kind": "skill",
+      "value": "cudnn",
+      "aliases": [
+        "cudnn"
+      ]
+    },
+    {
+      "id": "skill:tensorrt",
+      "kind": "skill",
+      "value": "tensorrt",
+      "aliases": [
+        "tensorrt"
+      ]
+    },
+    {
+      "id": "skill:onnx",
+      "kind": "skill",
+      "value": "onnx",
+      "aliases": [
+        "onnx"
+      ]
+    },
+    {
+      "id": "skill:onnx runtime",
+      "kind": "skill",
+      "value": "onnx runtime",
+      "aliases": [
+        "onnx runtime"
+      ]
+    },
+    {
+      "id": "skill:triton",
+      "kind": "skill",
+      "value": "triton",
+      "aliases": [
+        "triton"
+      ]
+    },
+    {
+      "id": "skill:vllm",
+      "kind": "skill",
+      "value": "vllm",
+      "aliases": [
+        "vllm"
+      ]
+    },
+    {
+      "id": "skill:llama.cpp",
+      "kind": "skill",
+      "value": "llama.cpp",
+      "aliases": [
+        "llama.cpp"
+      ]
+    },
+    {
+      "id": "skill:transformers",
+      "kind": "skill",
+      "value": "transformers",
+      "aliases": [
+        "transformers"
+      ]
+    },
+    {
+      "id": "skill:hugging face",
+      "kind": "skill",
+      "value": "hugging face",
+      "aliases": [
+        "hugging face"
+      ]
+    },
+    {
+      "id": "skill:tensorflow",
+      "kind": "skill",
+      "value": "tensorflow",
+      "aliases": [
+        "tensorflow"
+      ]
+    },
+    {
+      "id": "skill:keras",
+      "kind": "skill",
+      "value": "keras",
+      "aliases": [
+        "keras"
+      ]
+    },
+    {
+      "id": "skill:scikit-learn",
+      "kind": "skill",
+      "value": "scikit-learn",
+      "aliases": [
+        "scikit-learn",
+        "sklearn"
+      ]
+    },
+    {
+      "id": "skill:xgboost",
+      "kind": "skill",
+      "value": "xgboost",
+      "aliases": [
+        "xgboost"
+      ]
+    },
+    {
+      "id": "skill:lightgbm",
+      "kind": "skill",
+      "value": "lightgbm",
+      "aliases": [
+        "lightgbm"
+      ]
+    },
+    {
+      "id": "skill:pandas",
+      "kind": "skill",
+      "value": "pandas",
+      "aliases": [
+        "pandas"
+      ]
+    },
+    {
+      "id": "skill:numpy",
+      "kind": "skill",
+      "value": "numpy",
+      "aliases": [
+        "numpy"
+      ]
+    },
+    {
+      "id": "skill:scipy",
+      "kind": "skill",
+      "value": "scipy",
+      "aliases": [
+        "scipy"
+      ]
+    },
+    {
+      "id": "skill:matplotlib",
+      "kind": "skill",
+      "value": "matplotlib",
+      "aliases": [
+        "matplotlib"
+      ]
+    },
+    {
+      "id": "skill:seaborn",
+      "kind": "skill",
+      "value": "seaborn",
+      "aliases": [
+        "seaborn"
+      ]
+    },
+    {
+      "id": "skill:jupyter",
+      "kind": "skill",
+      "value": "jupyter",
+      "aliases": [
+        "jupyter"
+      ]
+    },
+    {
+      "id": "skill:polars",
+      "kind": "skill",
+      "value": "polars",
+      "aliases": [
+        "polars"
+      ]
+    },
+    {
+      "id": "skill:dask",
+      "kind": "skill",
+      "value": "dask",
+      "aliases": [
+        "dask"
+      ]
+    },
+    {
+      "id": "skill:ray",
+      "kind": "skill",
+      "value": "ray",
+      "aliases": [
+        "ray"
+      ]
+    },
+    {
+      "id": "skill:spark",
+      "kind": "skill",
+      "value": "spark",
+      "aliases": [
+        "spark"
+      ]
+    },
+    {
+      "id": "skill:hadoop",
+      "kind": "skill",
+      "value": "hadoop",
+      "aliases": [
+        "hadoop"
+      ]
+    },
+    {
+      "id": "skill:hive",
+      "kind": "skill",
+      "value": "hive",
+      "aliases": [
+        "hive"
+      ]
+    },
+    {
+      "id": "skill:presto",
+      "kind": "skill",
+      "value": "presto",
+      "aliases": [
+        "presto"
+      ]
+    },
+    {
+      "id": "skill:trino",
+      "kind": "skill",
+      "value": "trino",
+      "aliases": [
+        "trino"
+      ]
+    },
+    {
+      "id": "skill:flink",
+      "kind": "skill",
+      "value": "flink",
+      "aliases": [
+        "flink"
+      ]
+    },
+    {
+      "id": "skill:beam",
+      "kind": "skill",
+      "value": "beam",
+      "aliases": [
+        "beam"
+      ]
+    },
+    {
+      "id": "skill:kafka",
+      "kind": "skill",
+      "value": "kafka",
+      "aliases": [
+        "kafka"
+      ]
+    },
+    {
+      "id": "skill:rabbitmq",
+      "kind": "skill",
+      "value": "rabbitmq",
+      "aliases": [
+        "rabbitmq"
+      ]
+    },
+    {
+      "id": "skill:nats",
+      "kind": "skill",
+      "value": "nats",
+      "aliases": [
+        "nats"
+      ]
+    },
+    {
+      "id": "skill:redis",
+      "kind": "skill",
+      "value": "redis",
+      "aliases": [
+        "redis"
+      ]
+    },
+    {
+      "id": "skill:memcached",
+      "kind": "skill",
+      "value": "memcached",
+      "aliases": [
+        "memcached"
+      ]
+    },
+    {
+      "id": "skill:mongodb",
+      "kind": "skill",
+      "value": "mongodb",
+      "aliases": [
+        "mongodb"
+      ]
+    },
+    {
+      "id": "skill:mysql",
+      "kind": "skill",
+      "value": "mysql",
+      "aliases": [
+        "mysql"
+      ]
+    },
+    {
+      "id": "skill:mariadb",
+      "kind": "skill",
+      "value": "mariadb",
+      "aliases": [
+        "mariadb"
+      ]
+    },
+    {
+      "id": "skill:sqlite",
+      "kind": "skill",
+      "value": "sqlite",
+      "aliases": [
+        "sqlite"
+      ]
+    },
+    {
+      "id": "skill:sql",
+      "kind": "skill",
+      "value": "sql",
+      "aliases": [
+        "sql"
+      ]
+    },
+    {
+      "id": "skill:duckdb",
+      "kind": "skill",
+      "value": "duckdb",
+      "aliases": [
+        "duckdb"
+      ]
+    },
+    {
+      "id": "skill:snowflake",
+      "kind": "skill",
+      "value": "snowflake",
+      "aliases": [
+        "snowflake"
+      ]
+    },
+    {
+      "id": "skill:bigquery",
+      "kind": "skill",
+      "value": "bigquery",
+      "aliases": [
+        "bigquery"
+      ]
+    },
+    {
+      "id": "skill:redshift",
+      "kind": "skill",
+      "value": "redshift",
+      "aliases": [
+        "redshift"
+      ]
+    },
+    {
+      "id": "skill:databricks",
+      "kind": "skill",
+      "value": "databricks",
+      "aliases": [
+        "databricks"
+      ]
+    },
+    {
+      "id": "skill:dbt",
+      "kind": "skill",
+      "value": "dbt",
+      "aliases": [
+        "dbt"
+      ]
+    },
+    {
+      "id": "skill:airflow",
+      "kind": "skill",
+      "value": "airflow",
+      "aliases": [
+        "airflow"
+      ]
+    },
+    {
+      "id": "skill:dagster",
+      "kind": "skill",
+      "value": "dagster",
+      "aliases": [
+        "dagster"
+      ]
+    },
+    {
+      "id": "skill:prefect",
+      "kind": "skill",
+      "value": "prefect",
+      "aliases": [
+        "prefect"
+      ]
+    },
+    {
+      "id": "skill:luigi",
+      "kind": "skill",
+      "value": "luigi",
+      "aliases": [
+        "luigi"
+      ]
+    },
+    {
+      "id": "skill:great expectations",
+      "kind": "skill",
+      "value": "great expectations",
+      "aliases": [
+        "great expectations"
+      ]
+    },
+    {
+      "id": "skill:soda",
+      "kind": "skill",
+      "value": "soda",
+      "aliases": [
+        "soda"
+      ]
+    },
+    {
+      "id": "skill:iceberg",
+      "kind": "skill",
+      "value": "iceberg",
+      "aliases": [
+        "iceberg"
+      ]
+    },
+    {
+      "id": "skill:delta lake",
+      "kind": "skill",
+      "value": "delta lake",
+      "aliases": [
+        "delta lake"
+      ]
+    },
+    {
+      "id": "skill:hudi",
+      "kind": "skill",
+      "value": "hudi",
+      "aliases": [
+        "hudi"
+      ]
+    },
+    {
+      "id": "skill:parquet",
+      "kind": "skill",
+      "value": "parquet",
+      "aliases": [
+        "parquet"
+      ]
+    },
+    {
+      "id": "skill:avro",
+      "kind": "skill",
+      "value": "avro",
+      "aliases": [
+        "avro"
+      ]
+    },
+    {
+      "id": "skill:protobuf",
+      "kind": "skill",
+      "value": "protobuf",
+      "aliases": [
+        "protobuf"
+      ]
+    },
+    {
+      "id": "skill:grpc",
+      "kind": "skill",
+      "value": "grpc",
+      "aliases": [
+        "grpc"
+      ]
+    },
+    {
+      "id": "skill:graphql",
+      "kind": "skill",
+      "value": "graphql",
+      "aliases": [
+        "graphql"
+      ]
+    },
+    {
+      "id": "skill:rest",
+      "kind": "skill",
+      "value": "rest",
+      "aliases": [
+        "rest"
+      ]
+    },
+    {
+      "id": "skill:websockets",
+      "kind": "skill",
+      "value": "websockets",
+      "aliases": [
+        "websockets"
+      ]
+    },
+    {
+      "id": "skill:oauth",
+      "kind": "skill",
+      "value": "oauth",
+      "aliases": [
+        "oauth",
+        "OAuth2",
+        "OAuth 2.0"
+      ]
+    },
+    {
+      "id": "skill:openid connect",
+      "kind": "skill",
+      "value": "openid connect",
+      "aliases": [
+        "openid connect",
+        "OIDC"
+      ]
+    },
+    {
+      "id": "skill:jwt",
+      "kind": "skill",
+      "value": "jwt",
+      "aliases": [
+        "jwt"
+      ]
+    },
+    {
+      "id": "skill:saml",
+      "kind": "skill",
+      "value": "saml",
+      "aliases": [
+        "saml"
+      ]
+    },
+    {
+      "id": "skill:ldap",
+      "kind": "skill",
+      "value": "ldap",
+      "aliases": [
+        "ldap"
+      ]
+    },
+    {
+      "id": "skill:keycloak",
+      "kind": "skill",
+      "value": "keycloak",
+      "aliases": [
+        "keycloak"
+      ]
+    },
+    {
+      "id": "skill:auth0",
+      "kind": "skill",
+      "value": "auth0",
+      "aliases": [
+        "auth0"
+      ]
+    },
+    {
+      "id": "skill:okta",
+      "kind": "skill",
+      "value": "okta",
+      "aliases": [
+        "okta"
+      ]
+    },
+    {
+      "id": "skill:vault",
+      "kind": "skill",
+      "value": "vault",
+      "aliases": [
+        "vault"
+      ]
+    },
+    {
+      "id": "skill:consul",
+      "kind": "skill",
+      "value": "consul",
+      "aliases": [
+        "consul"
+      ]
+    },
+    {
+      "id": "skill:nomad",
+      "kind": "skill",
+      "value": "nomad",
+      "aliases": [
+        "nomad"
+      ]
+    },
+    {
+      "id": "skill:ansible",
+      "kind": "skill",
+      "value": "ansible",
+      "aliases": [
+        "ansible"
+      ]
+    },
+    {
+      "id": "skill:puppet",
+      "kind": "skill",
+      "value": "puppet",
+      "aliases": [
+        "puppet"
+      ]
+    },
+    {
+      "id": "skill:chef",
+      "kind": "skill",
+      "value": "chef",
+      "aliases": [
+        "chef"
+      ]
+    },
+    {
+      "id": "skill:saltstack",
+      "kind": "skill",
+      "value": "saltstack",
+      "aliases": [
+        "saltstack"
+      ]
+    },
+    {
+      "id": "skill:pulumi",
+      "kind": "skill",
+      "value": "pulumi",
+      "aliases": [
+        "pulumi"
+      ]
+    },
+    {
+      "id": "skill:cloudformation",
+      "kind": "skill",
+      "value": "cloudformation",
+      "aliases": [
+        "cloudformation"
+      ]
+    },
+    {
+      "id": "skill:cdk",
+      "kind": "skill",
+      "value": "cdk",
+      "aliases": [
+        "cdk"
+      ]
+    },
+    {
+      "id": "skill:helm",
+      "kind": "skill",
+      "value": "helm",
+      "aliases": [
+        "helm"
+      ]
+    },
+    {
+      "id": "skill:argo cd",
+      "kind": "skill",
+      "value": "argo cd",
+      "aliases": [
+        "argo cd"
+      ]
+    },
+    {
+      "id": "skill:flux",
+      "kind": "skill",
+      "value": "flux",
+      "aliases": [
+        "flux"
+      ]
+    },
+    {
+      "id": "skill:istio",
+      "kind": "skill",
+      "value": "istio",
+      "aliases": [
+        "istio"
+      ]
+    },
+    {
+      "id": "skill:linkerd",
+      "kind": "skill",
+      "value": "linkerd",
+      "aliases": [
+        "linkerd"
+      ]
+    },
+    {
+      "id": "skill:envoy",
+      "kind": "skill",
+      "value": "envoy",
+      "aliases": [
+        "envoy"
+      ]
+    },
+    {
+      "id": "skill:nginx",
+      "kind": "skill",
+      "value": "nginx",
+      "aliases": [
+        "nginx"
+      ]
+    },
+    {
+      "id": "skill:apache",
+      "kind": "skill",
+      "value": "apache",
+      "aliases": [
+        "apache"
+      ]
+    },
+    {
+      "id": "skill:haproxy",
+      "kind": "skill",
+      "value": "haproxy",
+      "aliases": [
+        "haproxy"
+      ]
+    },
+    {
+      "id": "skill:caddy",
+      "kind": "skill",
+      "value": "caddy",
+      "aliases": [
+        "caddy"
+      ]
+    },
+    {
+      "id": "skill:linux",
+      "kind": "skill",
+      "value": "linux",
+      "aliases": [
+        "linux"
+      ]
+    },
+    {
+      "id": "skill:unix",
+      "kind": "skill",
+      "value": "unix",
+      "aliases": [
+        "unix"
+      ]
+    },
+    {
+      "id": "skill:bash",
+      "kind": "skill",
+      "value": "bash",
+      "aliases": [
+        "bash"
+      ]
+    },
+    {
+      "id": "skill:powershell",
+      "kind": "skill",
+      "value": "powershell",
+      "aliases": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "skill:zsh",
+      "kind": "skill",
+      "value": "zsh",
+      "aliases": [
+        "zsh"
+      ]
+    },
+    {
+      "id": "skill:git",
+      "kind": "skill",
+      "value": "git",
+      "aliases": [
+        "git"
+      ]
+    },
+    {
+      "id": "skill:github actions",
+      "kind": "skill",
+      "value": "github actions",
+      "aliases": [
+        "github actions",
+        "GHA"
+      ]
+    },
+    {
+      "id": "skill:gitlab ci",
+      "kind": "skill",
+      "value": "gitlab ci",
+      "aliases": [
+        "gitlab ci"
+      ]
+    },
+    {
+      "id": "skill:jenkins",
+      "kind": "skill",
+      "value": "jenkins",
+      "aliases": [
+        "jenkins"
+      ]
+    },
+    {
+      "id": "skill:circleci",
+      "kind": "skill",
+      "value": "circleci",
+      "aliases": [
+        "circleci"
+      ]
+    },
+    {
+      "id": "skill:buildkite",
+      "kind": "skill",
+      "value": "buildkite",
+      "aliases": [
+        "buildkite"
+      ]
+    },
+    {
+      "id": "skill:tekton",
+      "kind": "skill",
+      "value": "tekton",
+      "aliases": [
+        "tekton"
+      ]
+    },
+    {
+      "id": "skill:prometheus",
+      "kind": "skill",
+      "value": "prometheus",
+      "aliases": [
+        "prometheus"
+      ]
+    },
+    {
+      "id": "skill:grafana",
+      "kind": "skill",
+      "value": "grafana",
+      "aliases": [
+        "grafana"
+      ]
+    },
+    {
+      "id": "skill:opentelemetry",
+      "kind": "skill",
+      "value": "opentelemetry",
+      "aliases": [
+        "opentelemetry",
+        "OTel"
+      ]
+    },
+    {
+      "id": "skill:jaeger",
+      "kind": "skill",
+      "value": "jaeger",
+      "aliases": [
+        "jaeger"
+      ]
+    },
+    {
+      "id": "skill:zipkin",
+      "kind": "skill",
+      "value": "zipkin",
+      "aliases": [
+        "zipkin"
+      ]
+    },
+    {
+      "id": "skill:datadog",
+      "kind": "skill",
+      "value": "datadog",
+      "aliases": [
+        "datadog"
+      ]
+    },
+    {
+      "id": "skill:new relic",
+      "kind": "skill",
+      "value": "new relic",
+      "aliases": [
+        "new relic"
+      ]
+    },
+    {
+      "id": "skill:sentry",
+      "kind": "skill",
+      "value": "sentry",
+      "aliases": [
+        "sentry"
+      ]
+    },
+    {
+      "id": "skill:elasticsearch",
+      "kind": "skill",
+      "value": "elasticsearch",
+      "aliases": [
+        "elasticsearch"
+      ]
+    },
+    {
+      "id": "skill:opensearch",
+      "kind": "skill",
+      "value": "opensearch",
+      "aliases": [
+        "opensearch"
+      ]
+    },
+    {
+      "id": "skill:splunk",
+      "kind": "skill",
+      "value": "splunk",
+      "aliases": [
+        "splunk"
+      ]
+    },
+    {
+      "id": "skill:loki",
+      "kind": "skill",
+      "value": "loki",
+      "aliases": [
+        "loki"
+      ]
+    },
+    {
+      "id": "skill:tempo",
+      "kind": "skill",
+      "value": "tempo",
+      "aliases": [
+        "tempo"
+      ]
+    },
+    {
+      "id": "skill:pytest",
+      "kind": "skill",
+      "value": "pytest",
+      "aliases": [
+        "pytest"
+      ]
+    },
+    {
+      "id": "skill:unittest",
+      "kind": "skill",
+      "value": "unittest",
+      "aliases": [
+        "unittest"
+      ]
+    },
+    {
+      "id": "skill:hypothesis",
+      "kind": "skill",
+      "value": "hypothesis",
+      "aliases": [
+        "hypothesis"
+      ]
+    },
+    {
+      "id": "skill:locust",
+      "kind": "skill",
+      "value": "locust",
+      "aliases": [
+        "locust"
+      ]
+    },
+    {
+      "id": "skill:k6",
+      "kind": "skill",
+      "value": "k6",
+      "aliases": [
+        "k6"
+      ]
+    },
+    {
+      "id": "skill:jmeter",
+      "kind": "skill",
+      "value": "jmeter",
+      "aliases": [
+        "jmeter"
+      ]
+    },
+    {
+      "id": "skill:postman",
+      "kind": "skill",
+      "value": "postman",
+      "aliases": [
+        "postman"
+      ]
+    },
+    {
+      "id": "skill:insomnia",
+      "kind": "skill",
+      "value": "insomnia",
+      "aliases": [
+        "insomnia"
+      ]
+    },
+    {
+      "id": "skill:burp suite",
+      "kind": "skill",
+      "value": "burp suite",
+      "aliases": [
+        "burp suite"
+      ]
+    },
+    {
+      "id": "skill:wireshark",
+      "kind": "skill",
+      "value": "wireshark",
+      "aliases": [
+        "wireshark"
+      ]
+    },
+    {
+      "id": "skill:nmap",
+      "kind": "skill",
+      "value": "nmap",
+      "aliases": [
+        "nmap"
+      ]
+    },
+    {
+      "id": "skill:semgrep",
+      "kind": "skill",
+      "value": "semgrep",
+      "aliases": [
+        "semgrep"
+      ]
+    },
+    {
+      "id": "skill:snyk",
+      "kind": "skill",
+      "value": "snyk",
+      "aliases": [
+        "snyk"
+      ]
+    },
+    {
+      "id": "skill:trivy",
+      "kind": "skill",
+      "value": "trivy",
+      "aliases": [
+        "trivy"
+      ]
+    },
+    {
+      "id": "skill:checkov",
+      "kind": "skill",
+      "value": "checkov",
+      "aliases": [
+        "checkov"
+      ]
+    },
+    {
+      "id": "skill:owasp",
+      "kind": "skill",
+      "value": "owasp",
+      "aliases": [
+        "owasp"
+      ]
+    },
+    {
+      "id": "skill:threat modeling",
+      "kind": "skill",
+      "value": "threat modeling",
+      "aliases": [
+        "threat modeling"
+      ]
+    },
+    {
+      "id": "skill:penetration testing",
+      "kind": "skill",
+      "value": "penetration testing",
+      "aliases": [
+        "penetration testing"
+      ]
+    },
+    {
+      "id": "skill:cryptography",
+      "kind": "skill",
+      "value": "cryptography",
+      "aliases": [
+        "cryptography"
+      ]
+    },
+    {
+      "id": "skill:tls",
+      "kind": "skill",
+      "value": "tls",
+      "aliases": [
+        "tls"
+      ]
+    },
+    {
+      "id": "skill:tcp/ip",
+      "kind": "skill",
+      "value": "tcp/ip",
+      "aliases": [
+        "tcp/ip"
+      ]
+    },
+    {
+      "id": "skill:dns",
+      "kind": "skill",
+      "value": "dns",
+      "aliases": [
+        "dns"
+      ]
+    },
+    {
+      "id": "skill:http",
+      "kind": "skill",
+      "value": "http",
+      "aliases": [
+        "http"
+      ]
+    },
+    {
+      "id": "skill:http/2",
+      "kind": "skill",
+      "value": "http/2",
+      "aliases": [
+        "http/2"
+      ]
+    },
+    {
+      "id": "skill:http/3",
+      "kind": "skill",
+      "value": "http/3",
+      "aliases": [
+        "http/3"
+      ]
+    },
+    {
+      "id": "skill:quic",
+      "kind": "skill",
+      "value": "quic",
+      "aliases": [
+        "quic"
+      ]
+    },
+    {
+      "id": "skill:ipv6",
+      "kind": "skill",
+      "value": "ipv6",
+      "aliases": [
+        "ipv6"
+      ]
+    },
+    {
+      "id": "skill:bgp",
+      "kind": "skill",
+      "value": "bgp",
+      "aliases": [
+        "bgp"
+      ]
+    },
+    {
+      "id": "skill:ebpf",
+      "kind": "skill",
+      "value": "ebpf",
+      "aliases": [
+        "ebpf"
+      ]
+    },
+    {
+      "id": "skill:dpdk",
+      "kind": "skill",
+      "value": "dpdk",
+      "aliases": [
+        "dpdk"
+      ]
+    },
+    {
+      "id": "skill:webassembly",
+      "kind": "skill",
+      "value": "webassembly",
+      "aliases": [
+        "webassembly"
+      ]
+    },
+    {
+      "id": "skill:wasm",
+      "kind": "skill",
+      "value": "wasm",
+      "aliases": [
+        "wasm"
+      ]
+    },
+    {
+      "id": "skill:assembly",
+      "kind": "skill",
+      "value": "assembly",
+      "aliases": [
+        "assembly"
+      ]
+    },
+    {
+      "id": "skill:llvm",
+      "kind": "skill",
+      "value": "llvm",
+      "aliases": [
+        "llvm"
+      ]
+    },
+    {
+      "id": "skill:gcc",
+      "kind": "skill",
+      "value": "gcc",
+      "aliases": [
+        "gcc"
+      ]
+    },
+    {
+      "id": "skill:cmake",
+      "kind": "skill",
+      "value": "cmake",
+      "aliases": [
+        "cmake"
+      ]
+    },
+    {
+      "id": "skill:bazel",
+      "kind": "skill",
+      "value": "bazel",
+      "aliases": [
+        "bazel"
+      ]
+    },
+    {
+      "id": "skill:make",
+      "kind": "skill",
+      "value": "make",
+      "aliases": [
+        "make"
+      ]
+    },
+    {
+      "id": "skill:nix",
+      "kind": "skill",
+      "value": "nix",
+      "aliases": [
+        "nix"
+      ]
+    },
+    {
+      "id": "skill:guix",
+      "kind": "skill",
+      "value": "guix",
+      "aliases": [
+        "guix"
+      ]
+    },
+    {
+      "id": "skill:gradle",
+      "kind": "skill",
+      "value": "gradle",
+      "aliases": [
+        "gradle"
+      ]
+    },
+    {
+      "id": "skill:maven",
+      "kind": "skill",
+      "value": "maven",
+      "aliases": [
+        "maven"
+      ]
+    },
+    {
+      "id": "skill:sbt",
+      "kind": "skill",
+      "value": "sbt",
+      "aliases": [
+        "sbt"
+      ]
+    },
+    {
+      "id": "skill:spring",
+      "kind": "skill",
+      "value": "spring",
+      "aliases": [
+        "spring"
+      ]
+    },
+    {
+      "id": "skill:spring boot",
+      "kind": "skill",
+      "value": "spring boot",
+      "aliases": [
+        "spring boot"
+      ]
+    },
+    {
+      "id": "skill:quarkus",
+      "kind": "skill",
+      "value": "quarkus",
+      "aliases": [
+        "quarkus"
+      ]
+    },
+    {
+      "id": "skill:micronaut",
+      "kind": "skill",
+      "value": "micronaut",
+      "aliases": [
+        "micronaut"
+      ]
+    },
+    {
+      "id": "skill:django",
+      "kind": "skill",
+      "value": "django",
+      "aliases": [
+        "django"
+      ]
+    },
+    {
+      "id": "skill:flask",
+      "kind": "skill",
+      "value": "flask",
+      "aliases": [
+        "flask"
+      ]
+    },
+    {
+      "id": "skill:starlette",
+      "kind": "skill",
+      "value": "starlette",
+      "aliases": [
+        "starlette"
+      ]
+    },
+    {
+      "id": "skill:litestar",
+      "kind": "skill",
+      "value": "litestar",
+      "aliases": [
+        "litestar"
+      ]
+    },
+    {
+      "id": "skill:pydantic",
+      "kind": "skill",
+      "value": "pydantic",
+      "aliases": [
+        "pydantic"
+      ]
+    },
+    {
+      "id": "skill:sqlalchemy",
+      "kind": "skill",
+      "value": "sqlalchemy",
+      "aliases": [
+        "sqlalchemy"
+      ]
+    },
+    {
+      "id": "skill:alembic",
+      "kind": "skill",
+      "value": "alembic",
+      "aliases": [
+        "alembic"
+      ]
+    },
+    {
+      "id": "skill:celery",
+      "kind": "skill",
+      "value": "celery",
+      "aliases": [
+        "celery"
+      ]
+    },
+    {
+      "id": "skill:dramatiq",
+      "kind": "skill",
+      "value": "dramatiq",
+      "aliases": [
+        "dramatiq"
+      ]
+    },
+    {
+      "id": "skill:temporal",
+      "kind": "skill",
+      "value": "temporal",
+      "aliases": [
+        "temporal"
+      ]
+    },
+    {
+      "id": "skill:langchain",
+      "kind": "skill",
+      "value": "langchain",
+      "aliases": [
+        "langchain",
+        "LangChain"
+      ]
+    },
+    {
+      "id": "skill:langgraph",
+      "kind": "skill",
+      "value": "langgraph",
+      "aliases": [
+        "langgraph"
+      ]
+    },
+    {
+      "id": "skill:llamaindex",
+      "kind": "skill",
+      "value": "llamaindex",
+      "aliases": [
+        "llamaindex",
+        "Llama Index"
+      ]
+    },
+    {
+      "id": "skill:haystack",
+      "kind": "skill",
+      "value": "haystack",
+      "aliases": [
+        "haystack"
+      ]
+    },
+    {
+      "id": "skill:semantic kernel",
+      "kind": "skill",
+      "value": "semantic kernel",
+      "aliases": [
+        "semantic kernel"
+      ]
+    },
+    {
+      "id": "skill:pydantic ai",
+      "kind": "skill",
+      "value": "pydantic ai",
+      "aliases": [
+        "pydantic ai"
+      ]
+    },
+    {
+      "id": "skill:dspy",
+      "kind": "skill",
+      "value": "dspy",
+      "aliases": [
+        "dspy"
+      ]
+    },
+    {
+      "id": "skill:autogen",
+      "kind": "skill",
+      "value": "autogen",
+      "aliases": [
+        "autogen"
+      ]
+    },
+    {
+      "id": "skill:crewai",
+      "kind": "skill",
+      "value": "crewai",
+      "aliases": [
+        "crewai"
+      ]
+    },
+    {
+      "id": "skill:retrieval augmented generation",
+      "kind": "skill",
+      "value": "retrieval augmented generation",
+      "aliases": [
+        "retrieval augmented generation",
+        "RAG",
+        "retrieval-augmented generation"
+      ]
+    },
+    {
+      "id": "skill:large language models",
+      "kind": "skill",
+      "value": "large language models",
+      "aliases": [
+        "large language models",
+        "LLM",
+        "LLMs",
+        "large language model"
+      ]
+    },
+    {
+      "id": "skill:llm evaluation",
+      "kind": "skill",
+      "value": "llm evaluation",
+      "aliases": [
+        "llm evaluation",
+        "LLM evals",
+        "model evaluations"
+      ]
+    },
+    {
+      "id": "skill:prompt engineering",
+      "kind": "skill",
+      "value": "prompt engineering",
+      "aliases": [
+        "prompt engineering"
+      ]
+    },
+    {
+      "id": "skill:fine tuning",
+      "kind": "skill",
+      "value": "fine tuning",
+      "aliases": [
+        "fine tuning",
+        "fine-tuning",
+        "finetuning"
+      ]
+    },
+    {
+      "id": "skill:lora",
+      "kind": "skill",
+      "value": "lora",
+      "aliases": [
+        "lora"
+      ]
+    },
+    {
+      "id": "skill:qlora",
+      "kind": "skill",
+      "value": "qlora",
+      "aliases": [
+        "qlora"
+      ]
+    },
+    {
+      "id": "skill:reinforcement learning",
+      "kind": "skill",
+      "value": "reinforcement learning",
+      "aliases": [
+        "reinforcement learning",
+        "RL"
+      ]
+    },
+    {
+      "id": "skill:supervised learning",
+      "kind": "skill",
+      "value": "supervised learning",
+      "aliases": [
+        "supervised learning"
+      ]
+    },
+    {
+      "id": "skill:deep learning",
+      "kind": "skill",
+      "value": "deep learning",
+      "aliases": [
+        "deep learning"
+      ]
+    },
+    {
+      "id": "skill:computer vision",
+      "kind": "skill",
+      "value": "computer vision",
+      "aliases": [
+        "computer vision",
+        "CV models"
+      ]
+    },
+    {
+      "id": "skill:natural language processing",
+      "kind": "skill",
+      "value": "natural language processing",
+      "aliases": [
+        "natural language processing",
+        "NLP"
+      ]
+    },
+    {
+      "id": "skill:speech recognition",
+      "kind": "skill",
+      "value": "speech recognition",
+      "aliases": [
+        "speech recognition"
+      ]
+    },
+    {
+      "id": "skill:information retrieval",
+      "kind": "skill",
+      "value": "information retrieval",
+      "aliases": [
+        "information retrieval"
+      ]
+    },
+    {
+      "id": "skill:vector search",
+      "kind": "skill",
+      "value": "vector search",
+      "aliases": [
+        "vector search"
+      ]
+    },
+    {
+      "id": "skill:pgvector",
+      "kind": "skill",
+      "value": "pgvector",
+      "aliases": [
+        "pgvector"
+      ]
+    },
+    {
+      "id": "skill:faiss",
+      "kind": "skill",
+      "value": "faiss",
+      "aliases": [
+        "faiss"
+      ]
+    },
+    {
+      "id": "skill:milvus",
+      "kind": "skill",
+      "value": "milvus",
+      "aliases": [
+        "milvus"
+      ]
+    },
+    {
+      "id": "skill:qdrant",
+      "kind": "skill",
+      "value": "qdrant",
+      "aliases": [
+        "qdrant"
+      ]
+    },
+    {
+      "id": "skill:weaviate",
+      "kind": "skill",
+      "value": "weaviate",
+      "aliases": [
+        "weaviate"
+      ]
+    },
+    {
+      "id": "skill:pinecone",
+      "kind": "skill",
+      "value": "pinecone",
+      "aliases": [
+        "pinecone"
+      ]
+    },
+    {
+      "id": "skill:chroma",
+      "kind": "skill",
+      "value": "chroma",
+      "aliases": [
+        "chroma"
+      ]
+    },
+    {
+      "id": "skill:lancedb",
+      "kind": "skill",
+      "value": "lancedb",
+      "aliases": [
+        "lancedb"
+      ]
+    },
+    {
+      "id": "skill:knowledge graphs",
+      "kind": "skill",
+      "value": "knowledge graphs",
+      "aliases": [
+        "knowledge graphs"
+      ]
+    },
+    {
+      "id": "skill:neo4j",
+      "kind": "skill",
+      "value": "neo4j",
+      "aliases": [
+        "neo4j"
+      ]
+    },
+    {
+      "id": "skill:neptune",
+      "kind": "skill",
+      "value": "neptune",
+      "aliases": [
+        "neptune"
+      ]
+    },
+    {
+      "id": "skill:rdf",
+      "kind": "skill",
+      "value": "rdf",
+      "aliases": [
+        "rdf"
+      ]
+    },
+    {
+      "id": "skill:sparql",
+      "kind": "skill",
+      "value": "sparql",
+      "aliases": [
+        "sparql"
+      ]
+    },
+    {
+      "id": "skill:cypher",
+      "kind": "skill",
+      "value": "cypher",
+      "aliases": [
+        "cypher"
+      ]
+    },
+    {
+      "id": "skill:mlflow",
+      "kind": "skill",
+      "value": "mlflow",
+      "aliases": [
+        "mlflow"
+      ]
+    },
+    {
+      "id": "skill:kubeflow",
+      "kind": "skill",
+      "value": "kubeflow",
+      "aliases": [
+        "kubeflow"
+      ]
+    },
+    {
+      "id": "skill:bentoml",
+      "kind": "skill",
+      "value": "bentoml",
+      "aliases": [
+        "bentoml"
+      ]
+    },
+    {
+      "id": "skill:seldon",
+      "kind": "skill",
+      "value": "seldon",
+      "aliases": [
+        "seldon"
+      ]
+    },
+    {
+      "id": "skill:feast",
+      "kind": "skill",
+      "value": "feast",
+      "aliases": [
+        "feast"
+      ]
+    },
+    {
+      "id": "skill:dvc",
+      "kind": "skill",
+      "value": "dvc",
+      "aliases": [
+        "dvc"
+      ]
+    },
+    {
+      "id": "skill:weights and biases",
+      "kind": "skill",
+      "value": "weights and biases",
+      "aliases": [
+        "weights and biases",
+        "W&B",
+        "wandb"
+      ]
+    },
+    {
+      "id": "skill:optuna",
+      "kind": "skill",
+      "value": "optuna",
+      "aliases": [
+        "optuna"
+      ]
+    },
+    {
+      "id": "skill:hyperopt",
+      "kind": "skill",
+      "value": "hyperopt",
+      "aliases": [
+        "hyperopt"
+      ]
+    },
+    {
+      "id": "skill:evidently",
+      "kind": "skill",
+      "value": "evidently",
+      "aliases": [
+        "evidently"
+      ]
+    },
+    {
+      "id": "skill:whylogs",
+      "kind": "skill",
+      "value": "whylogs",
+      "aliases": [
+        "whylogs"
+      ]
+    },
+    {
+      "id": "skill:arize",
+      "kind": "skill",
+      "value": "arize",
+      "aliases": [
+        "arize"
+      ]
+    },
+    {
+      "id": "skill:fiddler",
+      "kind": "skill",
+      "value": "fiddler",
+      "aliases": [
+        "fiddler"
+      ]
+    },
+    {
+      "id": "skill:streamlit",
+      "kind": "skill",
+      "value": "streamlit",
+      "aliases": [
+        "streamlit"
+      ]
+    },
+    {
+      "id": "skill:gradio",
+      "kind": "skill",
+      "value": "gradio",
+      "aliases": [
+        "gradio"
+      ]
+    },
+    {
+      "id": "skill:dash",
+      "kind": "skill",
+      "value": "dash",
+      "aliases": [
+        "dash"
+      ]
+    },
+    {
+      "id": "skill:superset",
+      "kind": "skill",
+      "value": "superset",
+      "aliases": [
+        "superset"
+      ]
+    },
+    {
+      "id": "skill:metabase",
+      "kind": "skill",
+      "value": "metabase",
+      "aliases": [
+        "metabase"
+      ]
+    },
+    {
+      "id": "skill:tableau",
+      "kind": "skill",
+      "value": "tableau",
+      "aliases": [
+        "tableau"
+      ]
+    },
+    {
+      "id": "skill:power bi",
+      "kind": "skill",
+      "value": "power bi",
+      "aliases": [
+        "power bi"
+      ]
+    },
+    {
+      "id": "skill:looker",
+      "kind": "skill",
+      "value": "looker",
+      "aliases": [
+        "looker"
+      ]
+    },
+    {
+      "id": "skill:amplitude",
+      "kind": "skill",
+      "value": "amplitude",
+      "aliases": [
+        "amplitude"
+      ]
+    },
+    {
+      "id": "skill:mixpanel",
+      "kind": "skill",
+      "value": "mixpanel",
+      "aliases": [
+        "mixpanel"
+      ]
+    },
+    {
+      "id": "skill:segment",
+      "kind": "skill",
+      "value": "segment",
+      "aliases": [
+        "segment"
+      ]
+    },
+    {
+      "id": "skill:rudderstack",
+      "kind": "skill",
+      "value": "rudderstack",
+      "aliases": [
+        "rudderstack"
+      ]
+    },
+    {
+      "id": "skill:launchdarkly",
+      "kind": "skill",
+      "value": "launchdarkly",
+      "aliases": [
+        "launchdarkly"
+      ]
+    },
+    {
+      "id": "skill:optimizely",
+      "kind": "skill",
+      "value": "optimizely",
+      "aliases": [
+        "optimizely"
+      ]
+    },
+    {
+      "id": "skill:statsig",
+      "kind": "skill",
+      "value": "statsig",
+      "aliases": [
+        "statsig"
+      ]
+    },
+    {
+      "id": "skill:a/b testing",
+      "kind": "skill",
+      "value": "a/b testing",
+      "aliases": [
+        "a/b testing",
+        "AB testing"
+      ]
+    },
+    {
+      "id": "skill:statistics",
+      "kind": "skill",
+      "value": "statistics",
+      "aliases": [
+        "statistics"
+      ]
+    },
+    {
+      "id": "skill:causal inference",
+      "kind": "skill",
+      "value": "causal inference",
+      "aliases": [
+        "causal inference"
+      ]
+    },
+    {
+      "id": "skill:experimentation",
+      "kind": "skill",
+      "value": "experimentation",
+      "aliases": [
+        "experimentation"
+      ]
+    },
+    {
+      "id": "skill:accessibility",
+      "kind": "skill",
+      "value": "accessibility",
+      "aliases": [
+        "accessibility"
+      ]
+    },
+    {
+      "id": "skill:wcag",
+      "kind": "skill",
+      "value": "wcag",
+      "aliases": [
+        "wcag"
+      ]
+    },
+    {
+      "id": "skill:user research",
+      "kind": "skill",
+      "value": "user research",
+      "aliases": [
+        "user research"
+      ]
+    },
+    {
+      "id": "skill:usability testing",
+      "kind": "skill",
+      "value": "usability testing",
+      "aliases": [
+        "usability testing"
+      ]
+    },
+    {
+      "id": "skill:design systems",
+      "kind": "skill",
+      "value": "design systems",
+      "aliases": [
+        "design systems"
+      ]
+    },
+    {
+      "id": "skill:interaction design",
+      "kind": "skill",
+      "value": "interaction design",
+      "aliases": [
+        "interaction design"
+      ]
+    },
+    {
+      "id": "skill:information architecture",
+      "kind": "skill",
+      "value": "information architecture",
+      "aliases": [
+        "information architecture"
+      ]
+    },
+    {
+      "id": "skill:product discovery",
+      "kind": "skill",
+      "value": "product discovery",
+      "aliases": [
+        "product discovery"
+      ]
+    },
+    {
+      "id": "skill:roadmapping",
+      "kind": "skill",
+      "value": "roadmapping",
+      "aliases": [
+        "roadmapping"
+      ]
+    },
+    {
+      "id": "skill:stakeholder management",
+      "kind": "skill",
+      "value": "stakeholder management",
+      "aliases": [
+        "stakeholder management"
+      ]
+    },
+    {
+      "id": "skill:agile",
+      "kind": "skill",
+      "value": "agile",
+      "aliases": [
+        "agile"
+      ]
+    },
+    {
+      "id": "skill:scrum",
+      "kind": "skill",
+      "value": "scrum",
+      "aliases": [
+        "scrum"
+      ]
+    },
+    {
+      "id": "skill:kanban",
+      "kind": "skill",
+      "value": "kanban",
+      "aliases": [
+        "kanban"
+      ]
+    },
+    {
+      "id": "skill:jira",
+      "kind": "skill",
+      "value": "jira",
+      "aliases": [
+        "jira"
+      ]
+    },
+    {
+      "id": "skill:linear",
+      "kind": "skill",
+      "value": "linear",
+      "aliases": [
+        "linear"
+      ]
+    },
+    {
+      "id": "skill:notion",
+      "kind": "skill",
+      "value": "notion",
+      "aliases": [
+        "notion"
+      ]
+    },
+    {
+      "id": "skill:confluence",
+      "kind": "skill",
+      "value": "confluence",
+      "aliases": [
+        "confluence"
+      ]
+    },
+    {
+      "id": "skill:salesforce",
+      "kind": "skill",
+      "value": "salesforce",
+      "aliases": [
+        "salesforce"
+      ]
+    },
+    {
+      "id": "skill:hubspot",
+      "kind": "skill",
+      "value": "hubspot",
+      "aliases": [
+        "hubspot"
+      ]
+    },
+    {
+      "id": "skill:zendesk",
+      "kind": "skill",
+      "value": "zendesk",
+      "aliases": [
+        "zendesk"
+      ]
+    },
+    {
+      "id": "skill:intercom",
+      "kind": "skill",
+      "value": "intercom",
+      "aliases": [
+        "intercom"
+      ]
+    },
+    {
+      "id": "skill:technical communication",
+      "kind": "skill",
+      "value": "technical communication",
+      "aliases": [
+        "technical communication"
+      ]
+    },
+    {
+      "id": "skill:api documentation",
+      "kind": "skill",
+      "value": "api documentation",
+      "aliases": [
+        "api documentation"
+      ]
+    },
+    {
+      "id": "skill:openapi",
+      "kind": "skill",
+      "value": "openapi",
+      "aliases": [
+        "openapi"
+      ]
+    },
+    {
+      "id": "skill:asyncapi",
+      "kind": "skill",
+      "value": "asyncapi",
+      "aliases": [
+        "asyncapi"
+      ]
+    },
+    {
+      "id": "skill:json schema",
+      "kind": "skill",
+      "value": "json schema",
+      "aliases": [
+        "json schema"
+      ]
+    },
+    {
+      "id": "skill:markdown",
+      "kind": "skill",
+      "value": "markdown",
+      "aliases": [
+        "markdown"
+      ]
+    },
+    {
+      "id": "skill:mdx",
+      "kind": "skill",
+      "value": "mdx",
+      "aliases": [
+        "mdx"
+      ]
+    },
+    {
+      "id": "skill:sphinx",
+      "kind": "skill",
+      "value": "sphinx",
+      "aliases": [
+        "sphinx"
+      ]
+    },
+    {
+      "id": "skill:mkdocs",
+      "kind": "skill",
+      "value": "mkdocs",
+      "aliases": [
+        "mkdocs"
+      ]
+    },
+    {
+      "id": "skill:docusaurus",
+      "kind": "skill",
+      "value": "docusaurus",
+      "aliases": [
+        "docusaurus"
+      ]
+    },
+    {
+      "id": "skill:communication",
+      "kind": "skill",
+      "value": "communication",
+      "aliases": [
+        "communication"
+      ]
+    },
+    {
+      "id": "skill:evaluations",
+      "kind": "skill",
+      "value": "evaluations",
+      "aliases": [
+        "evaluations"
+      ]
+    },
+    {
+      "id": "location:bengaluru",
+      "kind": "location",
+      "value": "bengaluru",
+      "aliases": [
+        "bengaluru",
+        "bangalore"
+      ]
+    },
+    {
+      "id": "location:gurugram",
+      "kind": "location",
+      "value": "gurugram",
+      "aliases": [
+        "gurugram",
+        "gurgaon"
+      ]
+    },
+    {
+      "id": "location:mumbai",
+      "kind": "location",
+      "value": "mumbai",
+      "aliases": [
+        "mumbai",
+        "bombay"
+      ]
+    },
+    {
+      "id": "location:chennai",
+      "kind": "location",
+      "value": "chennai",
+      "aliases": [
+        "chennai",
+        "madras"
+      ]
+    },
+    {
+      "id": "location:kolkata",
+      "kind": "location",
+      "value": "kolkata",
+      "aliases": [
+        "kolkata",
+        "calcutta"
+      ]
+    },
+    {
+      "id": "location:delhi",
+      "kind": "location",
+      "value": "delhi",
+      "aliases": [
+        "delhi"
+      ]
+    },
+    {
+      "id": "location:noida",
+      "kind": "location",
+      "value": "noida",
+      "aliases": [
+        "noida"
+      ]
+    },
+    {
+      "id": "location:pune",
+      "kind": "location",
+      "value": "pune",
+      "aliases": [
+        "pune"
+      ]
+    },
+    {
+      "id": "location:hyderabad",
+      "kind": "location",
+      "value": "hyderabad",
+      "aliases": [
+        "hyderabad"
+      ]
+    },
+    {
+      "id": "location:ahmedabad",
+      "kind": "location",
+      "value": "ahmedabad",
+      "aliases": [
+        "ahmedabad"
+      ]
+    },
+    {
+      "id": "location:jaipur",
+      "kind": "location",
+      "value": "jaipur",
+      "aliases": [
+        "jaipur"
+      ]
+    },
+    {
+      "id": "location:kochi",
+      "kind": "location",
+      "value": "kochi",
+      "aliases": [
+        "kochi",
+        "cochin"
+      ]
+    },
+    {
+      "id": "location:indore",
+      "kind": "location",
+      "value": "indore",
+      "aliases": [
+        "indore"
+      ]
+    },
+    {
+      "id": "location:chandigarh",
+      "kind": "location",
+      "value": "chandigarh",
+      "aliases": [
+        "chandigarh"
+      ]
+    },
+    {
+      "id": "location:lucknow",
+      "kind": "location",
+      "value": "lucknow",
+      "aliases": [
+        "lucknow"
+      ]
+    },
+    {
+      "id": "location:london",
+      "kind": "location",
+      "value": "london",
+      "aliases": [
+        "london"
+      ]
+    },
+    {
+      "id": "location:berlin",
+      "kind": "location",
+      "value": "berlin",
+      "aliases": [
+        "berlin"
+      ]
+    },
+    {
+      "id": "location:amsterdam",
+      "kind": "location",
+      "value": "amsterdam",
+      "aliases": [
+        "amsterdam"
+      ]
+    },
+    {
+      "id": "location:paris",
+      "kind": "location",
+      "value": "paris",
+      "aliases": [
+        "paris"
+      ]
+    },
+    {
+      "id": "location:dublin",
+      "kind": "location",
+      "value": "dublin",
+      "aliases": [
+        "dublin"
+      ]
+    },
+    {
+      "id": "location:singapore",
+      "kind": "location",
+      "value": "singapore",
+      "aliases": [
+        "singapore"
+      ]
+    },
+    {
+      "id": "location:dubai",
+      "kind": "location",
+      "value": "dubai",
+      "aliases": [
+        "dubai"
+      ]
+    },
+    {
+      "id": "location:toronto",
+      "kind": "location",
+      "value": "toronto",
+      "aliases": [
+        "toronto"
+      ]
+    },
+    {
+      "id": "location:vancouver",
+      "kind": "location",
+      "value": "vancouver",
+      "aliases": [
+        "vancouver"
+      ]
+    },
+    {
+      "id": "location:san francisco",
+      "kind": "location",
+      "value": "san francisco",
+      "aliases": [
+        "san francisco",
+        "SF"
+      ]
+    },
+    {
+      "id": "location:new york",
+      "kind": "location",
+      "value": "new york",
+      "aliases": [
+        "new york",
+        "NYC"
+      ]
+    },
+    {
+      "id": "location:seattle",
+      "kind": "location",
+      "value": "seattle",
+      "aliases": [
+        "seattle"
+      ]
+    },
+    {
+      "id": "location:austin",
+      "kind": "location",
+      "value": "austin",
+      "aliases": [
+        "austin"
+      ]
+    },
+    {
+      "id": "location:boston",
+      "kind": "location",
+      "value": "boston",
+      "aliases": [
+        "boston"
+      ]
+    },
+    {
+      "id": "location:sydney",
+      "kind": "location",
+      "value": "sydney",
+      "aliases": [
+        "sydney"
+      ]
+    },
+    {
+      "id": "location:melbourne",
+      "kind": "location",
+      "value": "melbourne",
+      "aliases": [
+        "melbourne"
+      ]
+    },
+    {
+      "id": "location:tokyo",
+      "kind": "location",
+      "value": "tokyo",
+      "aliases": [
+        "tokyo"
+      ]
+    },
+    {
+      "id": "location:seoul",
+      "kind": "location",
+      "value": "seoul",
+      "aliases": [
+        "seoul"
+      ]
+    },
+    {
+      "id": "location:zurich",
+      "kind": "location",
+      "value": "zurich",
+      "aliases": [
+        "zurich"
+      ]
+    },
+    {
+      "id": "location:stockholm",
+      "kind": "location",
+      "value": "stockholm",
+      "aliases": [
+        "stockholm"
+      ]
+    },
+    {
+      "id": "responsibility:ai infrastructure",
+      "kind": "responsibility",
+      "value": "ai infrastructure",
+      "aliases": [
+        "ai infrastructure",
+        "agent infrastructure"
+      ]
+    },
+    {
+      "id": "responsibility:backend services",
+      "kind": "responsibility",
+      "value": "backend services",
+      "aliases": [
+        "backend services",
+        "server-side services"
+      ]
+    },
+    {
+      "id": "responsibility:distributed systems",
+      "kind": "responsibility",
+      "value": "distributed systems",
+      "aliases": [
+        "distributed systems"
+      ]
+    },
+    {
+      "id": "responsibility:model deployment",
+      "kind": "responsibility",
+      "value": "model deployment",
+      "aliases": [
+        "model deployment"
+      ]
+    },
+    {
+      "id": "responsibility:data pipelines",
+      "kind": "responsibility",
+      "value": "data pipelines",
+      "aliases": [
+        "data pipelines",
+        "ETL pipelines"
+      ]
+    },
+    {
+      "id": "responsibility:evaluation infrastructure",
+      "kind": "responsibility",
+      "value": "evaluation infrastructure",
+      "aliases": [
+        "evaluation infrastructure",
+        "evaluation pipelines"
+      ]
+    },
+    {
+      "id": "responsibility:developer tooling",
+      "kind": "responsibility",
+      "value": "developer tooling",
+      "aliases": [
+        "developer tooling"
+      ]
+    },
+    {
+      "id": "responsibility:cloud reliability",
+      "kind": "responsibility",
+      "value": "cloud reliability",
+      "aliases": [
+        "cloud reliability"
+      ]
+    },
+    {
+      "id": "responsibility:observability",
+      "kind": "responsibility",
+      "value": "observability",
+      "aliases": [
+        "observability"
+      ]
+    },
+    {
+      "id": "responsibility:incident response",
+      "kind": "responsibility",
+      "value": "incident response",
+      "aliases": [
+        "incident response"
+      ]
+    },
+    {
+      "id": "responsibility:inference optimization",
+      "kind": "responsibility",
+      "value": "inference optimization",
+      "aliases": [
+        "inference optimization"
+      ]
+    },
+    {
+      "id": "responsibility:retrieval systems",
+      "kind": "responsibility",
+      "value": "retrieval systems",
+      "aliases": [
+        "retrieval systems"
+      ]
+    },
+    {
+      "id": "responsibility:data governance",
+      "kind": "responsibility",
+      "value": "data governance",
+      "aliases": [
+        "data governance"
+      ]
+    },
+    {
+      "id": "responsibility:privacy engineering",
+      "kind": "responsibility",
+      "value": "privacy engineering",
+      "aliases": [
+        "privacy engineering"
+      ]
+    },
+    {
+      "id": "responsibility:security architecture",
+      "kind": "responsibility",
+      "value": "security architecture",
+      "aliases": [
+        "security architecture"
+      ]
+    },
+    {
+      "id": "responsibility:frontend interfaces",
+      "kind": "responsibility",
+      "value": "frontend interfaces",
+      "aliases": [
+        "frontend interfaces"
+      ]
+    },
+    {
+      "id": "responsibility:mobile applications",
+      "kind": "responsibility",
+      "value": "mobile applications",
+      "aliases": [
+        "mobile applications"
+      ]
+    },
+    {
+      "id": "responsibility:product strategy",
+      "kind": "responsibility",
+      "value": "product strategy",
+      "aliases": [
+        "product strategy"
+      ]
+    },
+    {
+      "id": "responsibility:user experience",
+      "kind": "responsibility",
+      "value": "user experience",
+      "aliases": [
+        "user experience"
+      ]
+    },
+    {
+      "id": "responsibility:technical documentation",
+      "kind": "responsibility",
+      "value": "technical documentation",
+      "aliases": [
+        "technical documentation"
+      ]
+    },
+    {
+      "id": "responsibility:mentorship",
+      "kind": "responsibility",
+      "value": "mentorship",
+      "aliases": [
+        "mentorship"
+      ]
+    },
+    {
+      "id": "responsibility:team leadership",
+      "kind": "responsibility",
+      "value": "team leadership",
+      "aliases": [
+        "team leadership"
+      ]
+    },
+    {
+      "id": "responsibility:api design",
+      "kind": "responsibility",
+      "value": "api design",
+      "aliases": [
+        "api design"
+      ]
+    },
+    {
+      "id": "responsibility:performance engineering",
+      "kind": "responsibility",
+      "value": "performance engineering",
+      "aliases": [
+        "performance engineering"
+      ]
+    },
+    {
+      "id": "responsibility:accessibility engineering",
+      "kind": "responsibility",
+      "value": "accessibility engineering",
+      "aliases": [
+        "accessibility engineering"
+      ]
+    },
+    {
+      "id": "industry:ai",
+      "kind": "industry",
+      "value": "ai",
+      "aliases": [
+        "ai"
+      ]
+    },
+    {
+      "id": "industry:software",
+      "kind": "industry",
+      "value": "software",
+      "aliases": [
+        "software"
+      ]
+    },
+    {
+      "id": "industry:fintech",
+      "kind": "industry",
+      "value": "fintech",
+      "aliases": [
+        "fintech"
+      ]
+    },
+    {
+      "id": "industry:healthcare",
+      "kind": "industry",
+      "value": "healthcare",
+      "aliases": [
+        "healthcare",
+        "healthtech"
+      ]
+    },
+    {
+      "id": "industry:education",
+      "kind": "industry",
+      "value": "education",
+      "aliases": [
+        "education",
+        "edtech"
+      ]
+    },
+    {
+      "id": "industry:climate",
+      "kind": "industry",
+      "value": "climate",
+      "aliases": [
+        "climate",
+        "climate tech"
+      ]
+    },
+    {
+      "id": "industry:energy",
+      "kind": "industry",
+      "value": "energy",
+      "aliases": [
+        "energy"
+      ]
+    },
+    {
+      "id": "industry:robotics",
+      "kind": "industry",
+      "value": "robotics",
+      "aliases": [
+        "robotics"
+      ]
+    },
+    {
+      "id": "industry:biotech",
+      "kind": "industry",
+      "value": "biotech",
+      "aliases": [
+        "biotech"
+      ]
+    },
+    {
+      "id": "industry:ecommerce",
+      "kind": "industry",
+      "value": "ecommerce",
+      "aliases": [
+        "ecommerce"
+      ]
+    },
+    {
+      "id": "industry:gaming",
+      "kind": "industry",
+      "value": "gaming",
+      "aliases": [
+        "gaming"
+      ]
+    },
+    {
+      "id": "industry:media",
+      "kind": "industry",
+      "value": "media",
+      "aliases": [
+        "media"
+      ]
+    },
+    {
+      "id": "industry:logistics",
+      "kind": "industry",
+      "value": "logistics",
+      "aliases": [
+        "logistics"
+      ]
+    },
+    {
+      "id": "industry:manufacturing",
+      "kind": "industry",
+      "value": "manufacturing",
+      "aliases": [
+        "manufacturing"
+      ]
+    },
+    {
+      "id": "industry:agriculture",
+      "kind": "industry",
+      "value": "agriculture",
+      "aliases": [
+        "agriculture"
+      ]
+    },
+    {
+      "id": "industry:telecommunications",
+      "kind": "industry",
+      "value": "telecommunications",
+      "aliases": [
+        "telecommunications"
+      ]
+    },
+    {
+      "id": "industry:cybersecurity",
+      "kind": "industry",
+      "value": "cybersecurity",
+      "aliases": [
+        "cybersecurity"
+      ]
+    },
+    {
+      "id": "industry:developer tools",
+      "kind": "industry",
+      "value": "developer tools",
+      "aliases": [
+        "developer tools"
+      ]
+    },
+    {
+      "id": "industry:enterprise saas",
+      "kind": "industry",
+      "value": "enterprise saas",
+      "aliases": [
+        "enterprise saas"
+      ]
+    },
+    {
+      "id": "industry:consumer technology",
+      "kind": "industry",
+      "value": "consumer technology",
+      "aliases": [
+        "consumer technology"
+      ]
+    },
+    {
+      "id": "stage:seed",
+      "kind": "stage",
+      "value": "seed",
+      "aliases": [
+        "seed",
+        "pre-seed"
+      ]
+    },
+    {
+      "id": "stage:series_a",
+      "kind": "stage",
+      "value": "series_a",
+      "aliases": [
+        "series_a",
+        "series a",
+        "early-stage",
+        "early stage",
+        "startups"
+      ]
+    },
+    {
+      "id": "stage:growth",
+      "kind": "stage",
+      "value": "growth",
+      "aliases": [
+        "growth",
+        "series b",
+        "scale-up",
+        "scaleup"
+      ]
+    },
+    {
+      "id": "stage:established",
+      "kind": "stage",
+      "value": "established",
+      "aliases": [
+        "established",
+        "enterprise",
+        "large companies"
+      ]
+    }
+  ]
+}

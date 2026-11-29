@@ -16,6 +16,7 @@ export type Preference = {
   status: string;
 };
 export type Change = {
+  operation?: "replace" | "add" | "remove";
   category: string;
   value: string[];
   constraint_type: "hard" | "soft";
@@ -63,6 +64,9 @@ export type CareerTurn = {
   assistant_text?: string;
   mode?: string;
   preferences?: Change[];
+  items?: CareerItemInput[];
+  issues?: string[];
+  memory_results?: MemoryRecall;
   prior_preferences?: Preference[];
   remembered_preferences?: Preference[];
   clarification?: string | null;
@@ -81,7 +85,66 @@ export type ConversationDetail = {
   id: string;
   revision: number;
   messages: CareerTurn[];
+  next_cursor?: string | null;
 };
+export type CareerItemInput = {
+  id?: string;
+  kind:
+    | "skill"
+    | "project"
+    | "experience"
+    | "achievement"
+    | "education"
+    | "goal"
+    | "context"
+    | "avoidance";
+  title: string;
+  text: string;
+  terms: string[];
+  claim_type:
+    "experienced" | "learning" | "interest" | "aspiration" | "context";
+  constraint_type: "hard" | "soft";
+  target: "role" | "skill" | "industry" | "keyword";
+  source_type: string;
+  source_text: string;
+  source_reference?: string | null;
+  valid_from?: string | null;
+  valid_to?: string | null;
+  operation: "create" | "update" | "retract";
+};
+export type CareerItem = CareerItemInput & {
+  id: string;
+  version: number;
+  version_id: string;
+  status: string;
+  recorded_at: string;
+  superseded_at: string | null;
+};
+export type MemoryRecall = {
+  results: {
+    id: string;
+    reference: string;
+    record_id: string;
+    title: string;
+    quote: string;
+    state: string;
+    source_kind: string;
+    source_reference?: string;
+    version?: number;
+    recorded_at: string;
+    matched_terms: string[];
+  }[];
+  scope: string;
+  total: number;
+  retrieval_ms: number;
+  index: { documents: number; complete: boolean };
+  method: string;
+};
+export type MemoryPreviewHandler = (
+  changes: Change[],
+  suggestionId?: string,
+  items?: CareerItemInput[],
+) => void;
 export type ResumeChange = {
   id: "summary" | "skills" | "benchmark";
   label: string;
@@ -118,6 +181,13 @@ export type ResumeReview = {
   limitation: string;
 };
 export type Explanation = {
+  memory_evidence?: {
+    reference: string;
+    job_reference: string;
+    claim: string;
+    source_text: string;
+  }[];
+  memory_adjustments?: { avoidance_ids: string[]; deduction_points: number };
   summary: string;
   evidence: { reference: string; job_reference: string; claim: string }[];
   constraint_evidence: {
@@ -146,6 +216,7 @@ export type Match = {
   match_result_id?: string;
 };
 export type Matches = {
+  corpus_size?: number;
   search_context?: {
     work_locations: string[];
     exclusions: { term: string; constraint_type: "hard" | "soft" }[];
@@ -165,6 +236,8 @@ export type Preview = {
   before: Matches;
   after: Matches;
   current_preferences: Preference[];
+  current_items: CareerItem[];
+  proposed_items: CareerItem[];
   proposed_preferences: Preference[];
   corpus_hash: string;
   changes: {
@@ -254,6 +327,32 @@ export type Insights = {
   limitation: string;
 };
 export type Evaluation = {
+  memory_v3?: {
+    catalog_size: number;
+    extraction: {
+      cases: number;
+      precision: number;
+      recall: number;
+      exact_case_accuracy: number;
+    };
+    recall: {
+      cases: number;
+      recall_at_5: number;
+      citation_support: number;
+      mean_retrieval_ms: number;
+      unknown_query_empty: boolean;
+    };
+    expanded_matching: {
+      corpus_size: number;
+      query_count: number;
+      results: {
+        query: string;
+        precision_at_5: number;
+        recall_at_10: number;
+        ndcg_at_10: number;
+      }[];
+    };
+  };
   id: string;
   created_at: string;
   corpus_size: number;

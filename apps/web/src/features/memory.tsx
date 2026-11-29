@@ -14,7 +14,13 @@ import {
   Trash2,
 } from "lucide-react";
 import { api } from "@/lib/api";
-import type { Change, Preference, Preview } from "@/lib/types";
+import type {
+  CareerItemInput,
+  Change,
+  MemoryPreviewHandler,
+  Preference,
+  Preview,
+} from "@/lib/types";
 import { date, label, percent } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/dialog";
@@ -22,6 +28,7 @@ import { useNotice } from "@/components/providers";
 import { Empty, Loading, ErrorState, Kicker, Tag } from "./common";
 import { categories, canonical, groups } from "./constants";
 import { PreviewPanel } from "./preview";
+import { CareerKnowledge, VocabularyInput } from "./memory-knowledge";
 
 export function Memory({
   prefs,
@@ -31,7 +38,7 @@ export function Memory({
 }: {
   prefs: Preference[];
   revision: number;
-  onPreview: (c: Change[]) => void;
+  onPreview: MemoryPreviewHandler;
   pending: boolean;
 }) {
   const notice = useNotice(),
@@ -46,13 +53,20 @@ export function Memory({
     mutationFn: () =>
       api<{
         preferences: Change[];
+        items: CareerItemInput[];
+        issues: string[];
         clarification: string | null;
         mode: string;
       }>("/conversations/messages", "POST", { text }),
     onSuccess: (data) => {
-      setClarification(data.clarification ?? "");
-      if (data.preferences.length && !data.clarification) {
-        onPreview(data.preferences);
+      setClarification(
+        [data.clarification, ...data.issues].filter(Boolean).join(" "),
+      );
+      if (
+        (data.preferences.length || data.items.length) &&
+        !data.clarification
+      ) {
+        onPreview(data.preferences, undefined, data.items);
         setText("");
       }
     },
@@ -179,6 +193,11 @@ export function Memory({
           </div>
         )}
       </section>
+      <CareerKnowledge
+        revision={revision}
+        onPreview={onPreview}
+        pending={pending}
+      />
       <div className="section-heading memory-heading">
         <div>
           <h2>
@@ -387,7 +406,10 @@ export function PreferenceEditor({
     ),
     [value, setValue] = useState(preference?.value.join(", ") ?? ""),
     [hard, setHard] = useState(preference?.constraint_type === "hard"),
-    [until, setUntil] = useState(preference?.valid_to?.slice(0, 10) ?? "");
+    [until, setUntil] = useState(preference?.valid_to?.slice(0, 10) ?? ""),
+    [operation, setOperation] = useState<"replace" | "add" | "remove">(
+      "replace",
+    );
   return (
     <form
       className="form-stack"
@@ -395,6 +417,7 @@ export function PreferenceEditor({
         e.preventDefault();
         onSave({
           category,
+          operation,
           value: value
             .split(",")
             .map((v) => v.trim())
@@ -421,11 +444,36 @@ export function PreferenceEditor({
         </select>
       </label>
       <label>
+        Update operation
+        <select
+          value={operation}
+          onChange={(e) => setOperation(e.target.value as typeof operation)}
+        >
+          <option value="replace">Replace saved values</option>
+          <option value="add">Add to saved values</option>
+          <option value="remove">Remove these saved values</option>
+        </select>
+      </label>
+      <p className="quiet">
+        Adding and removing preserve the saved constraint strength. Use replace
+        to change its strength.
+      </p>
+      <label>
         Values
-        <input
+        <VocabularyInput
+          kind={
+            (
+              {
+                work_location: "location",
+                preferred_roles: "role",
+                technical_interests: "skill",
+                responsibilities: "responsibility",
+              } as Record<string, string>
+            )[category]
+          }
           required
           value={value}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={setValue}
           placeholder="remote, bengaluru"
           maxLength={1500}
         />

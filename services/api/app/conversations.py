@@ -5,11 +5,11 @@ from time import perf_counter
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app import agents, matching, memory
+from app import agents, matching, memory, memory_search
 from app.db import owned, uid
 from app.errors import DomainError
 from app.models import Conversation, MatchRun, Message
-from app.schemas import ConversationTurnInput, PreferenceInput, PreviewInput
+from app.schemas import CareerItemInput, ConversationTurnInput, PreferenceInput, PreviewInput
 
 
 def create(session: Session, user_id: str) -> dict:
@@ -19,39 +19,46 @@ def create(session: Session, user_id: str) -> dict:
     return {"id": row.id, "title": "New career conversation", "created_at": row.created_at.isoformat()}
 
 
-def recent(session: Session, user_id: str) -> list[dict]:
+def recent(session: Session, user_id: str, before: str | None = None, limit: int = 50) -> list[dict]:
     result = []
-    latest = (
-        select(func.max(Message.created_at))
-        .where(Message.conversation_id == Conversation.id)
-        .scalar_subquery()
-    )
-    for thread in session.scalars(
+    statement = (
         select(Conversation)
         .where(Conversation.user_id == user_id)
-        .order_by(func.coalesce(latest, Conversation.created_at).desc(), Conversation.id.desc())
-        .limit(50)
-    ):
-        messages = session.scalars(
-            select(Message)
+        .order_by(Conversation.created_at.desc(), Conversation.id.desc())
+    )
+    if before:
+        anchor = owned(session, Conversation, before, user_id)
+        statement = statement.where(
+            (Conversation.created_at < anchor.created_at)
+            | ((Conversation.created_at == anchor.created_at) & (Conversation.id < anchor.id))
+        )
+    for thread in session.scalars(statement.limit(limit)):
+        first = session.scalar(
+            select(Message.text)
             .where(Message.conversation_id == thread.id)
             .order_by(Message.created_at, Message.id)
-        ).all()
+            .limit(1)
+        )
+        count, updated = session.execute(
+            select(func.count(Message.id), func.max(Message.created_at)).where(
+                Message.conversation_id == thread.id
+            )
+        ).one()
         result.append(
             {
                 "id": thread.id,
-                "title": messages[0].text[:68] if messages else "New career conversation",
-                "message_count": len(messages),
+                "title": first[:68] if first else "New career conversation",
+                "message_count": count,
                 "created_at": thread.created_at.isoformat(),
-                "updated_at": (messages[-1].created_at if messages else thread.created_at).isoformat(),
+                "updated_at": (updated or thread.created_at).isoformat(),
             }
         )
-    return sorted(result, key=lambda row: (row["updated_at"], row["id"]), reverse=True)
+    return result
 
 
 def serialize_message(session: Session, row: Message, revision: int) -> dict:
     data = dict(row.extraction)
-    if data.get("scope") == "remember" and data.get("preferences"):
+    if data.get("scope") == "remember" and (data.get("preferences") or data.get("items")):
         run = session.get(MatchRun, data.get("preview_id")) if data.get("preview_id") else None
         data["draft_status"] = (
             "committed"
@@ -65,21 +72,31 @@ def serialize_message(session: Session, row: Message, revision: int) -> dict:
     return {"id": row.id, "text": row.text, "created_at": row.created_at.isoformat(), **data}
 
 
-def detail(session: Session, user_id: str, conversation_id: str) -> dict:
+def detail(
+    session: Session, user_id: str, conversation_id: str, before: str | None = None, limit: int = 100
+) -> dict:
     thread = owned(session, Conversation, conversation_id, user_id)
     revision = memory.revision(session, user_id)
+    statement = select(Message).where(Message.conversation_id == thread.id, Message.user_id == user_id)
+    if before:
+        anchor = owned(session, Message, before, user_id)
+        if anchor.conversation_id != thread.id:
+            raise DomainError(404, "not_found", "Message not found in this conversation.")
+        statement = statement.where(
+            (Message.created_at < anchor.created_at)
+            | ((Message.created_at == anchor.created_at) & (Message.id < anchor.id))
+        )
+    rows = list(
+        session.scalars(statement.order_by(Message.created_at.desc(), Message.id.desc()).limit(limit + 1))
+    )
+    has_more = len(rows) > limit
+    rows = rows[:limit]
     return {
         "id": thread.id,
         "created_at": thread.created_at.isoformat(),
         "revision": revision,
-        "messages": [
-            serialize_message(session, row, revision)
-            for row in session.scalars(
-                select(Message)
-                .where(Message.conversation_id == thread.id, Message.user_id == user_id)
-                .order_by(Message.created_at, Message.id)
-            )
-        ],
+        "messages": [serialize_message(session, row, revision) for row in reversed(rows)],
+        "next_cursor": rows[-1].id if has_more else None,
     }
 
 
@@ -93,12 +110,14 @@ async def turn(session: Session, user_id: str, conversation_id: str, body: Conve
         if body.expected_revision != revision:
             raise DomainError(409, "memory_conflict", "Memory changed. Refresh before proposing this update.")
         data["prior_preferences"] = memory.active(session, user_id)
-        extraction = await agents.provider().extract(body.text)
+        extraction = await agents.provider().extract(
+            body.text, memory_search.context(session, user_id, body.text)
+        )
         data.update(extraction.model_dump(mode="json"))
-        for preference in data["preferences"]:
+        for preference in [*data["preferences"], *data["items"]]:
             preference["source_reference"] = f"message:{message_id}"
         data["assistant_text"] = extraction.clarification or (
-            f"I found {len(extraction.preferences)} proposed preference changes. Review the impact before saving. "
+            f"I found {len(extraction.preferences)} preference changes and {len(extraction.items)} career items. Review the impact before saving. "
             "Your active memory is unchanged."
         )
     elif body.scope == "search":
@@ -127,14 +146,16 @@ async def turn(session: Session, user_id: str, conversation_id: str, body: Conve
         )
     else:
         preferences = memory.active(session, user_id)
+        recalled = memory_search.search(session, user_id, body.text, body.recall_scope)
         data.update(
             {
                 "mode": "structured_memory_recall",
                 "assistant_text": (
-                    f"This is a snapshot of {len(preferences)} active saved preferences at revision {revision}. "
-                    "Unconfirmed conversation drafts and previous search filters are not active memory."
+                    f"Found {recalled['total']} relevant sources in {body.recall_scope} memory at revision {revision}. "
+                    "Quotations below are source evidence. Historical records and conversations are not current constraints."
                 ),
                 "remembered_preferences": preferences,
+                "memory_results": recalled,
             }
         )
     data["processing_ms"] = round((perf_counter() - started) * 1000, 2)
@@ -152,7 +173,11 @@ def preview_draft(session: Session, user_id: str, conversation_id: str, message_
     if row.conversation_id != conversation_id:
         raise DomainError(404, "not_found", "This message was not found in this conversation.")
     data = dict(row.extraction)
-    if data.get("scope") != "remember" or not data.get("preferences") or data.get("clarification"):
+    if (
+        data.get("scope") != "remember"
+        or not (data.get("preferences") or data.get("items"))
+        or data.get("clarification")
+    ):
         raise DomainError(409, "not_a_draft", "This message has no confirmed interpretation to preview.")
     if data.get("base_revision") != memory.revision(session, user_id):
         raise DomainError(
@@ -163,6 +188,7 @@ def preview_draft(session: Session, user_id: str, conversation_id: str, message_
         user_id,
         PreviewInput(
             changes=[PreferenceInput.model_validate(p) for p in data["preferences"]],
+            item_operations=[CareerItemInput.model_validate(item) for item in data.get("items", [])],
             expected_revision=data["base_revision"],
         ),
     )
