@@ -31,6 +31,7 @@ import {
   Kicker,
   Tag,
   JobMeta,
+  JobFacts,
   CompanyMark,
   Evidence,
 } from "./common";
@@ -417,6 +418,7 @@ export function MatchPage({
         {selected && (
           <>
             <JobMeta job={selected.job} />
+            <JobFacts job={selected.job} />
             <Evidence explanation={selected.explanation} />
             <div className="dimension-list">
               {Object.entries(selected.dimensions).map(([k, v]) => (

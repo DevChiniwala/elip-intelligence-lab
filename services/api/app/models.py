@@ -52,6 +52,15 @@ class Message(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
 
 
+class ResumeReview(Base):
+    __tablename__ = "resume_reviews"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    data: Mapped[dict] = mapped_column(JSON)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
 class Preference(Base):
     __tablename__ = "preferences"
     __table_args__ = (UniqueConstraint("user_id", "category"),)

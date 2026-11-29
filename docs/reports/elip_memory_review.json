@@ -1,0 +1,71 @@
+{
+  "title": "Elip AI: Memory, trust and match quality",
+  "author": "DevChiniwala",
+  "date": "29 November 2026",
+  "subtitle": "Independent product and engineering review",
+  "source_commit": "1b5486315eda67b829f2088766b24df865e88fa5",
+  "page_one": {
+    "verdict": "<b>My assessment:</b> Elip shows useful continuity between career conversations and saved preferences. The next trust challenge is consistency: preserving a user's intent, carrying available job evidence into decisions, and keeping proposed resume claims within their original factual scope.",
+    "case_note": "One authorized account; 54 overlapping assessed cases, not independent trials or an accuracy score. Four failed cases map to three issue clusters. Unsupported means fresh general-thread isolation was not established. The export check was additional. [1]",
+    "favorite": "<b>My favorite feature is per-change resume review.</b> Four existing proposals showed \"Yours\" versus \"Suggested\" with Keep mine/Apply controls. This makes the candidate the decision-maker for each edit. None was approved. The value is especially clear when a plausible rewrite changes what a metric measures. [1, 2]",
+    "memory": [
+      "<b>Saved preferences:</b> a saved work-mode change survived reload and a second tab. Chat recognized the updated value instead of repeating the older transcript value. Request-only instructions left the compared saved controls unchanged.",
+      "<b>Corrections and scope:</b> a named comparison moved from backend to AI infrastructure to frontend infrastructure. The latest intent was recalled after interruption, navigation and browser reopening, while the saved role and an existing unconfirmed draft remained distinguishable.",
+      "<b>Temporary intent and strength:</b> a ten-minute instruction was described as expired after 14.7 minutes when current UTC was supplied. Soft avoidance kept the only qualifying fallback; a hard ban excluded it. Contradictory wording prompted clarification. [1, 3]"
+    ],
+    "limits": "<b>What this does not establish:</b> the memory database, vector retrieval, version history, autonomous expiry enforcement or cross-device retention. These are observed functional boundaries, not recovered backend architecture. One labelled tracker record also completed seven verified manual transitions; existing applications were preserved. [1, 3]"
+  },
+  "page_two": {
+    "intro": "The most useful findings expose specific trust boundaries. Priorities below are my proposals; root causes remain hypotheses. Full reproductions and evidence are linked. [2]",
+    "issues": [
+      {
+        "id": "CITY-01",
+        "priority": "P2 proposed",
+        "title": "Saved location choices disappear",
+        "body": "<b>Reproduce:</b> two saved city tags + all modes; save remote-only, reload, then re-enable hybrid/on-site. <b>Observed:</b> zero tags in both repetitions. Unsaved off/on retained both.\n\n<b>Expected / impact:</b> preserve dormant choices or explain their removal; users otherwise repeat setup and lose trust.\n\n<b>Fix:</b> separate retained values from active filters. Clearing versus rehydration is unproven. <b>Regression:</b> save/reload round trip preserves both tags without activating them during remote-only search. [2]"
+      },
+      {
+        "id": "LOC-02",
+        "priority": "P1 proposed",
+        "title": "Known job evidence becomes unknown",
+        "body": "<b>Reproduce:</b> city-only comparison of the same cohort. <b>Observed:</b> Swift excluded twice as city unknown; another fact probe agreed. Elip's header says Bengaluru; the primary listing says Bangalore Urban.\n\n<b>Expected / impact:</b> retain known field evidence; this false negative loses a location match. Other eligibility remains unverified.\n\n<b>Fix:</b> shared normalized fields with provenance. Missing context/caching are hypotheses. <b>Regression:</b> the known city survives filtering; genuinely absent city remains unknown. [2, 4]"
+      },
+      {
+        "id": "CLAIM-03",
+        "priority": "P1 proposed",
+        "title": "Same number, broader resume claim",
+        "body": "<b>Inspect:</b> an existing tailoring proposal against its source. <b>Observed:</b> retrieval latency became pipeline latency with the number retained. The proposal remained unapproved; broader real-world claim truth is unknown.\n\n<b>Expected / impact:</b> retain measurement scope; a fluent edit could overstate evidence if accepted.\n\n<b>Fix:</b> compare metric, scope, conditions and qualifier alongside value/unit; keep individual approval. Numeric-only validation is insufficient. <b>Regression:</b> flag unchanged numbers with altered scope; the synthetic fixture tests supplied structured annotations. [2, 5]"
+      },
+      {
+        "id": "EXPORT-04",
+        "priority": "P1 investigation",
+        "title": "PDF delivery fails in this session",
+        "body": "<b>Reproduce:</b> export from fully rendered previews; retry with Chrome downloads enabled. <b>Observed:</b> three native download errors; another attempt had no download event. Preview text remained readable.\n\n<b>Expected / impact:</b> receive a readable file or actionable error; export completion was blocked here.\n\n<b>Fix:</b> reproduce in an ordinary supported browser, then diagnose readiness/delivery. Product versus browser cause is unresolved. <b>Regression:</b> save nonempty, readable reviewed content; distinguish expired/unready delivery. No security exception was bypassed. [2]"
+      }
+    ],
+    "limits": "<b>Interpretation:</b> these examples do not establish general relevance, duplicate rate, hiring probability or server latency. Fresh controlled resume generation was not tested. Screenshots shown are existing sanitized crops; private resume text is withheld."
+  },
+  "page_three": {
+    "intro": "<b>Original proposal, not Elip's internal architecture.</b> Extend the observed separation of saved state and conversational intent into an inspectable memory contract. Keep a modular monolith until measured scale justifies more components. [6]",
+    "sections": [
+      {
+        "title": "1. Make durable memory explicit and temporal",
+        "body": "Store owner, category/value, hard/soft strength, explicit/inferred source, provenance and revision. <b>Valid time</b> says when a preference applies; <b>transaction time</b> says when it was learned or superseded. Append corrections/restores; reconstruct both as-of views. Explicit corrections outrank inference. Read current hard constraints from relational records, never transcript similarity alone. Use a transaction plus expected revision to reject concurrent lost updates. Keep inactive city choices distinct from deleted ones. Privacy deletion erases/redacts sources, versions and copied personal snapshots. Inference must never silently become a hard constraint."
+      },
+      {
+        "title": "2. Isolate temporary intent and preview consequences",
+        "body": "Give each search a separate context object; query-time validity checks expire temporary requirements. It must not silently relax durable hard constraints. Ambiguous conflicts ask for clarification. For a lasting change, rank current and proposed memory against the <b>same corpus/profile snapshot, embedding identity, ranking configuration and clock</b>. Show newly eligible/excluded jobs and rank/score reasons before confirmation. Preview writes no active preference. Commit atomically only if revisions and dependencies still match; otherwise return a stale-preview conflict and recompute. The extra compute buys a fair, reviewable comparison."
+      },
+      {
+        "title": "3. Connect field evidence, ranking and application outcomes",
+        "body": "Normalize job fields with source references and checked-at metadata. Hard filtering precedes full-text/vector retrieval, reciprocal-rank fusion and configurable soft reranking; strict missing evidence stays excluded or needs verification. Generate reasons from the same evidence used by cards and decisions. Save the original explanation and memory revision with each application. Append status events atomically with state, using idempotency keys. Candidate declines, employer rejection and temporary circumstances have different meanings. Repeated candidate reasons may propose a soft preference; confirmation alone makes it durable. Reuse the preview engine for that suggestion."
+      },
+      {
+        "title": "4. Ship trust controls with measurable regression gates",
+        "body": "First align job-field evidence and guard resume claim scope; preserve dependent choices and investigate export separately. Then expose preference source/history and impact previews progressively. Evaluate source retention, false unknowns, hard-constraint violations, expiry, tenant isolation, stale/concurrent commits and event retries. Unknowns reduce recall; a labelled verification bucket preserves options. More history improves auditability but increases storage and privacy obligations. Keep protected attributes and unsupported employability judgments out of feedback inference. [2, 6]"
+      }
+    ],
+    "validation": "<b>Independent lab, separately verified:</b> CI passed 85 backend tests on each of SQLite and PostgreSQL (94.61% / 94.37% coverage), 12 audit checks per database job and six browser tests. The server profile uses FastAPI/PostgreSQL/pgvector; the public Pages demo runs Python/SQLite locally in-browser. These are prototype results, not Elip scores. [7]",
+    "cleanup": "<b>Account care:</b> compared preference fields restored; QA opportunity left Closed; no resume changes approved and no employer applications or messages submitted. [1]"
+  }
+}

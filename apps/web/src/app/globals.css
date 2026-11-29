@@ -2917,3 +2917,882 @@ footer {
   font: inherit;
   color: inherit;
 }
+
+/* Research-informed conversation and review workspaces. */
+.conversation-launch {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 21px;
+  margin-bottom: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+}
+.conversation-launch > svg {
+  color: #866727;
+  flex-shrink: 0;
+}
+.conversation-launch > svg:last-child {
+  margin-left: auto;
+}
+.conversation-launch div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.conversation-launch strong {
+  font-size: 13px;
+}
+.conversation-launch span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.career-chat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 275px;
+  gap: 25px;
+  align-items: start;
+}
+.career-conversation {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.thread-toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 13px 17px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.thread-toolbar select {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+.thread-toolbar > .button {
+  flex-shrink: 0;
+}
+.career-turns {
+  max-height: 690px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+  scrollbar-width: thin;
+}
+.chat-welcome {
+  padding: 32px 15px 43px;
+}
+.chat-welcome > .spark-mark {
+  margin-bottom: 20px;
+}
+.chat-welcome h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: -0.7px;
+}
+.chat-welcome > p {
+  max-width: 430px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 15px 0 23px;
+}
+.chat-starting-points {
+  display: grid;
+  gap: 9px;
+  max-width: 430px;
+}
+.chat-starting-points button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 14px;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px;
+  text-align: left;
+  font-size: 12px;
+}
+.chat-starting-points button:hover {
+  background: #f4f1e8;
+}
+.career-turn + .career-turn {
+  margin-top: 29px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.turn-user {
+  max-width: 92%;
+  margin-left: auto;
+  padding: 14px 17px;
+  border-radius: 8px;
+  background: #f2efe6;
+}
+.turn-author {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.turn-author small {
+  font-size: 10px;
+  font-weight: 400;
+  margin-left: auto;
+}
+.turn-author .tag {
+  font-size: 9px;
+  margin-left: auto;
+}
+.turn-user p {
+  white-space: pre-wrap;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.turn-response {
+  padding: 21px 1px 0;
+}
+.turn-response > p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.conversation-draft {
+  margin-top: 16px;
+  border: 1px solid #dbddce;
+  border-radius: 7px;
+  background: #f6f6ed;
+  padding: 17px;
+}
+.conversation-draft > .row-between > strong {
+  font-size: 12px;
+}
+.draft-change {
+  padding: 13px 0;
+  border-bottom: 1px solid #e3e3d7;
+}
+.draft-change > span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.draft-change > span small {
+  margin-left: 8px;
+  font-size: 10px;
+}
+.draft-change > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  font-size: 12px;
+}
+.draft-change del {
+  color: var(--muted);
+  text-decoration-color: #a5ab98;
+}
+.draft-change svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.conversation-draft > .button {
+  margin-top: 16px;
+}
+.conversation-draft > p {
+  margin-top: 13px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.draft-saved {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.recall-snapshot {
+  margin-top: 13px;
+  border-left: 2px solid #c9b57d;
+  padding: 2px 0 2px 15px;
+}
+.recall-snapshot > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+  font-size: 11px;
+}
+.recall-snapshot > div > span:first-child {
+  color: var(--muted);
+  min-width: 105px;
+}
+.recall-snapshot > small {
+  display: block;
+  margin-top: 9px;
+}
+.career-composer {
+  border-top: 1px solid var(--line);
+  background: #faf9f4;
+  padding: 20px;
+}
+.scope-selector {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.scope-selector button {
+  border: 1px solid transparent !important;
+  border-radius: 5px;
+  padding: 7px 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.scope-selector button[aria-pressed="true"] {
+  background: #eee8d6;
+  color: #654e19;
+  border-color: #dbcfab !important;
+  font-weight: 600;
+}
+.scope-description {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 10px 0 11px;
+}
+.career-composer textarea {
+  resize: vertical;
+  width: 100%;
+  min-height: 90px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.career-composer .composer-bottom {
+  gap: 12px;
+  padding: 12px 0 0;
+}
+.career-composer .composer-bottom > small {
+  font-size: 10px;
+  line-height: 1.6;
+  max-width: 240px;
+}
+.career-composer > .text-link {
+  margin-top: 9px;
+  font-size: 11px;
+}
+.chat-context-fields {
+  gap: 9px;
+}
+.chat-context-fields label {
+  min-width: 110px;
+  font-size: 10px;
+}
+.chat-context-fields label:first-child {
+  flex: 1.2;
+}
+.conversation-matches {
+  display: grid;
+  gap: 13px;
+  margin-top: 16px;
+}
+.conversation-matches > small {
+  line-height: 1.7;
+}
+.search-scope-note {
+  color: #6a581e;
+  font-size: 11px;
+}
+.conversation-job {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 17px;
+  background: var(--surface);
+}
+.conversation-job-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 13px;
+}
+.conversation-job-title > div {
+  min-width: 0;
+  flex: 1;
+}
+.conversation-job-title button {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+.conversation-job-title small {
+  display: block;
+  font-size: 10px;
+  margin-top: 4px;
+}
+.conversation-score {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+  text-align: right;
+}
+.conversation-score small {
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.conversation-job > p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.conversation-job .row-between {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.conversation-job .text-link {
+  font-size: 11px;
+}
+.chat-memory-rail {
+  position: sticky;
+  top: 20px;
+}
+.chat-memory-rail .panel {
+  padding: 22px;
+}
+.chat-memory-rail .section-heading {
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+.chat-memory-rail .eyebrow {
+  font-size: 8px;
+  display: block;
+  margin-bottom: 8px;
+}
+.chat-memory-rail h2 {
+  font-size: 15px;
+}
+.rail-intro {
+  font-size: 11px;
+  color: var(--muted);
+}
+.rail-preference {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rail-preference > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.rail-preference > div svg {
+  color: #5b6649;
+}
+.rail-preference > strong {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0 5px;
+}
+.rail-preference > small {
+  font-size: 9px;
+}
+.chat-memory-rail .text-link {
+  margin-top: 18px;
+  font-size: 11px;
+}
+.chat-principle {
+  padding: 23px;
+}
+.chat-principle > svg {
+  color: #8b7034;
+  margin-bottom: 13px;
+}
+.chat-principle h3 {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.chat-principle p {
+  font-size: 11px;
+  color: var(--muted);
+}
+.job-facts {
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f7f7ef;
+}
+.job-facts h3 {
+  margin-bottom: 8px;
+}
+.job-facts > p {
+  font-size: 11px;
+  color: var(--muted);
+}
+.job-facts dl {
+  margin: 14px 0;
+}
+.job-facts dl > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #e5e6db;
+  font-size: 12px;
+}
+.job-facts dt {
+  color: var(--muted);
+}
+.job-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.job-facts code {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.job-facts > small {
+  font-size: 10px;
+}
+.resume-setup {
+  margin-bottom: 20px;
+}
+.resume-setup > div:first-child {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.resume-setup > div:first-child > svg {
+  color: #8c7136;
+  flex-shrink: 0;
+}
+.resume-setup h2 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+.resume-setup p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.resume-create-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 19px;
+}
+.resume-create-row label {
+  font-size: 11px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.resume-create-row select,
+.resume-history select {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 5px;
+  padding: 10px;
+  font-size: 12px;
+  color: var(--ink);
+}
+.resume-history {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.resume-history select {
+  padding: 8px 10px;
+}
+.resume-review-header {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: center;
+  margin: 26px 0 19px;
+}
+.resume-review-header h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+.resume-review-header p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.resume-review-header > div:last-child {
+  display: grid;
+  gap: 8px;
+  text-align: right;
+}
+.resume-review-header strong {
+  font-size: 11px;
+}
+.resume-review-header progress {
+  width: 125px;
+  height: 5px;
+  accent-color: #768260;
+}
+.resume-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 24px;
+  align-items: start;
+}
+.resume-changes {
+  display: grid;
+  gap: 20px;
+}
+.resume-change {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 23px;
+  background: var(--surface);
+}
+.resume-change.decided {
+  border-color: #d3d9c6;
+}
+.resume-change h3 {
+  font-size: 13px;
+}
+.resume-change > .row-between {
+  align-items: flex-start;
+  gap: 12px;
+}
+.resume-change .tag {
+  font-size: 9px;
+  flex-shrink: 0;
+}
+.resume-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 19px 0;
+}
+.resume-comparison > div {
+  padding: 14px;
+  background: #f6f5ee;
+  border-radius: 5px;
+  min-width: 0;
+}
+.resume-comparison > div:last-child {
+  background: #f0f3e9;
+}
+.resume-comparison .eyebrow {
+  font-size: 8px;
+}
+.resume-comparison p {
+  font-size: 12px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.resume-guard {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.resume-guard > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #687b4e;
+}
+.resume-guard p {
+  font-size: 11px;
+  color: var(--muted);
+}
+.resume-guard small {
+  font-size: 9px;
+  display: block;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+.resume-decision-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 18px;
+}
+.resume-context {
+  display: grid;
+  gap: 19px;
+}
+.resume-context .panel {
+  padding: 20px;
+}
+.resume-context .panel > svg {
+  color: #8b7135;
+  margin-bottom: 16px;
+}
+.resume-context h3 {
+  font-size: 13px;
+  margin-bottom: 11px;
+}
+.resume-context h4 {
+  font-size: 11px;
+  margin: 19px 0 8px;
+}
+.resume-context p {
+  color: var(--muted);
+  font-size: 11px;
+}
+.resume-context small {
+  display: block;
+  font-size: 10px;
+  margin-top: 12px;
+}
+.reviewed-document {
+  margin-top: 26px;
+}
+.reviewed-document > .section-heading {
+  gap: 15px;
+  align-items: flex-start;
+}
+.reviewed-document .section-heading p {
+  font-size: 11px;
+  color: var(--muted);
+}
+.review-export-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 17px;
+}
+.resume-document {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 4px;
+  max-width: 690px;
+  padding: 26px;
+}
+.resume-document > strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+.resume-document h4 {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin: 23px 0 10px;
+}
+.resume-document p {
+  font-size: 12px;
+}
+@media (max-width: 1150px) {
+  .career-chat-layout,
+  .resume-layout {
+    grid-template-columns: minmax(0, 1fr) 235px;
+    gap: 18px;
+  }
+  .career-turns,
+  .career-composer {
+    padding: 17px;
+  }
+  .resume-comparison {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .chat-memory-rail .panel {
+    padding: 18px;
+  }
+}
+@media (max-width: 900px) {
+  .career-chat-layout,
+  .resume-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chat-memory-rail {
+    position: static;
+  }
+  .chat-memory-rail > .panel {
+    display: block;
+  }
+  .chat-principle {
+    display: none;
+  }
+  .resume-context {
+    grid-template-columns: 1fr 1fr;
+  }
+  .resume-comparison {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 680px) {
+  .conversation-launch {
+    padding: 15px;
+    gap: 11px;
+  }
+  .conversation-launch strong {
+    font-size: 12px;
+  }
+  .conversation-launch span {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .thread-toolbar {
+    padding: 10px;
+    gap: 6px;
+  }
+  .thread-toolbar > svg {
+    display: none;
+  }
+  .thread-toolbar .button {
+    font-size: 10px;
+    padding: 7px;
+  }
+  .thread-toolbar select {
+    font-size: 11px;
+  }
+  .career-turns {
+    padding: 15px;
+    max-height: 650px;
+  }
+  .chat-welcome {
+    padding: 22px 2px;
+  }
+  .chat-welcome h2 {
+    font-size: 26px;
+  }
+  .career-composer {
+    padding: 14px;
+  }
+  .scope-selector {
+    gap: 0;
+  }
+  .scope-selector button {
+    padding: 7px;
+    font-size: 10px;
+  }
+  .scope-description {
+    font-size: 11px;
+  }
+  .career-composer textarea {
+    font-size: 13px;
+  }
+  .career-composer .composer-bottom > small {
+    display: block;
+    margin-bottom: 12px;
+    max-width: none;
+  }
+  .career-composer .composer-bottom > .button {
+    width: 100%;
+    font-size: 12px;
+  }
+  .conversation-job {
+    padding: 13px;
+  }
+  .conversation-job-title .company-mark {
+    display: none;
+  }
+  .conversation-job-title button {
+    font-size: 13px;
+  }
+  .conversation-job .job-meta {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+  }
+  .conversation-job .text-link,
+  .conversation-job .button {
+    font-size: 11px;
+  }
+  .conversation-draft {
+    padding: 13px;
+  }
+  .conversation-draft > .row-between {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .recall-snapshot > div {
+    gap: 7px;
+  }
+  .recall-snapshot > div > span:first-child {
+    min-width: 100%;
+  }
+  .job-facts {
+    padding: 14px;
+  }
+  .job-facts dl > div {
+    grid-template-columns: 85px minmax(0, 1fr);
+  }
+  .resume-create-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .resume-create-row label {
+    width: 100%;
+  }
+  .resume-create-row select {
+    width: 100%;
+    flex-basis: 100%;
+    font-size: 12px;
+  }
+  .resume-create-row > .button {
+    width: 100%;
+    font-size: 12px;
+  }
+  .resume-history {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .resume-history select {
+    flex-basis: 100%;
+    font-size: 11px;
+  }
+  .resume-review-header {
+    align-items: flex-start;
+  }
+  .resume-review-header h2 {
+    font-size: 22px;
+  }
+  .resume-review-header progress {
+    width: 85px;
+  }
+  .resume-change {
+    padding: 16px;
+  }
+  .resume-change > .row-between {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .resume-comparison,
+  .resume-context {
+    grid-template-columns: 1fr;
+  }
+  .resume-comparison p {
+    font-size: 13px;
+  }
+  .resume-decision-actions .button {
+    font-size: 12px;
+  }
+  .reviewed-document > .section-heading {
+    flex-wrap: wrap;
+  }
+  .reviewed-document > .section-heading .button {
+    width: 100%;
+    font-size: 11px;
+  }
+  .resume-document {
+    padding: 19px;
+  }
+}

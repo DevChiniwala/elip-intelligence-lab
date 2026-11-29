@@ -2,6 +2,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, write
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { prepareSegmentAliases } from "./pages-segment-aliases.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const web = path.join(root, "apps/web");
@@ -19,7 +20,7 @@ rmSync(stagedApi, { recursive: true });
 const dynamicPage = path.resolve(target, "src/app/[section]");
 if (!dynamicPage.startsWith(target + path.sep)) throw new Error("Unsafe staged route path");
 rmSync(dynamicPage, { recursive: true });
-for (const section of ["memory", "matches", "applications", "insights", "evaluations", "settings"]) {
+for (const section of ["chat", "memory", "matches", "applications", "insights", "resume", "evaluations", "settings"]) {
   const directory = path.join(target, "src/app", section);
   mkdirSync(directory, { recursive: true });
   writeFileSync(path.join(directory, "page.tsx"), `import { Workbench } from "@/components/workbench";\nexport default function Page() { return <Workbench section="${section}"/>; }\n`);
@@ -30,4 +31,5 @@ writeFileSync(path.join(target, "public/deployment.json"), JSON.stringify({ sour
 const result = spawnSync(process.execPath, [path.join(web, "node_modules/next/dist/bin/next"), "build", "--webpack"], { cwd: target, env: { ...process.env, NEXT_PUBLIC_RUNTIME: "browser", NEXT_PUBLIC_BASE_PATH: "/elip-intelligence-lab" }, stdio: "inherit" });
 if (result.status !== 0) process.exit(result.status ?? 1);
 writeFileSync(path.join(target, "out/.nojekyll"), "");
+prepareSegmentAliases();
 console.log(`GitHub Pages artifact: ${path.join(target, "out")}`);

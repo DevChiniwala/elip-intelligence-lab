@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests/pages",
+  outputDir: "./test-results/pages",
   workers: 1,
   retries: 0,
   timeout: 240000,

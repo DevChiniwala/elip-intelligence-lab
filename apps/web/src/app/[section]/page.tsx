@@ -9,6 +9,8 @@ export default async function Page({
   if (
     ![
       "memory",
+      "chat",
+      "resume",
       "matches",
       "applications",
       "insights",

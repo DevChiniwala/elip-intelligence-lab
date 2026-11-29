@@ -109,6 +109,55 @@ export function JobMeta({ job }: { job: Job }) {
   );
 }
 
+export function JobFacts({ job }: { job: Job }) {
+  const fields = [
+    ["Location", job.location ? label(job.location) : "Unknown", "location"],
+    [
+      "Work mode",
+      job.work_mode ? label(job.work_mode) : "Unknown",
+      "work_mode",
+    ],
+    ["Employment", label(job.employment_type), "employment_type"],
+    [
+      "Authorization",
+      job.work_authorization ? label(job.work_authorization) : "Unknown",
+      "work_authorization",
+    ],
+    ["Posting date", job.posted_date ?? "Unknown", "posted_date"],
+    [
+      "Listing state",
+      job.expired ? "Expired" : "Not marked expired in this synthetic dataset",
+      "expired",
+    ],
+  ];
+  return (
+    <section className="job-facts" aria-label="Normalized job facts">
+      <h3>The evidence behind the card</h3>
+      <p>
+        These are the same normalized fields used by matching. Unknown values
+        are not verified requirements.
+      </p>
+      <dl>
+        {fields.map(([name, value, field]) => (
+          <div key={field}>
+            <dt>{name}</dt>
+            <dd>
+              {value}
+              <code>
+                job:{job.id}:{field}
+              </code>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <small>
+        Source: {job.source?.reference ?? "Manual opportunity"} · Synthetic
+        data, not a live employer opening
+      </small>
+    </section>
+  );
+}
+
 export function Stat({
   title,
   value,

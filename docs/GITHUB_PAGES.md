@@ -30,6 +30,18 @@ npx playwright test --config playwright.pages.config.ts
 
 The build stages a sanitized copy under `.local/pages-build`, removes server-only route handlers from that copy, and generates literal static routes under `/elip-intelligence-lab/`. The original Next.js server source is preserved. Only public Python source/migrations are archived; no environment files, credentials or local databases are included.
 
+The exported routes now include Career Chat and Resume Review. The post-build
+`pages-segment-aliases.mjs` retains segment payloads and adds byte-identical aliases
+for the dot-separated URLs requested by the observed static client. This avoids
+missing-payload fallback on static hosts without requiring server rewrites. Pages
+tests assert no failed app-path static responses; they use a separate artifact
+directory from the server browser tests.
+
+The second Pages workflow exercises conversation draft persistence, preview/commit,
+the current-memory rail, three resume decisions, persistence after reload and actual
+Markdown download. Alembic upgrades an existing local database instead of replacing
+it; migration regression tests preserve an existing preference and its revision.
+
 The Pages workflow runs lint/types/unit tests, builds the static export, then verifies real Python execution, isolated state, preview/commit, SQLite persistence across reload, job saving, application transitions, feedback confirmation, evaluation and export. It also checks that the frontend makes no HTTP requests to `/api/v1/`. Publishing is gated on that check. The normal Quality workflow continues validating the server profiles.
 
 Primary references accessed 2026-11-28: [GitHub Pages hosting](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), [custom Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [Pyodide package loading](https://pyodide.org/en/stable/usage/loading-packages.html), [persistent file systems](https://pyodide.org/en/stable/usage/file-system.html), [Next.js static exports](https://nextjs.org/docs/app/guides/static-exports).

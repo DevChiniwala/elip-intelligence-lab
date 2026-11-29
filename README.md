@@ -7,6 +7,8 @@
 
 An open-source proof of concept for temporal career memory, match impact previews, application tracking and consent-based feedback learning. Every significant action uses a real FastAPI backend and persisted relational state. No paid API key is needed.
 
+**New: a memory-centered conversation and review workspace.** [Career Chat](https://devchiniwala.github.io/elip-intelligence-lab/chat/) makes lasting drafts, one-search filters and structured recall explicit. [Resume Review](https://devchiniwala.github.io/elip-intelligence-lab/resume/) adds per-change decisions and reviewed Markdown export using clearly labelled synthetic facts. Job details expose the normalized evidence used by matching. These are original implementations informed by the audit, not a copy of Elip's private architecture. [Design and contracts](docs/PRODUCT_V2.md).
+
 **[Open the live demo →](https://devchiniwala.github.io/elip-intelligence-lab/)** No sign-in required. The GitHub Pages edition runs the same Python/FastAPI logic in a browser worker and persists SQLite in your device's IndexedDB. First load downloads Python and its dependencies; a banner reports progress. Your demo data is private to that browser. [How the Pages runtime works](docs/GITHUB_PAGES.md).
 
 **Independent project:** not affiliated with Elip AI or Tsenta. All seeded people, companies, jobs and outcomes are synthetic. No private vendor infrastructure or proprietary source is used. This prototype never submits applications or contacts employers. Elip already publicly describes persistent preferences and explained matches; these are experimental extensions, not claims that Elip lacks those capabilities. [Public-source analysis →](docs/COMPETITIVE_ANALYSIS.md)
@@ -17,7 +19,7 @@ An open-source proof of concept for temporal career memory, match impact preview
 
 [Product teardown](PRODUCT_TEARDOWN.md) · [Observed architecture](OBSERVED_ARCHITECTURE.md) · [Competitive analysis](COMPETITIVE_ANALYSIS.md) · [Issue register](ISSUE_REGISTER.md) · [Proposed architecture](PROPOSED_ARCHITECTURE.md) · [Evaluation report](EVALUATION_REPORT.md) · [Roadmap](IMPLEMENTATION_ROADMAP.md).
 
-The latest signed-in investigation used **Playwright in visible Chrome**: 54 assessed cases, **39 pass / 4 fail / 10 inconclusive / 1 unsupported**. Failures overlap across three issue clusters: dependent-city reset, available location evidence lost in chat filtering, and an unapproved rewrite broadening metric scope. PDF downloads also failed in the controlled session, with cause unknown. Current-versus-old intent, scoped comparisons, expiry recap and per-change resume review had useful positive results. [Sanitized evidence and limits](docs/evidence/elip-deep-memory-2026-11-29/README.md) · [Evaluation report](EVALUATION_REPORT.md). No case-count accuracy, proprietary architecture or hiring lift is claimed. The independent app runtime remains unchanged.
+The latest signed-in investigation used **Playwright in visible Chrome**: 54 assessed cases, **39 pass / 4 fail / 10 inconclusive / 1 unsupported**. Failures overlap across three issue clusters: dependent-city reset, available location evidence lost in chat filtering, and an unapproved rewrite broadening metric scope. PDF downloads also failed in the controlled session, with cause unknown. Current-versus-old intent, scoped comparisons, expiry recap and per-change resume review had useful positive results. [Sanitized evidence and limits](docs/evidence/elip-deep-memory-2026-11-29/README.md) · [Evaluation report](EVALUATION_REPORT.md) · [Three-page PDF review](output/pdf/Elip_AI_Product_and_Memory_Review.pdf). No case-count accuracy, proprietary architecture or hiring lift is claimed. The PDF and investigation receipts describe their frozen source release; the product iteration is documented separately.
 
 ## The problem
 
@@ -29,16 +31,20 @@ The lab connects two inspectable loops: **preference → preview → explicit up
 
 | Capability | Behavior |
 |---|---|
+| Career Chat | Persistent conversations with explicit scope, durable proposals, revision-checked previews, source-linked recall and real ranked jobs that can be saved to the tracker. Unconfirmed drafts stay separate from active preferences. |
 | Career Memory | Structured preferences with provenance, hard/soft classification, valid and transaction time, history, correction, expiry and restoration as a new version. |
 | Match Impact Preview | Real before/after rankings, new eligibility, exclusions, rank/score changes and reasons. Both calculations share a corpus, clock, retrieval orders and configuration. Previewing leaves active state unchanged; stale commits fail. |
 | Matching | 240 reproducible jobs, deterministic hard constraints, unknown-evidence separation, lexical/dense retrieval, RRF and documented personal reranking. Explanations cite actual profile, preference and job fields. |
 | Applications | Eight-stage Kanban and table, save/manual entry, notes, interview rounds, resume/deadline/follow-up metadata, archive, corrections and atomic event history. Optimistic changes roll back on server failure. |
+| Resume Review | Synthetic facts only: target-role framing, grouping existing skills and scope-preserving benchmark phrasing. Apply or keep each change, resume after reload and export reviewed Markdown. Guards do not claim general prose factuality. |
 | Outcome learning | Three distinct candidate frontend declines generate a traceable soft-preference suggestion. Review, edit, ignore, suppress or preview/confirm it. Employer rejection does not count. |
 | Insights | Actual event-based conversions, status distribution, response intervals, reasons, confirmed changes and distinct recommended jobs saved. Denominators and missing data remain explicit. |
 | Evaluation Lab | Executes fixtures, compares three systems, persists results and exposes sample sizes, observed timing and limitations. |
 | Privacy | JSON export, actual tenant deletion and preference deletion with conservative redaction of copied personal artifacts. |
 
 ![Actual match impact preview](docs/screenshots/impact-preview.png)
+
+![Actual Career Chat with an uncommitted preference draft](docs/screenshots/career-chat.png)
 
 ## Run it
 
@@ -86,6 +92,14 @@ Copy the API settings from [.env.example](.env.example) to `services/api/.env` i
 6. Run Evaluation Lab and inspect the executed results and limitations.
 
 To start from an empty workspace, reset in Settings and send `I want paid Applied AI roles at early-stage startups and remote work only.` Preview/confirm the extracted preferences, then record three distinct candidate rejections for **Too much frontend** yourself. Supported scripted language and the structured editor are both usable without a key. Ambiguous, unsupported or unsafe negations ask for clarification.
+
+### Explore the conversation and review workflows
+
+Open **Career Chat**, choose **Remember this**, and propose `I am now open to remote or Bengaluru roles.` Reload to see the draft persisted while the current-memory rail stays unchanged. **Review match impact** opens the existing real preview; confirming updates the rail and records the source message. A draft based on an old revision asks for a new update. **This search only** runs real ranking with explicit location/negative-term filters; **Recall memory** reads active structured preferences. Demo mode uses finite extraction rules, not a general chatbot. Composer search filters remain visible until cleared and never become saved memory.
+
+Open **Resume Review**, select a synthetic opportunity and create a review. Inspect missing requirements, compare each source/proposal, choose **Keep mine** or **Apply change**, and reload to verify progress. Download reviewed Markdown after all decisions. The additional 35 ms benchmark is an original synthetic fixture, not a claim about the user or their resume. No file parsing or unrestricted model tailoring is implied.
+
+![Actual per-change synthetic resume review](docs/screenshots/resume-review.png)
 
 <details>
 <summary>More screenshots from the running application</summary>
@@ -142,6 +156,8 @@ flowchart LR
 The backend separates extraction, memory, matching, applications/feedback and evaluation services, with shared SQLAlchemy transaction scope. Frontend features live in separate modules under `apps/web/src/features`; shared presentation and API contracts are explicit. [Design rationale](DESIGN.md), [architecture decisions](docs/ADR.md), [API contract](docs/API_CONTRACT.md), [OpenAPI schema](docs/openapi.json).
 
 ## Measured evidence
+
+The prior audit-release receipts below belong to their named source commits, including the PDF review's frozen source. Current conversation/review work and its verification are described in [PRODUCT_V2.md](docs/PRODUCT_V2.md); prototype tests and Elip observations remain separate.
 
 The updated backend suite has **85 passing tests on SQLite and PostgreSQL**, with **94.61% SQLite coverage** and **94.37% PostgreSQL coverage**. [Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291931) passed both database profiles, web checks and Docker Compose. Frontend validation includes lint, strict types, a production build, **2 unit tests** and **6 browser tests**, including WCAG A/AA checks on seven routes, mobile navigation, rollback and temporary search isolation. [Pages deployment](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46213291849) built and browser-tested the static export, then deployed successfully. The public app document returned HTTP 200 afterward; an earlier full public-URL workflow is retained in the dated verification history. See [VERIFICATION.md](docs/VERIFICATION.md) and [the research release receipt](docs/research-verification.json). Twelve offline audit tests validate the observation fixtures and metric-scope regression; eight new deep-audit crops were reviewed. [Current execution receipt](docs/deep-audit-verification.json). These are independent prototype/fixture checks, not Elip product quality scores.
 

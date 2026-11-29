@@ -1,0 +1,63 @@
+{
+  "pdf": "output/pdf/Elip_AI_Product_and_Memory_Review.pdf",
+  "sha256": "320b918f59387a3b9096315dcdd9d123b2f3bf2731c146c81f7de2fe95ecfca5",
+  "author": "DevChiniwala",
+  "page_count": 3,
+  "page_size": "A4",
+  "words_per_page": [
+    392,
+    440,
+    518
+  ],
+  "embedded_fonts": [
+    "/AAAAAA+SegoeUI",
+    "/AAAAAA+SegoeUI-Bold"
+  ],
+  "distinct_https_citation_targets": 8,
+  "source_commit": "1b5486315eda67b829f2088766b24df865e88fa5",
+  "source_facts_checked": {
+    "case_count": 54,
+    "status_counts": {
+      "pass": 39,
+      "fail": 4,
+      "inconclusive": 10,
+      "unsupported": 1
+    },
+    "failed_issue_clusters": [
+      "CITY-01",
+      "CLAIM-03",
+      "LOC-02"
+    ],
+    "account_count": 1
+  },
+  "source_sha256": {
+    "PRODUCT_TEARDOWN.md": "4bc35b36a01a0d51ca853895912d449600d61329064ec1f3bd11b8cccbb665c2",
+    "OBSERVED_ARCHITECTURE.md": "82c3235f42cbb01fa3697a5651dcbb3d8cbdfdd9cc26d3b18f656e64d901cc34",
+    "ISSUE_REGISTER.md": "20676e5a447d21fcf64387e78d18fad04f3dc5cc993ebd0a50a0ddc045b4e023",
+    "PROPOSED_ARCHITECTURE.md": "929c849dd5aa0793e6db18be49b5d5769342a982b1b05ab4c8f2424f86af96fe",
+    "EVALUATION_REPORT.md": "79e41e9a365c4287f45481b37b32bde2bc9f1b0c2eeaf917009777eabc0b6271",
+    "docs/deep-audit-verification.json": "441711eaea288dc9ad9532f04eb67750891df42dd350f7b95022b464590f3fae",
+    "datasets/research/deep_memory_audit.json": "51abc6520c61bf8e7e178f052d293e8064077eefc0ae9d47cbc30d23cb2248aa",
+    "datasets/research/claim_scope_regression.json": "c90c3b0e1d65adac8c3562e79de767b2212010cf7feb95923fc754fef209d452",
+    "docs/evidence/elip-deep-memory-2026-11-29/screenshot-manifest.json": "3dca8aa3562e94e90c355c438e97d91079a71af89c4ad5ce0a49173c419f7db8",
+    "docs/reports/elip_memory_review.json": "938b43184f59b9c4fff830e4b5e43668b4047b54ab5cf35239ba903e1e279b96"
+  },
+  "reportlab_version": "5.1.2",
+  "pypdf_version": "7.2.0",
+  "checks": [
+    "three pages",
+    "searchable text",
+    "embedded fonts",
+    "HTTPS citations",
+    "author metadata",
+    "source fact assertions"
+  ],
+  "visual_review": {
+    "renderer": "Poppler pdftoppm 24.02.0 at 140 DPI",
+    "pages_inspected": 3,
+    "reviewed_pdf_sha256": "320b918f59387a3b9096315dcdd9d123b2f3bf2731c146c81f7de2fe95ecfca5",
+    "result": "All three latest page renders inspected; no clipping, overlap, unreadable glyphs or exposed private account details observed.",
+    "source_review": "Report statements checked against the cited sanitized audit and verification receipts; observed behavior, unresolved causes and original proposed architecture remain distinguished."
+  },
+  "source_hash_policy": "LF-normalized text; byte-exact PDF and images"
+}

@@ -14,6 +14,8 @@ import { Tracker } from "@/features/tracker";
 import { InsightsPage } from "@/features/insights";
 import { EvaluationPage } from "@/features/evaluation";
 import { SettingsPage } from "@/features/settings";
+import { CareerChat } from "@/features/chat";
+import { ResumeStudio } from "@/features/resume";
 import { Loading, ErrorState } from "@/features/common";
 import { PreviewPanel } from "@/features/preview";
 
@@ -28,6 +30,7 @@ export function Workbench({ section }: { section: string }) {
     queryKey: ["preferences"],
     queryFn: () =>
       api<{ preferences: Preference[]; revision: number }>("/preferences"),
+    refetchInterval: 30_000,
   });
   const [preview, setPreview] = useState<Preview | null>(null),
     [previewSuggestion, setPreviewSuggestion] = useState<string | undefined>();
@@ -61,6 +64,25 @@ export function Workbench({ section }: { section: string }) {
     },
     onError: (e: Error) => notice(e.message, true),
   });
+  const draftPreview = useMutation({
+    mutationFn: ({
+      conversationId,
+      messageId,
+    }: {
+      conversationId: string;
+      messageId: string;
+    }) =>
+      api<Preview>(
+        `/conversations/${conversationId}/messages/${messageId}/preview`,
+        "POST",
+      ),
+    onSuccess: (data) => {
+      setPreviewSuggestion(undefined);
+      setPreview(data);
+      invalidate();
+    },
+    onError: (e: Error) => notice(e.message, true),
+  });
   const commit = useMutation({
     mutationFn: () =>
       previewSuggestion
@@ -79,6 +101,7 @@ export function Workbench({ section }: { section: string }) {
     mutationFn: () => api(`/matches/preview/${preview?.id}`, "DELETE"),
     onSuccess: () => {
       setPreview(null);
+      invalidate();
       notice("Preview cancelled. Active memory is unchanged.");
     },
     onError: (e: Error) => notice(e.message, true),
@@ -118,6 +141,18 @@ export function Workbench({ section }: { section: string }) {
               onPreview={openPreview}
             />
           )}
+          {section === "chat" && (
+            <CareerChat
+              prefs={prefs}
+              revision={revision}
+              mode={demo.data!.extraction_mode}
+              onReviewDraft={(conversationId, messageId) =>
+                draftPreview.mutate({ conversationId, messageId })
+              }
+              previewPending={draftPreview.isPending}
+            />
+          )}
+          {section === "resume" && <ResumeStudio />}
           {section === "memory" && (
             <Memory
               prefs={prefs}
@@ -142,7 +177,7 @@ export function Workbench({ section }: { section: string }) {
           )}
         </motion.div>
       </AnimatePresence>
-      {previewMutation.isPending && (
+      {(previewMutation.isPending || draftPreview.isPending) && (
         <div className="calculating" role="status">
           <RefreshCw size={16} className="spin" />
           Calculating both rankings from one corpus snapshot…

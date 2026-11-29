@@ -99,6 +99,35 @@ class SearchInput(Input):
     context: SearchContext = Field(default_factory=SearchContext)
 
 
+class ConversationTurnInput(Input):
+    text: str = Field(min_length=1, max_length=4000)
+    scope: Literal["remember", "search", "recall"]
+    expected_revision: int | None = Field(default=None, ge=0)
+    context: SearchContext = Field(default_factory=SearchContext)
+
+    @model_validator(mode="after")
+    def scope_contract(self):
+        if not self.text.strip():
+            raise ValueError("Write a message before sending it.")
+        if self.scope == "remember" and self.expected_revision is None:
+            raise ValueError("Memory drafts need the current revision.")
+        if self.scope != "search" and (self.context.work_locations or self.context.exclusions):
+            raise ValueError("Search context belongs to a search turn only.")
+        if self.scope == "search" and len(self.text) > 500:
+            raise ValueError("Search queries support at most 500 characters.")
+        return self
+
+
+class ResumeReviewInput(Input):
+    job_id: str = Field(min_length=1, max_length=36)
+
+
+class ResumeDecisionInput(Input):
+    change_id: Literal["summary", "skills", "benchmark"]
+    decision: Literal["apply", "keep"]
+    expected_version: int = Field(ge=1)
+
+
 class PreviewInput(MemoryChange):
     query: str = Field(default="Applied AI agent infrastructure python", max_length=500)
     suggestion_id: str | None = None

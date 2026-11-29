@@ -28,3 +28,6 @@ browser-profile/
 *.pcapng
 *.saz
 storage-state*.json
+
+# Generated PDF preview images; the final report lives under output/pdf.
+tmp/pdfs/

@@ -13,3 +13,41 @@ Applications: `applications` → `application_events`, `application_notes`, `fee
 Evaluations: `evaluation_runs` → `evaluation_results`, with actual sample counts, metrics, timings and reproducible fixture IDs.
 
 Endpoints follow the requested REST routes. Additional routes: GET `/health`, `/diagnostics`, `/jobs`, `/profile`, `/demo`; POST `/demo/reset`, `/demo/canonical`; DELETE `/matches/preview/{id}`; POST `/preferences/{id}/restore`; GET `/data/export`; DELETE `/data`; PATCH `/settings`. Interactive generated OpenAPI is `/docs` and schema `/openapi.json`.
+
+## Scoped career conversations and synthetic resume reviews
+
+`GET/POST /conversations` lists the 50 most recently active owned threads or creates
+an empty thread. Titles derive from source messages and therefore follow privacy
+redaction. `GET /conversations/{id}` returns persisted turns. A new
+`POST /conversations/{id}/turns` accepts text and explicit `scope`:
+
+- `remember`: needs `expected_revision`; extracts a proposal, not an active write.
+  The source message ID, original revision and prior active preferences are retained.
+- `search`: accepts the existing `context` contract and a query of at most 500
+  characters. Returns up to five real ranked matches with recommendation IDs,
+  eligible/verification/exclusion counts and a snapshot revision. It changes no
+  preference. A later request without context does not reuse these filters.
+- `recall`: returns a point-in-time structured active-memory snapshot, excluding
+  unconfirmed drafts and previous search contexts.
+
+`POST /conversations/{id}/messages/{message_id}/preview` reuses the normal preview
+engine. A changed memory revision returns `409 stale_draft`; no silent rebasing.
+Existing `/conversations/messages` remains compatible for the memory inspector.
+Cross-tenant ownership is checked before provider work.
+
+`GET/POST /resume/reviews` lists the 30 latest owned reviews or generates a
+deterministic synthetic review for `job_id`. `GET /resume/reviews/{id}` retains
+original/proposed text, source references, supplied-fact guards and decisions.
+`PATCH /resume/reviews/{id}/decision` takes `change_id`, `decision: apply | keep`
+and `expected_version`. A stale decision returns `409 review_conflict`; a failed
+supplied-fact guard blocks apply. No free-form claim editing is accepted.
+`GET /resume/reviews/{id}/export` returns `{filename, content_type, content, version}`
+for a reviewed Markdown document, or `409 review_incomplete` until every decision.
+This JSON transport works in both server and browser ASGI profiles. Export checks
+fact guards again. The lab supports synthetic source profiles/jobs only; its fact
+annotations and closed templates do not constitute arbitrary-prose verification.
+
+`resume_reviews` has owner FK/cascade, JSON snapshots, current version and creation
+time. Privacy redaction removes its derived snapshots. Full data export includes
+all owned reviews, not only the recent-list limit. Regenerate the schema with
+`python scripts/export-openapi.py`. See [product decisions](PRODUCT_V2.md).

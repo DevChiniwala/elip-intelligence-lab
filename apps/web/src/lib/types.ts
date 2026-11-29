@@ -42,6 +42,80 @@ export type Job = {
   synthetic: boolean;
   manual?: boolean;
   focus: string;
+  work_authorization?: string | null;
+  expired?: boolean;
+  source?: { type: string; reference: string; url: string | null };
+};
+
+export type ConversationSummary = {
+  id: string;
+  title: string;
+  message_count: number;
+  created_at: string;
+  updated_at: string;
+};
+export type CareerTurn = {
+  id: string;
+  text: string;
+  created_at: string;
+  scope?: "remember" | "search" | "recall";
+  base_revision?: number;
+  assistant_text?: string;
+  mode?: string;
+  preferences?: Change[];
+  prior_preferences?: Preference[];
+  remembered_preferences?: Preference[];
+  clarification?: string | null;
+  draft_status?: string;
+  matches?: Pick<
+    Matches,
+    "results" | "eligible_count" | "revision" | "retrieval_backend"
+  > & {
+    run_id: string;
+    search_context: NonNullable<Matches["search_context"]>;
+  };
+  verification_count?: number;
+  excluded_count?: number;
+};
+export type ConversationDetail = {
+  id: string;
+  revision: number;
+  messages: CareerTurn[];
+};
+export type ResumeChange = {
+  id: "summary" | "skills" | "benchmark";
+  label: string;
+  original: string;
+  suggested: string;
+  reason: string;
+  source_reference: string;
+  decision: "pending" | "apply" | "keep";
+  guard: {
+    passed: boolean;
+    claims_checked: number;
+    factual_changes: { field: string }[];
+  };
+};
+export type ResumeSummary = {
+  id: string;
+  version: number;
+  created_at: string;
+  job: Job;
+  reviewed: number;
+  change_count: number;
+};
+export type ResumeReview = {
+  id: string;
+  version: number;
+  created_at: string;
+  candidate_name: string;
+  job: Job;
+  source_skills: string[];
+  missing_skills: string[];
+  changes: ResumeChange[];
+  reviewed: number;
+  export_ready: boolean;
+  limitation: string;
 };
 export type Explanation = {
   summary: string;

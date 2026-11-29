@@ -165,7 +165,7 @@ def apply(session: Session, user_id: str, changes: list[PreferenceInput], expect
 
 def redact_derived(session: Session, user_id: str):
     """Erase copied personal values, not merely deactivate their authority."""
-    from app.models import Application, EvaluationRun, MatchRun, Suggestion
+    from app.models import Application, EvaluationRun, MatchRun, ResumeReview, Suggestion
 
     for row in session.scalars(select(MatchRun).where(MatchRun.user_id == user_id)):
         row.metadata_json = {"privacy_redacted": True}
@@ -188,6 +188,7 @@ def redact_derived(session: Session, user_id: str):
     for row in session.scalars(select(Suggestion).where(Suggestion.user_id == user_id)):
         row.proposal, row.status = {}, "redacted"
     session.execute(delete(EvaluationRun).where(EvaluationRun.user_id == user_id))
+    session.execute(delete(ResumeReview).where(ResumeReview.user_id == user_id))
 
 
 def remove(session: Session, user_id: str, preference_id: str, expected: int):

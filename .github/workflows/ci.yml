@@ -29,6 +29,8 @@ jobs:
       - run: ruff check ../../scripts/research/audit_deep_memory.py ../../scripts/research/test_deep_memory.py
       - run: python -m unittest discover -s ../../scripts/research -p 'test_*.py'
       - run: ruff check app tests migrations
+      - run: ruff check ../../scripts/export-openapi.py
+      - run: python ../../scripts/export-openapi.py && git diff --exit-code ../../docs/openapi.json
       - run: alembic upgrade head && python -m app.seed
         env:
           DATABASE_URL: ${{ matrix.database == 'postgres' && 'postgresql+psycopg://elip:ci-only-password@localhost:5432/elip' || 'sqlite:///./elip.db' }}

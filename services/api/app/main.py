@@ -15,7 +15,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError, OperationalError
 from sqlalchemy.orm import Session
 
-from app import agents, applications, evaluations, matching, memory
+from app import agents, applications, conversations, evaluations, matching, memory, resumes
 from app.config import settings
 from app.db import SessionLocal, engine, owned, session_dependency
 from app.errors import DomainError
@@ -31,6 +31,7 @@ from app.models import (
     Message,
     Preference,
     Profile,
+    ResumeReview,
     Suggestion,
     User,
 )
@@ -38,6 +39,7 @@ from app.schemas import (
     ApplicationInput,
     ApplicationPatch,
     ConfirmInput,
+    ConversationTurnInput,
     DismissInput,
     FeedbackInput,
     MemoryChange,
@@ -45,6 +47,8 @@ from app.schemas import (
     PreferenceInput,
     PreviewInput,
     RestoreInput,
+    ResumeDecisionInput,
+    ResumeReviewInput,
     RevisionInput,
     SearchInput,
     SettingsInput,
@@ -234,13 +238,13 @@ def demo(session: Session = DB, user_id: str = TENANT):
 @app.post(PREFIX + "/conversations/messages")
 async def message(body: MessageInput, session: Session = DB, user_id: str = TENANT):
     started = perf_counter()
-    extraction = await agents.provider().extract(body.text)
     if body.conversation_id:
         conversation = owned(session, Conversation, body.conversation_id, user_id)
     else:
         conversation = Conversation(user_id=user_id)
         session.add(conversation)
         session.flush()
+    extraction = await agents.provider().extract(body.text)
     row = Message(
         conversation_id=conversation.id,
         user_id=user_id,
@@ -258,6 +262,58 @@ async def message(body: MessageInput, session: Session = DB, user_id: str = TENA
         "llm_token_usage": extraction._token_usage or None,
         "persisted_preferences": False,
     }
+
+
+@app.get(PREFIX + "/conversations")
+def conversation_list(session: Session = DB, user_id: str = TENANT):
+    return {"conversations": conversations.recent(session, user_id)}
+
+
+@app.post(PREFIX + "/conversations")
+def conversation_create(session: Session = DB, user_id: str = TENANT):
+    return conversations.create(session, user_id)
+
+
+@app.get(PREFIX + "/conversations/{conversation_id}")
+def conversation_detail(conversation_id: str, session: Session = DB, user_id: str = TENANT):
+    return conversations.detail(session, user_id, conversation_id)
+
+
+@app.post(PREFIX + "/conversations/{conversation_id}/turns")
+async def conversation_turn(
+    conversation_id: str, body: ConversationTurnInput, session: Session = DB, user_id: str = TENANT
+):
+    return await conversations.turn(session, user_id, conversation_id, body)
+
+
+@app.post(PREFIX + "/conversations/{conversation_id}/messages/{message_id}/preview")
+def conversation_preview(conversation_id: str, message_id: str, session: Session = DB, user_id: str = TENANT):
+    return conversations.preview_draft(session, user_id, conversation_id, message_id)
+
+
+@app.get(PREFIX + "/resume/reviews")
+def resume_list(session: Session = DB, user_id: str = TENANT):
+    return {"reviews": resumes.recent(session, user_id)}
+
+
+@app.post(PREFIX + "/resume/reviews")
+def resume_create(body: ResumeReviewInput, session: Session = DB, user_id: str = TENANT):
+    return resumes.create(session, user_id, body.job_id)
+
+
+@app.get(PREFIX + "/resume/reviews/{review_id}")
+def resume_detail(review_id: str, session: Session = DB, user_id: str = TENANT):
+    return resumes.detail(session, user_id, review_id)
+
+
+@app.patch(PREFIX + "/resume/reviews/{review_id}/decision")
+def resume_decision(review_id: str, body: ResumeDecisionInput, session: Session = DB, user_id: str = TENANT):
+    return resumes.decide(session, user_id, review_id, body)
+
+
+@app.get(PREFIX + "/resume/reviews/{review_id}/export")
+def resume_export(review_id: str, session: Session = DB, user_id: str = TENANT):
+    return resumes.export(session, user_id, review_id)
 
 
 @app.get(PREFIX + "/preferences")
@@ -509,7 +565,13 @@ def export_data(session: Session = DB, user_id: str = TENANT):
             for p in session.scalars(select(Preference).where(Preference.user_id == user_id))
         ],
         "conversations": [
-            {"id": m.id, "text": m.text, "extraction": m.extraction, "created_at": m.created_at.isoformat()}
+            {
+                "id": m.id,
+                "conversation_id": m.conversation_id,
+                "text": m.text,
+                "extraction": m.extraction,
+                "created_at": m.created_at.isoformat(),
+            }
             for m in session.scalars(select(Message).where(Message.user_id == user_id))
         ],
         "applications": [
@@ -517,6 +579,10 @@ def export_data(session: Session = DB, user_id: str = TENANT):
             for a in session.scalars(select(Application).where(Application.user_id == user_id))
         ],
         "suggestions": applications.suggestions(session, user_id),
+        "resume_reviews": [
+            resumes.detail(session, user_id, row.id)
+            for row in session.scalars(select(ResumeReview).where(ResumeReview.user_id == user_id))
+        ],
         "feedback": [
             {"id": e.id, "actor": e.actor, "reason": e.reason, "application_id": e.application_id}
             for e in session.scalars(select(FeedbackEvent).where(FeedbackEvent.user_id == user_id))

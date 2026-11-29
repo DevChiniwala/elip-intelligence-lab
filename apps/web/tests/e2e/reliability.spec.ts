@@ -45,6 +45,8 @@ test("main routes have no critical WCAG A/AA violations", async ({ page }) => {
   for (const route of [
     "/",
     "/memory",
+    "/chat",
+    "/resume",
     "/matches",
     "/applications",
     "/insights",

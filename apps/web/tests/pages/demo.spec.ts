@@ -1,9 +1,23 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+function watchStaticFailures(page: Page) {
+  const failures: string[] = [];
+  page.on("response", (response) => {
+    const pathname = new URL(response.url()).pathname;
+    if (
+      response.status() >= 400 &&
+      pathname.startsWith("/elip-intelligence-lab/")
+    )
+      failures.push(`${response.status()} ${pathname}`);
+  });
+  return failures;
+}
 
 test("GitHub Pages runs real Python, persists SQLite, and completes the core workflow without an API server", async ({
   page,
 }) => {
   const apiRequests: string[] = [];
+  const staticFailures = watchStaticFailures(page);
   page.on("request", (request) => {
     if (new URL(request.url()).pathname.includes("/api/v1/"))
       apiRequests.push(request.url());
@@ -93,4 +107,69 @@ test("GitHub Pages runs real Python, persists SQLite, and completes the core wor
     "career-data-export.json",
   );
   expect(apiRequests).toEqual([]);
+  expect(staticFailures).toEqual([]);
+});
+
+test("Pages persists scoped chat and completes synthetic resume decisions and export", async ({
+  page,
+}) => {
+  const apiRequests: string[] = [];
+  const staticFailures = watchStaticFailures(page);
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.includes("/api/v1/"))
+      apiRequests.push(request.url());
+  });
+  await page.goto("./chat/");
+  await expect(
+    page.getByText("Python + SQLite ready · saved on this device"),
+  ).toBeVisible({ timeout: 180000 });
+  await page
+    .getByLabel("Career message")
+    .fill("I am now open to remote or Bengaluru roles.");
+  await page.getByRole("button", { name: "Propose memory update" }).click();
+  await expect(page.locator(".conversation-draft")).toContainText(
+    "Remote + Bengaluru",
+  );
+  await page.reload();
+  await expect(
+    page.getByText("Python + SQLite ready · saved on this device"),
+  ).toBeVisible({ timeout: 180000 });
+  await expect(page.locator(".conversation-draft")).toContainText(
+    "Remote + Bengaluru",
+  );
+  await page.getByRole("button", { name: "Review match impact" }).click();
+  await page.getByRole("button", { name: "Confirm preference update" }).click();
+  await expect(page.locator(".chat-memory-rail")).toContainText(
+    "Remote + Bengaluru",
+  );
+  await page.getByRole("link", { name: "Resume Review", exact: true }).click();
+  await expect(page.getByLabel("Target opportunity")).toBeEnabled();
+  await page
+    .getByRole("button", { name: "Create review", exact: true })
+    .click();
+  await expect(page.locator(".resume-change")).toHaveCount(3);
+  for (const changeId of ["summary", "skills", "benchmark"]) {
+    await page
+      .getByRole("button", { name: `Keep original ${changeId}` })
+      .click();
+    await expect(
+      page.getByRole("button", { name: `Keep original ${changeId}` }),
+    ).toBeDisabled();
+  }
+  await page.reload();
+  await expect(
+    page.getByText("Python + SQLite ready · saved on this device"),
+  ).toBeVisible({ timeout: 180000 });
+  await expect(page.locator(".resume-review-header")).toContainText(
+    "3 / 3 reviewed",
+  );
+  const downloaded = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Download reviewed Markdown" })
+    .click();
+  const artifact = await downloaded;
+  expect(artifact.suggestedFilename()).toBe("reviewed-synthetic-resume.md");
+  expect(await artifact.failure()).toBeNull();
+  expect(apiRequests).toEqual([]);
+  expect(staticFailures).toEqual([]);
 });

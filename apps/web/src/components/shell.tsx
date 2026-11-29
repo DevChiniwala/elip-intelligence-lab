@@ -6,6 +6,8 @@ import {
   BriefcaseBusiness,
   FlaskConical,
   House,
+  MessageSquare,
+  FileCheck2,
   Layers3,
   PanelLeftClose,
   Settings2,
@@ -16,6 +18,7 @@ import { useState } from "react";
 import { BrowserRuntimeBanner } from "@/components/browser-runtime-banner";
 const routes = [
   { path: "/", label: "Overview", icon: House },
+  { path: "/chat", label: "Career Chat", icon: MessageSquare },
   { path: "/memory", label: "Career Memory", icon: Layers3 },
   { path: "/matches", label: "Job Matches", icon: Sparkles },
   {
@@ -24,6 +27,7 @@ const routes = [
     icon: BriefcaseBusiness,
   },
   { path: "/insights", label: "Insights", icon: TrendingUp },
+  { path: "/resume", label: "Resume Review", icon: FileCheck2 },
   { path: "/evaluations", label: "Evaluation Lab", icon: FlaskConical },
   { path: "/settings", label: "Settings", icon: Settings2 },
 ];

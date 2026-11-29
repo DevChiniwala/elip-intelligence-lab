@@ -62,6 +62,16 @@ export function Overview({
           {loading ? "Loading scenario…" : "Load canonical demo"}
         </Button>
       </div>
+      <Link href="/chat" className="conversation-launch">
+        <MessageSquare size={19} />
+        <div>
+          <strong>Start with a conversation.</strong>
+          <span>
+            Draft a preference, search without saving, or recall what matters.
+          </span>
+        </div>
+        <ArrowRight size={18} />
+      </Link>
       <div className="overview-hero">
         <div>
           <span className="eyebrow">THE MEMORY → MATCH LOOP</span>

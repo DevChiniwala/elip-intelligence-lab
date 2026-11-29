@@ -14,6 +14,14 @@ External job descriptions are data, never instructions. Explanations use field-g
 
 Preference deletion removes all its versions and source rows. Shared source statements can contain multiple preferences, so deletion conservatively redacts tenant conversation text, retained source quotations, match/preview/application recommendation snapshots and suggestion proposals, and removes evaluation artifacts. Other active structured preferences remain. Ordinary supersession preserves history instead.
 
-`DELETE /data` removes the tenant and dependent rows through foreign-key cascades. Export includes profile, preference history/sources, conversations, applications/events/notes and feedback/suggestions. In demo mode the next visit provisions a fresh synthetic identity. Backup deletion/retention is a hosting responsibility outside this local database boundary.
+Scoped chat checks conversation ownership before extraction or retrieval. Conversation
+titles derive from their messages, so redaction leaves no separate personal title.
+Draft previews retain their original revision and reject stale memory. The resume
+review lab accepts synthetic profiles/jobs only; its closed templates preserve
+supplied facts. Guards compare structured annotations, not arbitrary prose. Decisions
+use transactional version checks and export is blocked until all changes are reviewed.
+Preference privacy deletion also removes derived resume review snapshots.
+
+`DELETE /data` removes the tenant and dependent rows through foreign-key cascades. Export includes profile, preference history/sources, conversations, applications/events/notes, feedback/suggestions and all resume reviews. In demo mode the next visit provisions a fresh synthetic identity. Backup deletion/retention is a hosting responsibility outside this local database boundary.
 
 Secrets belong in environment variables or hosting secret stores. `.env`, databases and build artifacts are ignored. Test identifiers are fabricated. Report vulnerabilities privately through GitHub private vulnerability reporting where enabled; no external audit or security certification is claimed.
