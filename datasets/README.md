@@ -1,6 +1,6 @@
 # Synthetic fixtures
 
-`services/api/app/seed.py` generates 840 fabricated jobs. The original `corpus()` and `jobs.json` preserve 240 jobs across ten role families; `expanded_corpus()` adds 600 jobs across 30 additional families, with stable `syn-v3-000` through `syn-v3-599` IDs. Date anchor: 2026-11-28. The full pool covers 40 families, 35 named locations, remote/onsite/hybrid/unknown modes, stages, missing salary/authorization and expired listings. Seeding adds missing rows without rewriting existing jobs or application IDs. Sources are dataset IDs, never real employer URLs.
+`services/api/app/seed.py` generates 840 fabricated jobs. The original `corpus()` and `jobs.json` preserve 240 jobs across ten role families; `expanded_corpus()` adds 600 jobs across 30 additional families, with stable `syn-v3-000` through `syn-v3-599` IDs. Date anchor: 2026-11-28. The full pool covers 40 role titles, 35 named locations, remote/onsite/hybrid/unknown modes, stages, missing salary/authorization and expired listings. Seeding adds missing rows without rewriting existing jobs or application IDs. Sources are dataset IDs, never real employer URLs.
 
 `scripts/export-dataset.py` exports the corpus and evaluation fixtures here. The 13 graded relevance judgments are engineer-authored synthetic labels for one fixed query, not independent human assessment. See EVALUATION.md.
 

@@ -1,0 +1,106 @@
+{
+  "source_commit": "7700a0a4b23c16aaa6df92cb0c3c4814ecf674bf",
+  "date": "2026-11-29",
+  "repository": "https://github.com/DevChiniwala/elip-intelligence-lab",
+  "quality": {
+    "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46261404148",
+    "status": "success",
+    "profiles": {
+      "postgres": {
+        "passed": 140,
+        "statement_coverage_percent": 93.79,
+        "job_id": 141341709502,
+        "scale": {
+          "items": 1000,
+          "messages": 5000,
+          "expected_documents": 6000,
+          "indexed_documents": 6000,
+          "complete": true,
+          "first_index_ms": 16589.27,
+          "queries": 5,
+          "p50_retrieval_ms": 1107.75,
+          "p95_retrieval_ms": 1130.08,
+          "specific_item_recalled": true,
+          "old_message_recalled": true,
+          "unknown_query_empty": true,
+          "method": "Five local sequential queries including idempotent index reconciliation; p95 is the observed maximum, not a production SLO."
+        },
+        "recall": {
+          "cases": 5,
+          "recall_at_5": 1.0,
+          "citation_support": 1.0,
+          "returned_citations": 5,
+          "unknown_query_empty": true,
+          "conversation_recall": true,
+          "mean_retrieval_ms": 11.66
+        }
+      },
+      "sqlite": {
+        "passed": 140,
+        "statement_coverage_percent": 93.26,
+        "job_id": 141341709607,
+        "scale": {
+          "items": 1000,
+          "messages": 5000,
+          "expected_documents": 6000,
+          "indexed_documents": 6000,
+          "complete": true,
+          "first_index_ms": 13042.77,
+          "queries": 5,
+          "p50_retrieval_ms": 656.67,
+          "p95_retrieval_ms": 661.75,
+          "specific_item_recalled": true,
+          "old_message_recalled": true,
+          "unknown_query_empty": true,
+          "method": "Five local sequential queries including idempotent index reconciliation; p95 is the observed maximum, not a production SLO."
+        },
+        "recall": {
+          "cases": 5,
+          "recall_at_5": 1.0,
+          "citation_support": 1.0,
+          "returned_citations": 5,
+          "unknown_query_empty": true,
+          "conversation_recall": true,
+          "mean_retrieval_ms": 4.85
+        }
+      }
+    },
+    "web_browser_tests": 11,
+    "web_unit_tests": 2,
+    "compose": "passed"
+  },
+  "pages": {
+    "url": "https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46261404077",
+    "status": "success",
+    "browser_workflows": 3,
+    "public_url": "https://devchiniwala.github.io/elip-intelligence-lab/",
+    "deployment": {
+      "source_commit": "7700a0a4b23c16aaa6df92cb0c3c4814ecf674bf",
+      "runtime": "browser-python",
+      "storage": "SQLite persisted in IndexedDB",
+      "transport": "in-browser ASGI"
+    },
+    "live_workflows_passed": 3,
+    "live_no_http_api_requests": true,
+    "live_no_failed_application_static_requests": true
+  },
+  "memory": {
+    "concepts": 467,
+    "role_families": 40,
+    "skill_concepts": 343,
+    "synthetic_jobs": 840,
+    "original_ids_preserved": 240,
+    "local_evaluation_sha256": "618c89dc4350c97718190689363cbc39e6f15011962e2de03658c68fc6f7d750"
+  },
+  "privacy": {
+    "changed_text_private_contact_scan": "passed",
+    "credential_pattern_scan": "passed",
+    "frozen_pdf_sha256": "320b918f59387a3b9096315dcdd9d123b2f3bf2731c146c81f7de2fe95ecfca5"
+  },
+  "limitations": [
+    "Authored synthetic fixtures, not independent user research or a general-language benchmark.",
+    "Five scale queries; observed maximum is not a production p95 estimate.",
+    "No paid-provider benchmark; default extraction and vectors remain deterministic.",
+    "Pages is device-local Python/SQLite; the server PostgreSQL profile was verified in CI, not publicly hosted here."
+  ]
+}

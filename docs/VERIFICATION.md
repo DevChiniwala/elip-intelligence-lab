@@ -80,3 +80,16 @@ Final deep-audit release on `d7f5914fe42ff58a037b2068f90235314075300a`: [Quality
 The conversation/review release passed **101 backend tests on both databases** (**95.29% SQLite / 95.43% PostgreSQL coverage**), **nine server browser tests**, **two frontend unit tests** and **two Pages browser workflows**. [Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46219245841) and [Pages deployment](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46219245799) passed on `386f596`. The two full workflows then passed against the public URL in 1.1m. [Exact execution receipt](product-v2-verification.json).
 
 The release also passed OpenAPI regeneration/diff checks, both offline audit replays and 12 audit tests per database job. Browser checks cover nine accessible routes, persisted scoped conversations, stale-draft protection, fact-preserving synthetic reviews and actual Markdown download. A CI import-order failure in the first source was fixed before final verification. Earlier failed/cancelled jobs are not counted as passes.
+
+
+## Memory v3: broader vocabulary and durable career context
+
+2026-11-29. Published implementation `7700a0a4b23c16aaa6df92cb0c3c4814ecf674bf`.
+
+- [Quality CI](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46261404148): 140 tests per database; 93.26% SQLite and 93.79% PostgreSQL statement coverage. Lint, strict types, production build, two frontend unit tests, eleven server browser tests, migration checks, twelve offline audit tests and Docker Compose smoke passed.
+- Both CI profiles executed the 1,000-item/5,000-message probe, indexed 6,000 sources, retrieved the specific item and older message, and returned no invented result for an unknown query. Exact timings and five-query limitations are in [the receipt](memory-v3-verification.json).
+- [Pages workflow](https://github.com/DevChiniwala/elip-intelligence-lab/actions/runs/46261404077) built, passed all three real Python/SQLite workflows and deployed successfully. Public metadata identifies the implementation commit. All three workflows then passed against https://devchiniwala.github.io/elip-intelligence-lab/, asserting no HTTP API-server calls or failed app-path static requests.
+- Local validation included 140 tests with 93.26% SQLite coverage, 11 server-browser workflows and 3 local Pages workflows. The final retirement-restoration edge case was separately checked by 25 focused tests before publication; CI reran the complete published source. The Pages test was corrected to wait for the saved reviewed count, because disabled controls also represent an in-flight write.
+- New memory screenshots came from the running synthetic app. Changed text passed credential/private-contact scans; original authenticated captures were not published. The prior PDF remains unchanged (SHA-256 `320b918f59387a3b9096315dcdd9d123b2f3bf2731c146c81f7de2fe95ecfca5`).
+
+The 22 extraction and five cited recall cases are authored regression fixtures, not general-language accuracy or real-world hiring-quality estimates. Four expanded relevance fixtures are reported separately, including weak scores. Default extraction and vectors remain deterministic; no paid-provider benchmark was run. The follow-up receipt commit changes documentation only.
